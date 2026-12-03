@@ -1,0 +1,62 @@
+.nisar-gallery {
+  max-width: 1040px;
+  margin: 48px auto;
+  padding: 0 18px;
+  color: #17263c;
+}
+
+.ng-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0;
+}
+
+.ng-filters button {
+  padding: 8px 14px;
+  border: 1px solid #96a9b9;
+  border-radius: 18px;
+  background: white;
+  color: #17263c;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ng-filters button[aria-pressed="true"] {
+  background: #142741;
+  color: white;
+}
+
+.ng-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 18px;
+}
+
+.ng-card {
+  overflow: hidden;
+  border: 1px solid #cbd7e5;
+  border-radius: 14px;
+  background: white;
+  color: #17263c;
+  text-decoration: none;
+}
+
+.ng-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #101a2c;
+}
+
+.ng-card span {
+  display: block;
+  padding: 14px;
+  font-weight: 600;
+}
+
+.ng-card:hover,
+.ng-card:focus-visible {
+  outline: 2px solid #09634f;
+}
