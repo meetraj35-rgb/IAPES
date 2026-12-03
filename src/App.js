@@ -9,10 +9,20 @@ import {
 import Contact from "./Pages/Nisar/Contact";
 import CandidateModule from "./Pages/Nisar/CandidateModule";
 import Gallery from "./Pages/Nisar/Gallery";
-
+import About from "./Pages/Harsh/About";
+import FAQs from "./Pages/Harsh/FAQs";
+import HowToApply from "./Pages/Harsh/HowToApply";
+import InternModule from "./Pages/Harsh/InternModule";
 function ProjectRoutes() {
   return (
     <Routes>
+      <Route path="/about" element={<About />} />
+
+<Route path="/faqs" element={<FAQs />} />
+
+<Route path="/how-to-apply" element={<HowToApply />} />
+
+<Route path="/intern-module" element={<InternModule />} />
       <Route
         path="/"
         element={
