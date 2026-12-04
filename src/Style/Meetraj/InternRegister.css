@@ -1,0 +1,50 @@
+.iap-register-container {
+  width: 100%;
+  max-width: 900px;
+  background: #131d31;
+  border: 1px solid #28364f;
+  border-radius: 24px;
+  padding: 45px;
+  box-shadow: 0 25px 60px #00000040;
+}
+
+.iap-register-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.iap-register-heading .iap-auth-form-icon {
+  margin: 0 auto 20px;
+}
+
+.iap-register-heading h1 {
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: 800;
+  color: #f1f5ff;
+  margin: 15px 0 10px;
+}
+
+.iap-register-heading p {
+  color: #a9b8ce;
+  font-size: 14px;
+}
+
+.iap-register-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+.intern-register-page .iap-auth-submit {
+  margin-top: 15px;
+}
+
+@media (max-width: 650px) {
+  .iap-register-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .iap-register-container {
+    padding: 25px 18px;
+  }
+}

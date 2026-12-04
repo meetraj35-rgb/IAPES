@@ -1,0 +1,15 @@
+.intern-login-page .iap-auth-left {
+  background: radial-gradient(
+    ellipse at 10% 10%,
+    #222452,
+    transparent 75%
+  ), #131d31;
+}
+
+.intern-login-page .iap-auth-container {
+  max-width: 1050px;
+}
+
+.intern-login-page .iap-auth-form-icon {
+  border-radius: 50%;
+}

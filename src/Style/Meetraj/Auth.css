@@ -1,0 +1,366 @@
+.iap-auth-page {
+  --auth-bg: #0b1120;
+  --auth-panel: #131d31;
+  --auth-border: #28364f;
+  --auth-text: #f1f5ff;
+  --auth-muted: #a9b8ce;
+  --auth-accent: #a5b4fc;
+  --auth-primary: #4f46e5;
+  --auth-gradient: #222452;
+
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 5%;
+
+  background: radial-gradient(
+    ellipse at 90% 0%,
+    var(--auth-gradient),
+    transparent 40%
+  ), var(--auth-bg);
+
+  color: var(--auth-text);
+  font-family: "Poppins", "Segoe UI", sans-serif;
+}
+
+.iap-auth-page,
+.iap-auth-page * {
+  box-sizing: border-box;
+}
+
+/* Main Container */
+
+.iap-auth-container {
+  width: 100%;
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--auth-panel);
+  border: 1px solid var(--auth-border);
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 25px 70px #00000044;
+}
+
+/* Left Section */
+
+.iap-auth-left {
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: 1px solid var(--auth-border);
+}
+
+.iap-auth-logo {
+  width: 75px;
+  height: 75px;
+  border-radius: 20px;
+  background: var(--auth-primary);
+  display: grid;
+  place-items: center;
+  font-size: 37px;
+  color: white;
+  margin-bottom: 25px;
+  box-shadow: 0 10px 35px #4f46e544;
+}
+
+.iap-auth-tag {
+  color: var(--auth-accent);
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.iap-auth-left h1 {
+  font-size: clamp(30px, 4vw, 43px);
+  line-height: 1.25;
+  font-weight: 800;
+  color: var(--auth-text);
+  margin: 20px 0;
+}
+
+.iap-auth-left h1 span {
+  display: block;
+  color: var(--auth-accent);
+}
+
+.iap-auth-left p {
+  color: var(--auth-muted);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.iap-auth-features {
+  display: grid;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.iap-auth-features > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.iap-auth-features i {
+  color: var(--auth-accent);
+  font-size: 18px;
+}
+
+/* Right Section */
+
+.iap-auth-right {
+  padding: 45px;
+}
+
+.iap-auth-form-icon {
+  width: 65px;
+  height: 65px;
+  background: var(--auth-gradient);
+  color: var(--auth-accent);
+  border-radius: 17px;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.iap-auth-right h2 {
+  font-size: 32px;
+  font-weight: 750;
+  color: var(--auth-text);
+  margin: 0 0 10px;
+}
+
+.iap-auth-right > p {
+  color: var(--auth-muted);
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+/* Form Fields */
+
+.iap-auth-field {
+  margin-bottom: 20px;
+  min-width: 0;
+}
+
+.iap-auth-field label {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--auth-text);
+}
+
+.iap-auth-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  min-height: 52px;
+  border: 1px solid var(--auth-border);
+  border-radius: 10px;
+  background: var(--auth-bg);
+  transition: 0.25s;
+}
+
+.iap-auth-input:focus-within {
+  border-color: var(--auth-accent);
+  box-shadow: 0 0 0 3px #4f46e522;
+}
+
+.iap-auth-input > i {
+  font-size: 17px;
+  color: var(--auth-accent);
+}
+
+.iap-auth-input input,
+.iap-auth-input select {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--auth-text);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.iap-auth-input input::placeholder {
+  color: var(--auth-muted);
+  opacity: 0.8;
+}
+
+.iap-auth-input select option {
+  background: var(--auth-panel);
+  color: var(--auth-text);
+}
+
+/* Show Hide Password */
+
+.iap-password-toggle {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--auth-muted);
+  font-size: 17px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.iap-password-toggle:hover {
+  color: var(--auth-accent);
+}
+
+.iap-password-toggle:focus-visible {
+  outline: 2px solid var(--auth-accent);
+  outline-offset: 4px;
+}
+
+/* Submit Button */
+
+.iap-auth-submit {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 10px;
+  background: var(--auth-primary);
+  color: white;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.iap-auth-submit:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px #4f46e555;
+}
+
+/* Login Register Links */
+
+.iap-auth-bottom {
+  text-align: center;
+  font-size: 13px;
+  color: var(--auth-muted);
+  margin-top: 25px;
+}
+
+.iap-auth-bottom a {
+  color: var(--auth-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.iap-auth-bottom a:hover {
+  text-decoration: underline;
+}
+
+.iap-auth-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--auth-muted);
+  text-decoration: none;
+  font-size: 13px;
+  margin-top: 25px;
+}
+
+.iap-auth-back:hover {
+  color: var(--auth-accent);
+}
+
+/* Demo Credentials */
+
+.iap-auth-demo {
+  background: var(--auth-bg);
+  border: 1px dashed var(--auth-border);
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 25px;
+  font-size: 12px;
+  color: var(--auth-muted);
+  overflow-wrap: anywhere;
+}
+
+.iap-auth-demo strong {
+  color: var(--auth-accent);
+}
+
+.iap-auth-demo p {
+  margin: 6px 0 0;
+}
+
+/* Validation Messages */
+
+.iap-auth-error {
+  padding: 12px 15px;
+  margin-bottom: 18px;
+  color: #fca5a5;
+  background: #ef44441a;
+  border: 1px solid #ef444455;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.iap-auth-success {
+  padding: 12px 15px;
+  margin-bottom: 18px;
+  color: #86efac;
+  background: #22c55e1a;
+  border: 1px solid #22c55e55;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 850px) {
+  .iap-auth-container {
+    grid-template-columns: 1fr;
+    max-width: 550px;
+  }
+
+  .iap-auth-left {
+    padding: 35px;
+    border-right: none;
+    border-bottom: 1px solid var(--auth-border);
+  }
+
+  .iap-auth-features {
+    display: none;
+  }
+
+  .iap-auth-right {
+    padding: 35px;
+  }
+}
+
+@media (max-width: 500px) {
+  .iap-auth-page {
+    padding: 25px 4%;
+  }
+
+  .iap-auth-left,
+  .iap-auth-right {
+    padding: 25px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iap-auth-page * {
+    transition: none;
+  }
+}

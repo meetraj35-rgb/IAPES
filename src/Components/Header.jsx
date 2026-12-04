@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { NavLink } from "react-router-dom";
+import React, { useState, useEffect, useRef } from "react";
+import { NavLink, Link } from "react-router-dom";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "../Style/Meetraj/Header.css";
 
@@ -17,14 +17,52 @@ const links = [
 
 function Header() {
   const [open, setOpen] = useState(false);
+  const [loginOpen, setLoginOpen] = useState(false);
+
+  const dropdownRef = useRef(null);
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    function handleOutsideClick(event) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target)
+      ) {
+        setLoginOpen(false);
+      }
+    }
+
+    function handleEscape(event) {
+      if (event.key === "Escape") {
+        setLoginOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
+
+  function closeMenu() {
+    setOpen(false);
+    setLoginOpen(false);
+  }
 
   return (
     <header className="mr-header">
+
       <div className="mr-navbar">
+
+        {/* Website Logo */}
+
         <NavLink
           to="/"
           className="mr-brand"
-          onClick={() => setOpen(false)}
+          onClick={closeMenu}
         >
           <div className="mr-logo">
             <i className="bi bi-mortarboard-fill"></i>
@@ -36,22 +74,32 @@ function Header() {
           </div>
         </NavLink>
 
+        {/* Mobile Menu Button */}
+
         <button
           className="mr-menu-button"
           onClick={() => setOpen(!open)}
           aria-label="Toggle navigation"
           aria-expanded={open}
+          type="button"
         >
           <i className={`bi bi-${open ? "x-lg" : "list"}`}></i>
         </button>
 
-        <nav className={`mr-nav-links ${open ? "mr-nav-open" : ""}`}>
+        {/* Navigation Links */}
+
+        <nav
+          className={`mr-nav-links ${
+            open ? "mr-nav-open" : ""
+          }`}
+        >
+
           {links.map((link) => (
             <NavLink
               key={link.path}
               to={link.path}
               end={link.path === "/"}
-              onClick={() => setOpen(false)}
+              onClick={closeMenu}
               className={({ isActive }) =>
                 `mr-nav-link ${isActive ? "mr-active" : ""}`
               }
@@ -60,8 +108,112 @@ function Header() {
               {link.name}
             </NavLink>
           ))}
+
+          {/* Login Dropdown */}
+
+          <div
+            className="mr-login-dropdown"
+            ref={dropdownRef}
+          >
+
+            <button
+              type="button"
+              className="mr-login-button"
+              onClick={() => setLoginOpen(!loginOpen)}
+              aria-expanded={loginOpen}
+              aria-controls="mr-login-menu"
+            >
+              <i className="bi bi-person-circle"></i>
+
+              <span>Login</span>
+
+              <i
+                className={`bi bi-chevron-down mr-login-arrow ${
+                  loginOpen ? "mr-arrow-open" : ""
+                }`}
+              ></i>
+            </button>
+
+            {loginOpen && (
+              <div
+                className="mr-login-menu"
+                id="mr-login-menu"
+              >
+
+                {/* Intern Portal */}
+
+                <div className="mr-dropdown-heading">
+                  INTERN PORTAL
+                </div>
+
+                <Link
+                  to="/intern-login"
+                  className="mr-dropdown-item"
+                  onClick={closeMenu}
+                >
+                  <div className="mr-dropdown-icon">
+                    <i className="bi bi-box-arrow-in-right"></i>
+                  </div>
+
+                  <div>
+                    <strong>Intern Login</strong>
+                    <small>Access your workspace</small>
+                  </div>
+
+                  <i className="bi bi-chevron-right mr-dropdown-arrow"></i>
+                </Link>
+
+                <Link
+                  to="/intern-register"
+                  className="mr-dropdown-item"
+                  onClick={closeMenu}
+                >
+                  <div className="mr-dropdown-icon">
+                    <i className="bi bi-person-plus"></i>
+                  </div>
+
+                  <div>
+                    <strong>Intern Register</strong>
+                    <small>Create a new account</small>
+                  </div>
+
+                  <i className="bi bi-chevron-right mr-dropdown-arrow"></i>
+                </Link>
+
+                <div className="mr-dropdown-divider"></div>
+
+                {/* Admin Portal */}
+
+                <div className="mr-dropdown-heading">
+                  ADMIN PORTAL
+                </div>
+
+                <Link
+                  to="/admin-login"
+                  className="mr-dropdown-item"
+                  onClick={closeMenu}
+                >
+                  <div className="mr-dropdown-icon">
+                    <i className="bi bi-shield-lock"></i>
+                  </div>
+
+                  <div>
+                    <strong>Admin Login</strong>
+                    <small>Administration dashboard</small>
+                  </div>
+
+                  <i className="bi bi-chevron-right mr-dropdown-arrow"></i>
+                </Link>
+
+              </div>
+            )}
+
+          </div>
+
         </nav>
+
       </div>
+
     </header>
   );
 }
