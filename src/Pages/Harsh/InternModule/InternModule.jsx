@@ -35,8 +35,8 @@ const modules = [
       ["Intern Name", "Demo Intern"],
       ["Internship Domain", "Web Development"],
       ["Batch", "Batch 2"],
-      ["Shift Start", "10:00 AM"],
-      ["Shift End", "01:00 PM"]
+      ["Shift Start", "02:00 AM"],
+      ["Shift End", "06:00 PM"]
     ]
   },
   {
