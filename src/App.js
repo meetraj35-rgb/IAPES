@@ -36,7 +36,24 @@ import AdminLogin from "./Pages/Meetraj/AdminLogin";
 import About from "./Pages/Harsh/About";
 import FAQs from "./Pages/Harsh/FAQs";
 import HowToApply from "./Pages/Harsh/HowToApply";
-import InternModule from "./Pages/Harsh/InternModule/InternModule";
+import InternModule from "./Pages/Harsh/InternModule/index";
+// Intern Workspace Pages
+//internworkspace pages
+import InternDashboard from "./Pages/Harsh/InternModule/InternDashboard";
+
+import MyProfile from "./Pages/Harsh/InternModule/MyProfile";
+
+import Attendance from "./Pages/Harsh/InternModule/Attendance";
+
+import MyTasks from "./Pages/Harsh/InternModule/MyTasks";
+
+import DailyLogbook from "./Pages/Harsh/InternModule/DailyLogbook";
+
+import ProjectTeam from "./Pages/Harsh/InternModule/ProjectTeam";
+
+import Performance from "./Pages/Harsh/InternModule/Performance";
+
+import Certificates from "./Pages/Harsh/InternModule/Certificates";
 
 // ==============================
 // Nisar Pages
@@ -152,7 +169,54 @@ function ProjectRoutes() {
           />
 
           {/* Harsh Routes */}
+          {/* ==========================
+    INTERN MODULE ROUTES
+========================== */}
 
+<Route
+  path="/intern-module"
+  element={<InternModule />}
+/>
+
+<Route
+  path="/intern-module/dashboard"
+  element={<InternDashboard />}
+/>
+
+<Route
+  path="/intern-module/profile"
+  element={<MyProfile />}
+/>
+
+<Route
+  path="/intern-module/attendance"
+  element={<Attendance />}
+/>
+
+<Route
+  path="/intern-module/tasks"
+  element={<MyTasks />}
+/>
+
+<Route
+  path="/intern-module/logbook"
+  element={<DailyLogbook />}
+/>
+
+<Route
+  path="/intern-module/project-team"
+  element={<ProjectTeam />}
+/>
+
+<Route
+  path="/intern-module/performance"
+  element={<Performance />}
+/>
+
+<Route
+  path="/intern-module/certificates"
+  element={<Certificates />}
+/>
           <Route
             path="/about"
             element={<About />}
