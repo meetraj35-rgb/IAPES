@@ -144,11 +144,25 @@ function InternLogin() {
             <Link to="/intern-register">Register Now</Link>
           </div>
 
-          <div className="iap-auth-demo">
-            <strong>Demo Login</strong>
-            <p>Email: intern@iapes.com</p>
-            <p>Password: Intern@123</p>
-          </div>
+          <div className="iap-login-info">
+  <div className="iap-info-icon">
+    <i className="bi bi-headset"></i>
+  </div>
+
+  <div className="iap-info-content">
+    <h4>Need help signing in?</h4>
+
+    <p>
+      Contact our support team for assistance
+      with your intern account.
+    </p>
+
+    <Link to="/contact">
+      Contact Support
+      <i className="bi bi-arrow-right"></i>
+    </Link>
+  </div>
+</div>
 
           <Link to="/" className="iap-auth-back">
             <i className="bi bi-arrow-left"></i> Back to Home

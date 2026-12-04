@@ -111,11 +111,25 @@ function AdminLogin() {
 
         </form>
 
-        <div className="iap-auth-demo">
-          <strong>Demo Administrator Login</strong>
-          <p>Email: admin@iapes.com</p>
-          <p>Password: Admin@123</p>
-        </div>
+        <div className="iap-login-info">
+  <div className="iap-info-icon">
+    <i className="bi bi-shield-lock-fill"></i>
+  </div>
+
+  <div className="iap-info-content">
+    <h4>Administrator Access</h4>
+
+    <p>
+      This portal is intended for authorized
+      administrators only.
+    </p>
+
+    <Link to="/contact">
+      Contact Administrator
+      <i className="bi bi-arrow-right"></i>
+    </Link>
+  </div>
+</div>
 
         <div className="iap-admin-security">
           <i className="bi bi-info-circle"></i>
