@@ -1,5 +1,47 @@
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  /* Soft Blush — light theme */
+  --iap-bg: #F7E9E7;         /* Blush Ivory — page background */
+  --iap-card: #FCF4F2;       /* Lighter ivory — cards, inputs, menus */
+  --iap-surface: var(--iap-card);
+  --iap-raised: #EADEDC;     /* Subtle raised state between card and background */
+  --iap-text: #291E20;       /* Dark warm ink — headings and button labels */
+  --iap-muted: #625054;      /* Secondary text and photo captions */
+  --iap-border: var(--iap-taupe);
+  --iap-control-border: var(--iap-focus);
+  --iap-mauve: #B57A7A;      /* Muted Mauve — primary buttons and accents */
+  --iap-rose: #D9A7A7;       /* Dusty Rose — badges and selected items */
+  --iap-taupe: #DCCFC8;      /* Warm Taupe — dividers and table headers */
+  --iap-button: var(--iap-mauve);
+  --iap-button-text: var(--iap-text);
+  --iap-focus: #754F50;      /* Focus outlines, links and input borders */
+  --iap-badge-bg: var(--iap-rose);
+  --iap-badge-text: var(--iap-text);
+  --iap-badge-border: var(--iap-rose);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --iap-bg: #121416;
+  --iap-surface: #1C1F23;
+  --iap-raised: #292D32;
+  --iap-text: #F4F5F7;
+  --iap-muted: #B4BCC5;
+  --iap-border: #3B4149;
+  --iap-control-border: #76818D;
+  --iap-button: #F1F3F5;
+  --iap-button-text: #17191C;
+  --iap-focus: #CBD5E1;
+  --iap-badge-bg: #452536;
+  --iap-badge-text: #FFD1E6;
+  --iap-badge-border: #87516B;
+}
+
 body {
   margin: 0;
+  background: var(--iap-bg);
+  color: var(--iap-text);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
@@ -10,4 +52,47 @@ body {
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
+}
+
+/* Reusable dusty pink badge */
+.iap-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border: 1px solid var(--iap-badge-border);
+  border-radius: 999px;
+  background: var(--iap-badge-bg);
+  color: var(--iap-badge-text);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+/* Shared links */
+a {
+  color: var(--iap-button);
+  text-decoration: underline;
+}
+
+a:hover, a:focus-visible {
+  color: var(--iap-text);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--iap-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
 }

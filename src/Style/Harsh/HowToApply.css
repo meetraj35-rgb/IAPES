@@ -22,7 +22,7 @@
   bottom: 35px;
   left: 22px;
   width: 2px;
-  background: linear-gradient(#818cf8, #4f46e5);
+  background: var(--iap-border);
 }
 
 .hsh-apply .hsh-timeline li {
@@ -41,12 +41,12 @@
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  background: #312e81;
-  color: #e0e7ff;
-  border: 2px solid #818cf8;
+  background: var(--iap-raised);
+  color: var(--iap-text);
+  border: 2px solid var(--iap-border);
   font-weight: 750;
   font-size: 14px;
-  box-shadow: 0 0 18px #6366f130;
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.05);
 }
 
 .hsh-apply .hsh-timeline .hsh-card {
@@ -83,14 +83,14 @@
   align-items: center;
   gap: 12px;
   padding: 12px 0;
-  color: #e2e8f0;
-  border-bottom: 1px solid #28364f;
+  color: var(--iap-text);
+  border-bottom: 1px solid var(--iap-border);
 }
 
 .hsh-apply .hsh-apply-aside li::before {
   content: "✓";
-  color: #34d399;
-  background: #123b32;
+  color: var(--iap-button);
+  background: var(--iap-raised);
   border-radius: 50%;
   width: 25px;
   height: 25px;
@@ -102,10 +102,10 @@
 
 .hsh-apply .hsh-apply-note {
   padding: 14px;
-  border: 1px solid #6f5b3e;
+  border: 1px solid var(--iap-border);
   border-radius: 10px;
-  background: #332a20;
-  color: #fde68a;
+  background: var(--iap-raised);
+  color: var(--iap-text);
   font-size: 14px;
   margin-bottom: 18px;
 }

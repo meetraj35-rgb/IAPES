@@ -2,17 +2,17 @@
 /* Common Harsh Pages Design */
 
 .hsh-page {
-  --hsh-bg: #0b1120;
-  --hsh-panel: #131d31;
-  --hsh-line: #28364f;
-  --hsh-text: #f1f5ff;
-  --hsh-muted: #a9b8ce;
-  --hsh-accent: #a5b4fc;
-  --hsh-primary: #4f46e5;
+  --hsh-bg: var(--iap-bg);
+  --hsh-panel: var(--iap-surface);
+  --hsh-line: var(--iap-border);
+  --hsh-text: var(--iap-text);
+  --hsh-muted: var(--iap-muted);
+  --hsh-accent: var(--iap-mauve);
+  --hsh-primary: var(--iap-mauve);
 
   background: radial-gradient(
     ellipse at 90% 0%,
-    #222452 0%,
+    rgba(37, 40, 45, 0.05) 0%,
     transparent 38%
   ), var(--hsh-bg);
 
@@ -106,8 +106,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #4f46e5;
-  color: white;
+  background: var(--hsh-primary);
+  color: var(--iap-text);
   padding: 12px 20px;
   border: 1px solid transparent;
   border-radius: 10px;
@@ -119,19 +119,18 @@
 }
 
 .hsh-page .hsh-btn:hover {
-  background: #4338ca;
-  color: white;
-  transform: translateY(-2px);
+  background: var(--iap-rose);
+  color: var(--iap-text);
 }
 
 .hsh-page .hsh-btn-outline {
   background: transparent;
-  border-color: #667599;
-  color: #e0e7ff;
+  border-color: var(--iap-border);
+  color: var(--iap-text);
 }
 
 .hsh-page .hsh-btn-outline:hover {
-  background: #263456;
+  background: var(--iap-raised);
 }
 
 .hsh-page .hsh-section {
@@ -165,22 +164,22 @@
 
 .hsh-page .hsh-card {
   min-width: 0;
-  background: linear-gradient(145deg, #19253d, #131d31);
+  background: var(--hsh-panel);
   border: 1px solid var(--hsh-line);
   border-radius: 18px;
   padding: 25px;
-  box-shadow: 0 10px 32px #02061722;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.04);
   transition: 0.3s;
 }
 
 .hsh-page article.hsh-card:hover {
-  border-color: #818cf8;
+  border-color: var(--hsh-accent);
   transform: translateY(-4px);
 }
 
 .hsh-page .hsh-index {
   display: block;
-  color: #a5b4fc;
+  color: var(--hsh-accent);
   font-size: 12px;
   font-weight: 750;
   letter-spacing: 1px;
@@ -190,9 +189,9 @@
 .hsh-page .hsh-number {
   display: grid;
   place-items: center;
-  background: #30375b;
-  color: #c7d2fe;
-  border: 1px solid #465183;
+  background: var(--iap-raised);
+  color: var(--iap-text);
+  border: 1px solid var(--iap-border);
   border-radius: 12px;
   width: 45px;
   height: 45px;
@@ -205,8 +204,8 @@
   justify-content: space-between;
   align-items: center;
   gap: 20px;
-  background: linear-gradient(110deg, #22275a, #172540);
-  border: 1px solid #3c4b77;
+  background: linear-gradient(110deg, rgba(37, 40, 45, 0.05), var(--hsh-panel));
+  border: 1px solid var(--hsh-line);
   border-radius: 20px;
   padding: 32px;
 }
@@ -225,9 +224,9 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  border: 1px solid #28364f;
+  border: 1px solid var(--hsh-line);
   border-radius: 10px;
-  background: #10192b;
+  background: var(--hsh-bg);
   padding: 13px;
   margin-top: 12px;
 }
@@ -237,9 +236,9 @@
   place-items: center;
   flex: 0 0 36px;
   height: 36px;
-  background: #2f365e;
+  background: var(--iap-raised);
   border-radius: 9px;
-  color: #c7d2fe;
+  color: var(--iap-text);
   font-weight: 800;
 }
 

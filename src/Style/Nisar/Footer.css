@@ -1,0 +1,25 @@
+.iap-footer {
+  background: var(--iap-surface);
+  color: var(--iap-text);
+  padding: 25px;
+  text-align: center;
+  border-top: 1px solid var(--iap-border);
+}
+
+.iap-footer h3 {
+  color: var(--iap-text);
+}
+
+.iap-footer p {
+  color: var(--iap-muted);
+}
+
+.iap-footer a {
+  color: var(--iap-button);
+  text-decoration: underline;
+}
+
+.iap-footer a:hover,
+.iap-footer a:focus-visible {
+  color: var(--iap-text);
+}

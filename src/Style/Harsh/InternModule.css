@@ -23,14 +23,10 @@
   min-height: 270px;
   padding: 26px;
 
-  background: linear-gradient(
-    145deg,
-    #182339,
-    #131d31
-  );
+  background: var(--iap-surface);
 
-  color: #f1f5ff;
-  border: 1px solid #28364f;
+  color: var(--iap-text);
+  border: 1px solid var(--iap-border);
   border-radius: 20px;
   cursor: pointer;
   overflow: hidden;
@@ -39,11 +35,11 @@
 
 .hsh-intern .hsh-ref-card:hover,
 .hsh-intern .hsh-ref-card.active {
-  border-color: var(--module-color);
+  border-color: var(--iap-mauve);
   transform: translateY(-5px);
 
   box-shadow:
-    0 12px 35px rgba(0, 0, 0, 0.2);
+    0 12px 35px rgba(0, 0, 0, 0.06);
 }
 
 /* Module Icon */
@@ -57,19 +53,11 @@
   height: 58px;
   flex-shrink: 0;
 
-  background: color-mix(
-    in srgb,
-    var(--module-color) 16%,
-    transparent
-  );
+  background: var(--iap-raised);
 
-  color: var(--module-color);
+  color: var(--iap-button);
 
-  border: 1px solid color-mix(
-    in srgb,
-    var(--module-color) 35%,
-    transparent
-  );
+  border: 1px solid var(--iap-border);
 
   border-radius: 15px;
   font-size: 27px;
@@ -79,21 +67,21 @@
 
 .hsh-intern .hsh-ref-card:hover .hsh-ref-icon,
 .hsh-intern .hsh-ref-card.active .hsh-ref-icon {
-  background: var(--module-color);
-  color: #0b1120;
+  background: var(--iap-mauve);
+  color: var(--iap-text);
 }
 
 /* Module Title and Description */
 
 .hsh-intern .hsh-ref-card h3 {
-  color: #f1f5ff;
+  color: var(--iap-text);
   font-size: 20px;
   font-weight: 700;
   margin-bottom: 14px;
 }
 
 .hsh-intern .hsh-ref-card p {
-  color: #a9b8ce;
+  color: var(--iap-muted);
   font-size: 14px;
   line-height: 1.8;
   margin-bottom: 22px;
@@ -108,8 +96,8 @@
   justify-content: space-between;
   gap: 10px;
 
-  color: var(--module-color);
-  border-top: 1px solid #28364f;
+  color: var(--iap-button);
+  border-top: 1px solid var(--iap-border);
   padding-top: 15px;
   margin-top: auto;
 
@@ -121,7 +109,8 @@
   transition: transform 0.3s;
 }
 
-.hsh-intern .hsh-ref-card:hover .hsh-ref-link i {
+.hsh-intern .hsh-ref-card:hover .hsh-ref-link i,
+.hsh-intern .hsh-ref-card.active .hsh-ref-link i {
   transform: translateX(5px);
 }
 
@@ -131,14 +120,10 @@
   margin-top: 35px;
   padding: 35px;
 
-  background: linear-gradient(
-    145deg,
-    #182339,
-    #101827
-  );
+  background: var(--iap-surface);
 
-  border: 1px solid #334155;
-  border-top: 3px solid var(--module-color);
+  border: 1px solid var(--iap-border);
+  border-top: 3px solid var(--iap-button);
   border-radius: 22px;
 
   animation: hshModuleOpen 0.35s ease;
@@ -180,26 +165,27 @@
   display: grid;
   place-items: center;
 
-  background: #253148;
-  color: #f1f5ff;
-  border: 1px solid #334155;
+  background: var(--iap-raised);
+  color: var(--iap-text);
+  border: 1px solid var(--iap-border);
   border-radius: 12px;
   cursor: pointer;
   transition: 0.3s;
 }
 
 .hsh-intern .hsh-ref-close:hover {
-  background: #ef4444;
-  border-color: #ef4444;
+  background: var(--iap-mauve);
+  border-color: var(--iap-mauve);
+  color: var(--iap-text);
 }
 
 /* Sample Data Label */
 
 .hsh-intern .hsh-ref-demo-label {
   display: inline-block;
-  color: #a5b4fc;
-  background: #252b48;
-  border: 1px solid #3c4671;
+  color: var(--iap-text);
+  background: var(--iap-rose);
+  border: 1px solid var(--iap-rose);
   padding: 7px 14px;
   border-radius: 8px;
   font-size: 12px;
@@ -216,22 +202,22 @@
 }
 
 .hsh-intern .hsh-ref-data-card {
-  background: #0d1626;
+  background: var(--iap-bg);
   padding: 22px;
-  border: 1px solid #28364f;
+  border: 1px solid var(--iap-border);
   border-radius: 13px;
 }
 
 .hsh-intern .hsh-ref-data-card span {
   display: block;
-  color: #94a3b8;
+  color: var(--iap-muted);
   font-size: 13px;
   margin-bottom: 10px;
 }
 
 .hsh-intern .hsh-ref-data-card strong {
   display: block;
-  color: #f1f5ff;
+  color: var(--iap-text);
   font-size: 17px;
   font-weight: 650;
 }
@@ -239,8 +225,8 @@
 /* Progress Bar */
 
 .hsh-intern .hsh-ref-progress {
-  background: #0d1626;
-  border: 1px solid #28364f;
+  background: var(--iap-bg);
+  border: 1px solid var(--iap-border);
   padding: 22px;
   margin-top: 22px;
   border-radius: 14px;
@@ -253,13 +239,13 @@
 }
 
 .hsh-intern .hsh-ref-progress-title strong {
-  color: #34d399;
+  color: var(--iap-text);
 }
 
 .hsh-intern .hsh-ref-track {
   height: 12px;
   border-radius: 20px;
-  background: #28364f;
+  background: var(--iap-raised);
   overflow: hidden;
 }
 
@@ -267,8 +253,8 @@
   height: 100%;
   background: linear-gradient(
     90deg,
-    #6366f1,
-    #34d399
+    var(--iap-button),
+    var(--iap-text)
   );
   border-radius: 20px;
 }
@@ -278,7 +264,7 @@
 .hsh-intern .hsh-ref-image-section {
   margin-top: 35px;
   padding-top: 25px;
-  border-top: 1px solid #28364f;
+  border-top: 1px solid var(--iap-border);
 }
 
 .hsh-intern .hsh-ref-image {
@@ -286,9 +272,9 @@
   width: 100%;
   max-height: 650px;
   object-fit: contain;
-  border: 1px solid #334155;
+  border: 1px solid var(--iap-border);
   border-radius: 16px;
-  background: #0b1120;
+  background: var(--iap-bg);
   margin-top: 20px;
 }
 
@@ -301,15 +287,15 @@
 .hsh-intern .hsh-ref-missing {
   padding: 35px;
   text-align: center;
-  background: #0b1120;
-  border: 1px dashed #334155;
+  background: var(--iap-bg);
+  border: 1px dashed var(--iap-border);
   border-radius: 15px;
   margin-top: 20px;
 }
 
 .hsh-intern .hsh-ref-missing i {
   display: block;
-  color: #94a3b8;
+  color: var(--iap-muted);
   font-size: 35px;
   margin-bottom: 12px;
 }

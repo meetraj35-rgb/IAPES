@@ -1,3 +1,15 @@
+:root {
+  --mr-bg: var(--iap-bg);
+  --mr-panel: var(--iap-surface);
+  --mr-line: var(--iap-border);
+  --mr-text: var(--iap-text);
+  --mr-muted: var(--iap-muted);
+  --mr-accent: var(--iap-mauve);
+  --mr-primary: var(--iap-mauve);
+  --mr-glow: rgba(37, 40, 45, 0.05);
+  --mr-raised: var(--iap-raised);
+}
+
 .mr-admin-page,
 .mr-admin-page * {
   box-sizing: border-box;
@@ -146,9 +158,9 @@
 
 .mr-admin-tabs button:hover,
 .mr-admin-tabs button.mr-tab-active {
-  background: var(--mr-primary);
-  color: white;
-  border-color: var(--mr-primary);
+  background: var(--iap-rose);
+  color: var(--iap-text);
+  border-color: var(--iap-rose);
 }
 
 .mr-admin-search {
@@ -202,7 +214,7 @@
 .mr-admin-card:hover {
   transform: translateY(-5px);
   border-color: var(--mr-accent);
-  box-shadow: 0 15px 35px #00000033;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
 }
 
 .mr-admin-card-top {
@@ -273,8 +285,9 @@
 }
 
 .mr-admin-detail-btn:hover {
-  background: var(--mr-primary);
-  color: white;
+  background: var(--iap-rose);
+  color: var(--iap-text);
+  border-color: var(--iap-rose);
 }
 
 .mr-admin-detail {

@@ -55,8 +55,8 @@ function NotFound() {
     <div
       style={{
         minHeight: "70vh",
-        background: "#0B1120",
-        color: "#F1F5FF",
+        background: "var(--iap-bg)",
+        color: "var(--iap-text)",
         textAlign: "center",
         display: "flex",
         flexDirection: "column",
@@ -68,7 +68,7 @@ function NotFound() {
       <h1
         style={{
           fontSize: "100px",
-          color: "#A5B4FC",
+          color: "var(--iap-text)",
           margin: 0,
         }}
       >
@@ -77,15 +77,15 @@ function NotFound() {
 
       <h2>Page Not Found</h2>
 
-      <p style={{ color: "#A9B8CE" }}>
+      <p style={{ color: "var(--iap-muted)" }}>
         The page you are looking for does not exist.
       </p>
 
       <Link
         to="/"
         style={{
-          background: "#4F46E5",
-          color: "#F1F5FF",
+          background: "var(--iap-button)",
+          color: "var(--iap-button-text)",
           padding: "12px 25px",
           borderRadius: "8px",
           textDecoration: "none",

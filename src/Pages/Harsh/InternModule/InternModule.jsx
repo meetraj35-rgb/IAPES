@@ -10,7 +10,7 @@ const modules = [
     id: 1,
     title: "Intern Dashboard",
     icon: "bi-speedometer2",
-    color: "#818cf8",
+    color: "#25282D",
     description:
       "View internship activities, progress and important updates.",
     reference: "Combined Module Summary",
@@ -26,7 +26,7 @@ const modules = [
     id: 2,
     title: "My Profile",
     icon: "bi-person-circle",
-    color: "#34d399",
+    color: "#25282D",
     description:
       "View personal information, internship role and assigned batch.",
     reference: "05a - Intern Batches",
@@ -43,7 +43,7 @@ const modules = [
     id: 3,
     title: "Attendance",
     icon: "bi-calendar-check",
-    color: "#c084fc",
+    color: "#25282D",
     description:
       "Track attendance, present days, leaves and absence records.",
     reference: "08 - Attendance Hub",
@@ -60,7 +60,7 @@ const modules = [
     id: 4,
     title: "My Tasks",
     icon: "bi-list-task",
-    color: "#60a5fa",
+    color: "#25282D",
     description:
       "View assigned tasks, deadlines and submission status.",
     reference: "10a - Tasks & Evaluation Hub",
@@ -76,7 +76,7 @@ const modules = [
     id: 5,
     title: "Daily Logbook",
     icon: "bi-journal-text",
-    color: "#34d399",
+    color: "#25282D",
     description:
       "Record daily work, completed activities and learning progress.",
     reference: "09 - Intern Logbook Hub",
@@ -93,7 +93,7 @@ const modules = [
     id: 6,
     title: "Project Team",
     icon: "bi-people",
-    color: "#c084fc",
+    color: "#25282D",
     description:
       "View project information, team members and assigned mentors.",
     reference: "07a - Project Teams",
@@ -111,7 +111,7 @@ const modules = [
     id: 7,
     title: "Performance",
     icon: "bi-bar-chart-line",
-    color: "#818cf8",
+    color: "#25282D",
     description:
       "Understand task evaluations, feedback and internship progress.",
     reference: "10a - Tasks & Evaluation Hub",
@@ -127,7 +127,7 @@ const modules = [
     id: 8,
     title: "Certificates",
     icon: "bi-award",
-    color: "#34d399",
+    color: "#25282D",
     description:
       "View internship completion certificate and letter status.",
     reference: "11 - Completion Certificates & Letters",
@@ -302,7 +302,7 @@ export default function InternModule() {
                   key={label}
                 >
                   <span>{label}</span>
-                  <strong>{value}</strong>
+                  <strong className="iap-badge">{value}</strong>
                 </div>
 
               ))}

@@ -3,11 +3,8 @@
   width: 100%;
   min-height: 75vh;
   padding: 48px max(20px, calc((100% - 1080px) / 2));
-  background:
-    radial-gradient(ellipse at 90% 0%, #222452, transparent 38%),
-    #0b1120;
-  color: #f1f5ff;
-  color-scheme: dark;
+  background: var(--iap-bg);
+  color: var(--iap-text);
   text-align: left;
 }
 
@@ -20,7 +17,7 @@
 .nisar-contact .nc-intro {
   max-width: 62ch;
   margin: 0 0 28px;
-  color: #a9b8ce;
+  color: var(--iap-muted);
   line-height: 1.7;
 }
 
@@ -34,14 +31,14 @@
 .nc-info,
 .nc-form {
   padding: clamp(20px, 3vw, 32px);
-  border: 1px solid #28364f;
+  border: 1px solid var(--iap-border);
   border-radius: 18px;
-  background: #131d31;
+  background: var(--iap-surface);
 }
 
 .nisar-contact h2 {
   margin: 0 0 18px;
-  color: #f1f5ff;
+  color: var(--iap-text);
   font-size: 1.4rem;
 }
 
@@ -52,19 +49,19 @@
 
 .nc-info dt {
   margin: 22px 0 6px;
-  color: #f1f5ff;
+  color: var(--iap-text);
   font-weight: 700;
 }
 
 .nc-info address {
   margin-bottom: 8px;
-  color: #a9b8ce;
+  color: var(--iap-muted);
   font-style: normal;
   line-height: 1.7;
 }
 
 .nc-info a {
-  color: #a5b4fc;
+  color: var(--iap-button);
   text-underline-offset: 4px;
   overflow-wrap: anywhere;
 }
@@ -81,7 +78,7 @@
 .nc-form label {
   display: grid;
   gap: 6px;
-  color: #f1f5ff;
+  color: var(--iap-text);
   font-weight: 600;
 }
 
@@ -92,10 +89,10 @@
   width: 100%;
   min-width: 0;
   padding: 11px 12px;
-  border: 1px solid #28364f;
+  border: 1px solid var(--iap-border);
   border-radius: 8px;
-  background: #0b1120;
-  color: #f1f5ff;
+  background: var(--iap-surface);
+  color: var(--iap-text);
   font: inherit;
 }
 
@@ -105,25 +102,28 @@
 
 .nc-form button {
   padding: 12px 18px;
-  border: 1px solid #4f46e5;
+  border: 1px solid var(--iap-button);
   border-radius: 9px;
-  background: #4f46e5;
-  color: #f1f5ff;
+  background: var(--iap-button);
+  color: var(--iap-text);
   font: inherit;
   font-weight: 700;
   cursor: pointer;
 }
 
 .nc-form button:hover {
-  border-color: #a5b4fc;
+  opacity: 0.9;
+  background: var(--iap-rose);
+  border-color: var(--iap-rose);
+  color: var(--iap-text);
 }
 
 .nc-form small {
-  color: #a9b8ce;
+  color: var(--iap-muted);
 }
 
 .nisar-contact :focus-visible {
-  outline: 2px solid #a5b4fc;
+  outline: 2px solid var(--iap-focus);
   outline-offset: 3px;
 }
 

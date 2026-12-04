@@ -1,19 +1,19 @@
 .admin-login-page {
   background: radial-gradient(
     ellipse at 50% 10%,
-    #222452 0%,
+    rgba(37, 40, 45, 0.05) 0%,
     transparent 55%
-  ), #0b1120;
+  ), var(--iap-bg);
 }
 
 .iap-admin-login-card {
   width: 100%;
   max-width: 470px;
   padding: 40px;
-  background: #131d31;
-  border: 1px solid #28364f;
+  background: var(--iap-surface);
+  border: 1px solid var(--iap-border);
   border-radius: 24px;
-  box-shadow: 0 25px 70px #00000055;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.06);
 }
 
 .iap-admin-login-heading {
@@ -27,37 +27,37 @@
   margin: 0 auto 25px;
   display: grid;
   place-items: center;
-  border: 1px solid #4f46e5;
+  border: 1px solid var(--iap-button);
   border-radius: 25px;
-  background: #222452;
-  color: #a5b4fc;
+  background: rgba(37, 40, 45, 0.05);
+  color: var(--iap-button);
   font-size: 40px;
-  box-shadow: 0 0 35px #4f46e533;
+  box-shadow: 0 0 35px rgba(0, 0, 0, 0.08);
 }
 
 .iap-admin-login-heading h1 {
   font-size: 34px;
   font-weight: 800;
-  color: #f1f5ff;
+  color: var(--iap-text);
   margin: 15px 0 10px;
 }
 
 .iap-admin-login-heading p {
   font-size: 14px;
-  color: #a9b8ce;
+  color: var(--iap-muted);
 }
 
 .iap-admin-security {
   text-align: center;
-  color: #a9b8ce;
+  color: var(--iap-muted);
   font-size: 12px;
-  border-top: 1px solid #28364f;
+  border-top: 1px solid var(--iap-border);
   padding-top: 20px;
   margin-top: 25px;
 }
 
 .iap-admin-security i {
-  color: #a5b4fc;
+  color: var(--iap-button);
   margin-right: 6px;
 }
 

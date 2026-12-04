@@ -1,17 +1,10 @@
 import React from "react";
+import "../Style/Nisar/Footer.css";
 
 function Footer() {
   return (
-    <footer
-      style={{
-        background: "#0B1120",
-        color: "#A9B8CE",
-        padding: "25px",
-        textAlign: "center",
-        borderTop: "1px solid #28364F",
-      }}
-    >
-      <h3 style={{ color: "#A5B4FC" }}>IAPES</h3>
+    <footer className="iap-footer">
+      <h3>IAPES</h3>
 
       <p>Internship Management System</p>
 

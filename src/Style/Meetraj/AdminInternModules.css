@@ -1,3 +1,15 @@
+:root {
+  --mr-bg: var(--iap-bg);
+  --mr-panel: var(--iap-surface);
+  --mr-line: var(--iap-border);
+  --mr-text: var(--iap-text);
+  --mr-muted: var(--iap-muted);
+  --mr-accent: var(--iap-mauve);
+  --mr-primary: var(--iap-mauve);
+  --mr-glow: rgba(37, 40, 45, 0.05);
+  --mr-raised: var(--iap-raised);
+}
+
 .mr-intern-page,
 .mr-intern-page * {
   box-sizing: border-box;
@@ -195,13 +207,13 @@
 }
 
 .mr-intern-menu.mr-intern-active {
-  background: var(--mr-primary);
-  color: white;
-  box-shadow: 0 5px 15px #4f46e533;
+  background: var(--iap-rose);
+  color: var(--iap-text);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
 }
 
 .mr-intern-menu.mr-intern-active i {
-  color: white;
+  color: var(--iap-text);
 }
 
 .mr-intern-back {
@@ -338,9 +350,9 @@
   width: 36px;
   height: 36px;
   margin: auto;
-  background: var(--mr-primary);
+  background: var(--mr-accent);
   border-radius: 50%;
-  color: white;
+  color: var(--iap-text);
   font-weight: 700;
 }
 
@@ -368,10 +380,10 @@
   justify-content: center;
   gap: 9px;
   padding: 12px 18px;
-  background: var(--mr-primary);
-  border: 1px solid var(--mr-primary);
+  background: var(--mr-accent);
+  border: 1px solid var(--mr-accent);
   border-radius: 9px;
-  color: white;
+  color: var(--iap-text);
   font-weight: 600;
   font-size: 13px;
   cursor: pointer;
@@ -380,6 +392,9 @@
 
 .mr-intern-navigation button:hover:not(:disabled) {
   transform: translateY(-3px);
+  background: var(--iap-rose);
+  color: var(--iap-text);
+  border-color: var(--iap-rose);
 }
 
 .mr-intern-navigation button:disabled {

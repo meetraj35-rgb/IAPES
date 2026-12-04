@@ -1,4 +1,4 @@
-/* Gallery ka dark navy background aur top-right purple glow */
+/* Gallery theme - neutral with pink badge-style selected filter */
 .nisar-gallery {
   box-sizing: border-box;
   width: 100%;
@@ -6,47 +6,46 @@
   min-height: 80vh;
   margin: 0;
   padding: 48px max(20px, calc((100% - 1080px) / 2));
-  background: radial-gradient(ellipse at 90% 0%, #222452, transparent 38%),
-              #0B1120;
-  color: #F1F5FF;
+  background: var(--iap-bg);
+  color: var(--iap-text);
 }
 
 .nisar-gallery h1 {
-  color: #F1F5FF;
+  color: var(--iap-text);
 }
 
 .nisar-gallery > p {
-  color: #A9B8CE;
+  color: var(--iap-muted);
 }
 
 /* Photo cards */
 .nisar-gallery .ng-card {
-  background: #131D31;
-  border: 1px solid #28364F;
-  color: #F1F5FF;
+  background: var(--iap-surface);
+  border: 1px solid var(--iap-border);
+  color: var(--iap-text);
 }
 
 .nisar-gallery .ng-card img {
-  background: #0B1120;
+  background: var(--iap-bg);
 }
 
 .nisar-gallery .ng-card:hover,
 .nisar-gallery .ng-card:focus-visible {
-  outline: 2px solid #A5B4FC;
-  color: #A5B4FC;
+  outline: 2px solid var(--iap-focus);
+  color: var(--iap-text);
 }
 
-/* All, Recruitment aur Documents buttons */
+/* Filter buttons - selected filter looks like a badge */
 .nisar-gallery .ng-filters button {
-  background: #131D31;
-  border: 1px solid #28364F;
-  color: #F1F5FF;
+  background: var(--iap-surface);
+  border: 1px solid var(--iap-border);
+  color: var(--iap-text);
 }
 
 .nisar-gallery .ng-filters button[aria-pressed="true"] {
-  background: #4F46E5;
-  border-color: #4F46E5;
-  color: #F1F5FF;
+  background: var(--iap-rose);
+  border-color: var(--iap-rose);
+  color: var(--iap-text);
 }
 .nisar-gallery .ng-filters {
   display: flex;
@@ -71,8 +70,8 @@
   display: block;
   overflow: hidden;
   border-radius: 14px;
-  background: #131d31;
-  color: #f1f5ff;
+  background: var(--iap-surface);
+  color: var(--iap-text);
   text-decoration: none;
 }
 
@@ -81,7 +80,7 @@
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: contain;
-  background: #0b1120;
+  background: var(--iap-bg);
 }
 
 .nisar-gallery .ng-card span {

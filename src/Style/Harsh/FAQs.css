@@ -6,9 +6,9 @@
 
 .hsh-faq .hsh-faq-search input {
   width: 100%;
-  background: #131d31;
-  border: 1px solid #334155;
-  color: #ffffff;
+  background: var(--iap-surface);
+  border: 1px solid var(--iap-border);
+  color: var(--iap-text);
   padding: 17px 22px;
   border-radius: 12px;
   font-size: 16px;
@@ -17,12 +17,12 @@
 }
 
 .hsh-faq .hsh-faq-search input::placeholder {
-  color: #94a3b8;
+  color: var(--iap-muted);
 }
 
 .hsh-faq .hsh-faq-search input:focus {
-  border-color: #818cf8;
-  box-shadow: 0 0 0 4px #6366f120;
+  border-color: var(--iap-focus);
+  box-shadow: 0 0 0 4px rgba(37, 40, 45, 0.08);
 }
 
 /* Category Filters */
@@ -38,9 +38,9 @@
 .hsh-faq .hsh-faq-filters button {
   padding: 10px 20px;
   border-radius: 30px;
-  background: #172033;
-  border: 1px solid #334155;
-  color: #cbd5e1;
+  background: var(--iap-surface);
+  border: 1px solid var(--iap-border);
+  color: var(--iap-text);
   font-weight: 600;
   cursor: pointer;
   transition: 0.3s;
@@ -48,9 +48,9 @@
 
 .hsh-faq .hsh-faq-filters button:hover,
 .hsh-faq .hsh-faq-filters button.selected {
-  background: #4f46e5;
-  color: white;
-  border-color: #818cf8;
+  background: var(--iap-rose);
+  color: var(--iap-text);
+  border-color: var(--iap-rose);
 }
 
 /* Accordion */
@@ -61,8 +61,8 @@
 }
 
 .hsh-faq .hsh-faq-item {
-  background: #131d31;
-  border: 1px solid #28364f;
+  background: var(--iap-surface);
+  border: 1px solid var(--iap-border);
   border-radius: 14px;
   margin-bottom: 15px;
   overflow: hidden;
@@ -70,12 +70,12 @@
 }
 
 .hsh-faq .hsh-faq-item:hover {
-  border-color: #6366f1;
+  border-color: var(--iap-control-border);
 }
 
 .hsh-faq .hsh-faq-item.opened {
-  border-color: #818cf8;
-  background: #19253d;
+  border-color: var(--iap-control-border);
+  background: var(--iap-raised);
 }
 
 .hsh-faq .hsh-faq-question {
@@ -85,7 +85,7 @@
   justify-content: space-between;
   text-align: left;
   gap: 15px;
-  color: white;
+  color: var(--iap-text);
   background: transparent;
   border: none;
   padding: 22px;
@@ -100,8 +100,8 @@
   height: 32px;
   display: grid;
   place-items: center;
-  background: #30375b;
-  color: #a5b4fc;
+  background: var(--iap-raised);
+  color: var(--iap-button);
   font-size: 23px;
   border-radius: 8px;
 }
