@@ -1,8 +1,8 @@
 
 import React from "react";
 import { Link } from "react-router-dom";
-import "../../Style/Harsh/About.css";
-import "../../Style/Harsh/InternModule.css";
+import "../../../Style/Harsh/About.css";
+import "../../../Style/Harsh/InternModule.css";
 
 const features = [
   {

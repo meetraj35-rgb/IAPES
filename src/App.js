@@ -15,7 +15,7 @@ import "./App.css";
 // ==============================
 
 import Header from "./Components/Header";
-import Cta from "./Components/CTA";
+import Cta from "./Components/Cta";
 import Footer from "./Components/Footer";
 
 // ==============================
@@ -33,7 +33,7 @@ import AdminInternMdule from "./Pages/Meetraj/AdminInternMdule";
 import About from "./Pages/Harsh/About";
 import FAQs from "./Pages/Harsh/FAQs";
 import HowToApply from "./Pages/Harsh/HowToApply";
-import InternModule from "./Pages/Harsh/InternModule";
+import InternModule from "./Pages/Harsh/InternModule/InternModule";
 
 // ==============================
 // Nisar Pages
