@@ -3,64 +3,110 @@ import "../../Style/Nisar/CandidateModule.css";
 
 const stages = [
   {
-    button: "Applications",
-    title: "Track internship applications",
+    name: "Applications",
+    title: "Candidate applications",
     description:
-      "Admins can add applicants, search candidate records and check who has been scheduled, interviewed, shortlisted or rejected.",
-    image: "candidates.png",
-    alt: "Candidates dashboard showing applicant counts and status filters",
+      "The internship team uses the Candidates module to manage applicants and track their progress through selection.",
+    features: [
+      {
+        title: "Applicant records",
+        text: "Add an applicant manually or search for an existing candidate.",
+      },
+      {
+        title: "Selection status",
+        text: "View applied, scheduled, interviewed, shortlisted and rejected candidates.",
+      },
+      {
+        title: "Recruitment history",
+        text: "Filter active and archived records to review a recruitment cycle.",
+      },
+    ],
   },
   {
-    button: "Interviews",
-    title: "Organise interview batches",
+    name: "Interview Batches",
+    title: "Interview scheduling",
     description:
-      "Admins can set the interview date, time, location and seat limit, then assign candidates to a batch.",
-    image: "interview.png",
-    alt: "Interview batch form with scheduling and capacity fields",
+      "The team groups candidates into interview sessions and manages the seats available in each batch.",
+    features: [
+      {
+        title: "Session details",
+        text: "Set the interview date, start time, end time and location.",
+      },
+      {
+        title: "Seat capacity",
+        text: "Choose the maximum number of candidates and check which batches have open slots.",
+      },
+      {
+        title: "Candidate assignment",
+        text: "Assign candidates to a batch and view the list scheduled for that session.",
+      },
+    ],
   },
   {
-    button: "Offer letters",
-    title: "Prepare internship offers",
+    name: "Offer Letters",
+    title: "Internship offer letters",
     description:
-      "Admins can select a shortlisted candidate, prepare an offer using a template and track whether the offer is accepted or rejected.",
-    image: "offer-letter.png",
-    alt: "Offer Letters dashboard showing templates and offer status",
+      "After selection, the team prepares an internship offer and tracks the candidate’s response.",
+    features: [
+      {
+        title: "Letter templates",
+        text: "Choose a reusable template for one candidate or generate offers in bulk.",
+      },
+      {
+        title: "Offer details",
+        text: "Enter the role, duration, joining date and working hours, then preview the letter.",
+      },
+      {
+        title: "Offer status",
+        text: "Track drafts, accepted offers and rejected offers. Acceptance creates an intern account in IAPES.",
+      },
+    ],
   },
 ];
 
 export default function CandidateModule() {
-  const [selectedIndex, setSelectedIndex] = useState(0);
-  const selectedStage = stages[selectedIndex];
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeStage = stages[activeIndex];
 
   return (
-    <main className="nisar-candidate">
-      <h1>Candidate Module</h1>
-      <p>Explore how IAPES manages recruitment from application to offer.</p>
+    <section className="nisar-candidate" aria-labelledby="candidate-title">
+      <h1 id="candidate-title">Candidate Module</h1>
+      <p className="nm-intro">
+        Follow the recruitment process from the first application to an
+        internship offer.
+      </p>
 
       <div className="nm-buttons" role="group" aria-label="Recruitment stages">
         {stages.map((stage, index) => (
           <button
-            key={stage.button}
+            key={stage.name}
             type="button"
-            aria-pressed={selectedIndex === index}
-            onClick={() => setSelectedIndex(index)}
+            aria-pressed={activeIndex === index}
+            aria-controls="candidate-details"
+            onClick={() => setActiveIndex(index)}
           >
-            {stage.button}
+            {stage.name}
           </button>
         ))}
       </div>
 
-      <section className="nm-panel" aria-label={selectedStage.title}>
-        <div>
-          <h2>{selectedStage.title}</h2>
-          <p>{selectedStage.description}</p>
-        </div>
+      <section
+        id="candidate-details"
+        className="nm-panel"
+        aria-labelledby="stage-title"
+      >
+        <h2 id="stage-title">{activeStage.title}</h2>
+        <p className="nm-description">{activeStage.description}</p>
 
-        <img
-          src={process.env.PUBLIC_URL + "/images/" + selectedStage.image}
-          alt={selectedStage.alt}
-        />
+        <div className="nm-features">
+          {activeStage.features.map((feature) => (
+            <article className="nm-feature" key={feature.title}>
+              <h3>{feature.title}</h3>
+              <p>{feature.text}</p>
+            </article>
+          ))}
+        </div>
       </section>
-    </main>
+    </section>
   );
 }

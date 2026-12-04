@@ -1,54 +1,97 @@
 .nisar-candidate {
-  max-width: 960px;
-  margin: 48px auto;
-  padding: 0 18px;
-  color: #17263c;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 75vh;
+  padding: 48px max(20px, calc((100% - 1080px) / 2));
+  background:
+    radial-gradient(ellipse at 90% 0%, #222452, transparent 38%),
+    #0b1120;
+  color: #f1f5ff;
+  text-align: left;
+}
+
+.nisar-candidate h1 {
+  margin: 0 0 10px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+}
+
+.nisar-candidate .nm-intro,
+.nisar-candidate .nm-description {
+  max-width: 70ch;
+  margin: 0;
+  color: #a9b8ce;
+  line-height: 1.7;
 }
 
 .nm-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 22px 0;
+  gap: 10px;
+  margin: 24px 0;
 }
 
 .nm-buttons button {
-  padding: 10px 16px;
-  border: 1px solid #96a9b9;
-  border-radius: 20px;
-  background: white;
-  color: #17263c;
+  padding: 10px 18px;
+  border: 1px solid #28364f;
+  border-radius: 22px;
+  background: #131d31;
+  color: #f1f5ff;
   font: inherit;
+  font-weight: 600;
   cursor: pointer;
 }
 
 .nm-buttons button[aria-pressed="true"] {
-  border-color: #09634f;
-  background: #09634f;
-  color: white;
+  border-color: #4f46e5;
+  background: #4f46e5;
 }
 
-.nm-panel {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-  align-items: start;
-  gap: 22px;
-  padding: 24px;
-  border: 1px solid #d7e1ec;
-  border-radius: 16px;
-  background: #f4f8fa;
+.nm-buttons button:hover {
+  border-color: #a5b4fc;
+}
+
+.nm-buttons button:focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 3px;
+}
+
+.nisar-candidate .nm-panel {
+  display: block;
+  padding: clamp(20px, 4vw, 32px);
+  border: 1px solid #28364f;
+  border-radius: 18px;
+  background: #131d31;
 }
 
 .nm-panel h2 {
-  margin-top: 0;
+  margin: 0 0 10px;
+  color: #f1f5ff;
+  font-size: clamp(1.4rem, 3vw, 2rem);
 }
 
-.nm-panel p {
-  line-height: 1.7;
+.nm-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 14px;
+  margin-top: 24px;
 }
 
-.nm-panel img {
-  display: block;
-  width: 100%;
-  border-radius: 8px;
+.nm-feature {
+  padding: 18px;
+  border: 1px solid #28364f;
+  border-radius: 12px;
+  background: #0b1120;
+}
+
+.nm-feature h3 {
+  margin: 0 0 8px;
+  color: #a5b4fc;
+  font-size: 1.05rem;
+}
+
+.nm-feature p {
+  margin: 0;
+  color: #a9b8ce;
+  line-height: 1.65;
 }
