@@ -1,0 +1,134 @@
+:root {
+  --mr-bg: #0b1120;
+  --mr-panel: #131d31;
+  --mr-line: #28364f;
+  --mr-text: #f1f5ff;
+  --mr-muted: #a9b8ce;
+  --mr-accent: #a5b4fc;
+  --mr-primary: #4f46e5;
+  --mr-glow: #222452;
+}
+
+.mr-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--mr-bg);
+  border-bottom: 1px solid var(--mr-line);
+  font-family: "Poppins", "Segoe UI", sans-serif;
+}
+
+.mr-navbar {
+  max-width: 1600px;
+  margin: auto;
+  min-height: 80px;
+  padding: 12px 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.mr-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--mr-text);
+  flex-shrink: 0;
+}
+
+.mr-logo {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--mr-primary);
+  color: white;
+  font-size: 25px;
+  box-shadow: 0 0 25px #4f46e54d;
+}
+
+.mr-brand h2 {
+  font-size: 25px;
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--mr-text);
+}
+
+.mr-brand h2 span {
+  color: var(--mr-accent);
+}
+
+.mr-brand small {
+  color: var(--mr-muted);
+  font-size: 10px;
+}
+
+.mr-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mr-nav-link {
+  text-decoration: none;
+  color: var(--mr-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 9px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: 0.3s;
+}
+
+.mr-nav-link:hover,
+.mr-nav-link.mr-active {
+  color: var(--mr-accent);
+  background: var(--mr-glow);
+}
+
+.mr-menu-button {
+  display: none;
+  background: var(--mr-panel);
+  color: var(--mr-text);
+  border: 1px solid var(--mr-line);
+  border-radius: 10px;
+  padding: 8px 13px;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+@media (max-width: 1200px) {
+  .mr-menu-button {
+    display: block;
+  }
+
+  .mr-nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 20px;
+    background: var(--mr-bg);
+    border-bottom: 1px solid var(--mr-line);
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+
+  .mr-nav-links.mr-nav-open {
+    display: flex;
+  }
+
+  .mr-nav-link {
+    padding: 12px 16px;
+  }
+}

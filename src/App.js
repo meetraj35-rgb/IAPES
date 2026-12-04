@@ -1,3 +1,5 @@
+import React from "react";
+
 import {
   BrowserRouter,
   Link,
@@ -6,45 +8,195 @@ import {
   useInRouterContext,
 } from "react-router-dom";
 
-import Contact from "./Pages/Nisar/Contact";
-import CandidateModule from "./Pages/Nisar/CandidateModule";
-import Gallery from "./Pages/Nisar/Gallery";
+import "./App.css";
+
+// ==============================
+// Common Components
+// ==============================
+
+import Header from "./Components/Header";
+import Cta from "./Components/CTA";
+import Footer from "./Components/Footer";
+
+// ==============================
+// Meetraj Pages
+// ==============================
+
+import Home from "./Pages/Meetraj/Home";
+import Admin from "./Pages/Meetraj/Admin";
+import AdminInternMdule from "./Pages/Meetraj/AdminInternMdule";
+
+// ==============================
+// Harsh Pages
+// ==============================
+
 import About from "./Pages/Harsh/About";
 import FAQs from "./Pages/Harsh/FAQs";
 import HowToApply from "./Pages/Harsh/HowToApply";
 import InternModule from "./Pages/Harsh/InternModule";
-function ProjectRoutes() {
+
+// ==============================
+// Nisar Pages
+// ==============================
+
+import Contact from "./Pages/Nisar/Contact";
+import CandidateModule from "./Pages/Nisar/CandidateModule";
+import Gallery from "./Pages/Nisar/Gallery";
+
+// ==============================
+// 404 Page
+// ==============================
+
+function NotFound() {
   return (
-    <Routes>
-      <Route path="/about" element={<About />} />
+    <div
+      style={{
+        minHeight: "70vh",
+        background: "#0B1120",
+        color: "#F1F5FF",
+        textAlign: "center",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "30px",
+      }}
+    >
+      <h1
+        style={{
+          fontSize: "100px",
+          color: "#A5B4FC",
+          margin: 0,
+        }}
+      >
+        404
+      </h1>
 
-<Route path="/faqs" element={<FAQs />} />
+      <h2>Page Not Found</h2>
 
-<Route path="/how-to-apply" element={<HowToApply />} />
+      <p style={{ color: "#A9B8CE" }}>
+        The page you are looking for does not exist.
+      </p>
 
-<Route path="/intern-module" element={<InternModule />} />
-      <Route
-        path="/"
-        element={
-          <main>
-            <h1>IAPES</h1>
-            <p>Page kholne ke liye link par click karo.</p>
-
-            <ul>
-              <li><Link to="/contact">Contact Us</Link></li>
-              <li><Link to="/admin/candidates">Candidate Module</Link></li>
-              <li><Link to="/gallery">Gallery</Link></li>
-            </ul>
-          </main>
-        }
-      />
-
-      <Route path="/contact" element={<Contact />} />
-      <Route path="/admin/candidates" element={<CandidateModule />} />
-      <Route path="/gallery" element={<Gallery />} />
-    </Routes>
+      <Link
+        to="/"
+        style={{
+          background: "#4F46E5",
+          color: "#F1F5FF",
+          padding: "12px 25px",
+          borderRadius: "8px",
+          textDecoration: "none",
+          marginTop: "20px",
+        }}
+      >
+        Back to Home
+      </Link>
+    </div>
   );
 }
+
+// ==============================
+// Website Layout & Routes
+// ==============================
+
+function ProjectRoutes() {
+  return (
+    <div className="app-layout">
+
+      {/* Common Header */}
+      <Header />
+
+      <main className="app-main">
+
+        <Routes>
+
+          {/* Meetraj Routes */}
+
+          <Route
+            path="/"
+            element={
+              <>
+                <Home />
+                <Cta />
+              </>
+            }
+          />
+
+          <Route
+            path="/admin"
+            element={<Admin />}
+          />
+
+          <Route
+            path="/admin/intern-module"
+            element={<AdminInternMdule />}
+          />
+
+          {/* Harsh Routes */}
+
+          <Route
+            path="/about"
+            element={<About />}
+          />
+
+          <Route
+            path="/faqs"
+            element={<FAQs />}
+          />
+
+          <Route
+            path="/how-to-apply"
+            element={<HowToApply />}
+          />
+
+          <Route
+            path="/intern-module"
+            element={<InternModule />}
+          />
+
+          {/* Nisar Routes */}
+
+          <Route
+            path="/contact"
+            element={<Contact />}
+          />
+
+          <Route
+            path="/candidate-module"
+            element={<CandidateModule />}
+          />
+
+          <Route
+            path="/admin/candidates"
+            element={<CandidateModule />}
+          />
+
+          <Route
+            path="/gallery"
+            element={<Gallery />}
+          />
+
+          {/* 404 Route */}
+
+          <Route
+            path="*"
+            element={<NotFound />}
+          />
+
+        </Routes>
+
+      </main>
+
+      {/* Common Footer */}
+      <Footer />
+
+    </div>
+  );
+}
+
+// ==============================
+// Main App Component
+// ==============================
 
 export default function App() {
   const routerAlreadyExists = useInRouterContext();
