@@ -367,3 +367,33 @@
     animation: none;
   }
 }
+/* IAPES White Navbar Logo */
+
+.iapes-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.iapes-navbar-logo {
+  width: 85px;
+  height: 65px;
+  object-fit: contain;
+  background: transparent;
+  transition: transform 0.3s ease;
+}
+
+.iapes-brand:hover .iapes-navbar-logo {
+  transform: scale(1.05);
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+  .iapes-navbar-logo {
+    width: 65px;
+    height: 50px;
+  }
+}

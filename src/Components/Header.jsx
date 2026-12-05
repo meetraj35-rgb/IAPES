@@ -57,23 +57,13 @@ function Header() {
 
       <div className="mr-navbar">
 
-        {/* Website Logo */}
-
-        <NavLink
-          to="/"
-          className="mr-brand"
-          onClick={closeMenu}
-        >
-          <div className="mr-logo">
-            <i className="bi bi-mortarboard-fill"></i>
-          </div>
-
-          <div>
-            <h2>IAPES<span>.</span></h2>
-            <small>Internship Management</small>
-          </div>
-        </NavLink>
-
+ <Link to="/" className="iapes-brand">
+  <img
+    src={`${process.env.PUBLIC_URL}/iapes-white-logo.png`}
+    alt="IAPES"
+    className="iapes-navbar-logo"
+  />
+</Link>
         {/* Mobile Menu Button */}
 
         <button
