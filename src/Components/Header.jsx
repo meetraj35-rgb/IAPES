@@ -86,24 +86,6 @@ function Header() {
           <i className={`bi bi-${open ? "x-lg" : "list"}`}></i>
         </button>
 
-        {/* Theme Toggle */}
-
-        <button
-          className="mr-theme-button"
-          type="button"
-          onClick={() => {
-            const next =
-              document.documentElement.getAttribute('data-theme') === 'dark'
-                ? 'light'
-                : 'dark';
-            document.documentElement.setAttribute('data-theme', next === 'dark' ? 'dark' : '');
-            localStorage.setItem('iapes-theme', next);
-          }}
-          aria-label="Switch theme"
-        >
-          <i className={document.documentElement.getAttribute('data-theme') === 'dark' ? "bi bi-sun" : "bi bi-moon-stars"}></i>
-        </button>
-
         {/* Navigation Links */}
 
         <nav
@@ -111,7 +93,7 @@ function Header() {
             open ? "mr-nav-open" : ""
           }`}
         >
-
+          
           {links.map((link) => (
             <NavLink
               key={link.path}

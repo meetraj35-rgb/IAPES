@@ -4,9 +4,9 @@
   --mr-line: var(--iap-border);
   --mr-text: var(--iap-text);
   --mr-muted: var(--iap-muted);
-  --mr-accent: var(--iap-mauve);
-  --mr-primary: var(--iap-mauve);
-  --mr-glow: rgba(37, 40, 45, 0.05);
+  --mr-accent: var(--iap-accent);
+  --mr-primary: var(--iap-button);
+  --mr-glow: rgba(79, 70, 229, 0.05);
 }
 
 .mr-header {
@@ -45,7 +45,7 @@
   place-items: center;
   border-radius: 14px;
   background: var(--mr-primary);
-  color: var(--iap-text);
+  color: var(--iap-button-text);
   font-size: 25px;
   box-shadow: 0 0 25px rgba(0, 0, 0, 0.08);
 }
@@ -174,10 +174,10 @@
   justify-content: center;
   gap: 9px;
   padding: 11px 17px;
-  border: 1px solid var(--iap-mauve);
+  border: 1px solid var(--iap-button);
   border-radius: 9px;
-  background: var(--iap-mauve);
-  color: var(--iap-text);
+  background: var(--iap-button);
+  color: var(--iap-button-text);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -186,7 +186,7 @@
 }
 
 .mr-login-button:hover {
-  background: var(--iap-rose);
+  background: var(--iap-badge-bg);
   color: var(--iap-text);
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
 }
@@ -258,13 +258,13 @@
   place-items: center;
   border-radius: 10px;
   background: var(--iap-raised);
-  color: var(--iap-mauve);
+  color: var(--iap-accent);
   font-size: 19px;
 }
 
 .mr-dropdown-item:hover .mr-dropdown-icon {
-  background: var(--iap-mauve);
-  color: var(--iap-text);
+  background: var(--iap-button);
+  color: var(--iap-button-text);
 }
 
 /* Dropdown Text */

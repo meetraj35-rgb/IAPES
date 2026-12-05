@@ -4,9 +4,9 @@
   --auth-border: var(--iap-border);
   --auth-text: var(--iap-text);
   --auth-muted: var(--iap-muted);
-  --auth-accent: var(--iap-button);
+  --auth-accent: var(--iap-accent);
   --auth-primary: var(--iap-button);
-  --auth-gradient: rgba(37, 40, 45, 0.05);
+  --auth-gradient: rgba(79, 70, 229, 0.05);
 
   min-height: 100vh;
   display: flex;
@@ -61,7 +61,7 @@
   display: grid;
   place-items: center;
   font-size: 37px;
-  color: var(--iap-text);
+  color: var(--iap-button-text);
   margin-bottom: 25px;
   box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
 }
@@ -171,7 +171,7 @@
 
 .iap-auth-input:focus-within {
   border-color: var(--auth-accent);
-  box-shadow: 0 0 0 3px rgba(37, 40, 45, 0.08);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.08);
 }
 
 .iap-auth-input > i {
@@ -236,7 +236,7 @@
   border: none;
   border-radius: 10px;
   background: var(--auth-primary);
-  color: var(--iap-text);
+  color: var(--iap-button-text);
   font-family: inherit;
   font-size: 15px;
   font-weight: 650;
@@ -246,7 +246,7 @@
 
 .iap-auth-submit:hover {
   transform: translateY(-3px);
-  background: var(--iap-rose);
+  background: var(--iap-badge-bg);
   color: var(--iap-text);
 }
 
@@ -401,7 +401,7 @@
   margin-top: 25px;
   background: linear-gradient(
     135deg,
-    rgba(37, 40, 45, 0.05),
+    rgba(79, 70, 229, 0.05),
     var(--auth-panel)
   );
   border: 1px solid var(--auth-border);
@@ -420,8 +420,8 @@
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  background: rgba(37, 40, 45, 0.05);
-  border: 1px solid rgba(37, 40, 45, 0.1);
+  background: rgba(79, 70, 229, 0.05);
+  border: 1px solid rgba(79, 70, 229, 0.1);
   color: var(--auth-accent);
   font-size: 23px;
   border-radius: 12px;

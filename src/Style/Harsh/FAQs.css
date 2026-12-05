@@ -22,7 +22,7 @@
 
 .hsh-faq .hsh-faq-search input:focus {
   border-color: var(--iap-focus);
-  box-shadow: 0 0 0 4px rgba(37, 40, 45, 0.08);
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.08);
 }
 
 /* Category Filters */
@@ -48,9 +48,9 @@
 
 .hsh-faq .hsh-faq-filters button:hover,
 .hsh-faq .hsh-faq-filters button.selected {
-  background: var(--iap-rose);
+  background: var(--iap-badge-bg);
   color: var(--iap-text);
-  border-color: var(--iap-rose);
+  border-color: var(--iap-badge-bg);
 }
 
 /* Accordion */
@@ -101,7 +101,7 @@
   display: grid;
   place-items: center;
   background: var(--iap-raised);
-  color: var(--iap-button);
+  color: var(--iap-accent);
   font-size: 23px;
   border-radius: 8px;
 }

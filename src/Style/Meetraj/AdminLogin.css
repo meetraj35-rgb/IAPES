@@ -1,7 +1,7 @@
 .admin-login-page {
   background: radial-gradient(
     ellipse at 50% 10%,
-    rgba(37, 40, 45, 0.05) 0%,
+    var(--iap-glow) 0%,
     transparent 55%
   ), var(--iap-bg);
 }
@@ -29,8 +29,8 @@
   place-items: center;
   border: 1px solid var(--iap-button);
   border-radius: 25px;
-  background: rgba(37, 40, 45, 0.05);
-  color: var(--iap-button);
+  background: rgba(79, 70, 229, 0.05);
+  color: var(--iap-accent);
   font-size: 40px;
   box-shadow: 0 0 35px rgba(0, 0, 0, 0.08);
 }
@@ -57,7 +57,7 @@
 }
 
 .iap-admin-security i {
-  color: var(--iap-button);
+  color: var(--iap-accent);
   margin-right: 6px;
 }
 

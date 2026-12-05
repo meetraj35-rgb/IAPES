@@ -26,7 +26,7 @@ export default function Cta() {
         </p>
 
         <div className="mr-cta-buttons">
-          <Link to="/candidate-module" className="mr-cta-primary">
+          <Link to="/apply-now" className="mr-cta-primary">
             Apply Now <i className="bi bi-arrow-right"></i>
           </Link>
 
@@ -38,4 +38,3 @@ export default function Cta() {
     </section>
   );
 }
-

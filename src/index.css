@@ -1,41 +1,33 @@
-:root,
-:root[data-theme="light"] {
-  color-scheme: light;
-  /* Soft Blush — light theme */
-  --iap-bg: #F7E9E7;         /* Blush Ivory — page background */
-  --iap-card: #FCF4F2;       /* Lighter ivory — cards, inputs, menus */
+:root {
+  color-scheme: dark;
+  --iap-bg: #0B1120;
+  --iap-card: #131D31;
+  --iap-border: #28364F;
+  --iap-text: #F1F5FF;
+  --iap-muted: #A9B8CE;
+  --iap-accent: #A5B4FC;
+  --iap-button: #4F46E5;
+  --iap-glow: #222452;
   --iap-surface: var(--iap-card);
-  --iap-raised: #EADEDC;     /* Subtle raised state between card and background */
-  --iap-text: #291E20;       /* Dark warm ink — headings and button labels */
-  --iap-muted: #625054;      /* Secondary text and photo captions */
-  --iap-border: var(--iap-taupe);
-  --iap-control-border: var(--iap-focus);
-  --iap-mauve: #B57A7A;      /* Muted Mauve — primary buttons and accents */
-  --iap-rose: #D9A7A7;       /* Dusty Rose — badges and selected items */
-  --iap-taupe: #DCCFC8;      /* Warm Taupe — dividers and table headers */
-  --iap-button: var(--iap-mauve);
-  --iap-button-text: var(--iap-text);
-  --iap-focus: #754F50;      /* Focus outlines, links and input borders */
-  --iap-badge-bg: var(--iap-rose);
-  --iap-badge-text: var(--iap-text);
-  --iap-badge-border: var(--iap-rose);
+  --iap-raised: var(--iap-glow);
+  --iap-control-border: var(--iap-muted);
+  --iap-button-text: #F1F5FF;
+  --iap-focus: var(--iap-accent);
+  --iap-highlight: var(--iap-accent);
+  --iap-badge-bg: var(--iap-raised);
+  --iap-badge-text: var(--iap-accent);
+  --iap-badge-border: var(--iap-border);
 }
 
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --iap-bg: #121416;
-  --iap-surface: #1C1F23;
-  --iap-raised: #292D32;
-  --iap-text: #F4F5F7;
-  --iap-muted: #B4BCC5;
-  --iap-border: #3B4149;
-  --iap-control-border: #76818D;
-  --iap-button: #F1F3F5;
-  --iap-button-text: #17191C;
-  --iap-focus: #CBD5E1;
-  --iap-badge-bg: #452536;
-  --iap-badge-text: #FFD1E6;
-  --iap-badge-border: #87516B;
+:root[data-theme="light"], :root[data-theme=""] {
+  color-scheme: light;
+  --iap-bg: #F1F5FF;
+  --iap-card: #FFFFFF;
+  --iap-border: #BAC7DC;
+  --iap-text: #131D31;
+  --iap-muted: #465771;
+  --iap-accent: #4238BA;
+  --iap-glow: #E0E7FF;
 }
 
 body {
@@ -54,7 +46,7 @@ code {
     monospace;
 }
 
-/* Reusable dusty pink badge */
+/* Reusable status badge */
 .iap-badge {
   display: inline-flex;
   align-items: center;
@@ -74,7 +66,7 @@ code {
 
 /* Shared links */
 a {
-  color: var(--iap-button);
+  color: var(--iap-accent);
   text-decoration: underline;
 }
 

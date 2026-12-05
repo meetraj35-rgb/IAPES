@@ -4,9 +4,9 @@
   --mr-line: var(--iap-border);
   --mr-text: var(--iap-text);
   --mr-muted: var(--iap-muted);
-  --mr-accent: var(--iap-mauve);
-  --mr-primary: var(--iap-mauve);
-  --mr-glow: rgba(37, 40, 45, 0.05);
+  --mr-accent: var(--iap-accent);
+  --mr-primary: var(--iap-button);
+  --mr-glow: rgba(79, 70, 229, 0.05);
   --mr-raised: var(--iap-raised);
 }
 
@@ -158,9 +158,9 @@
 
 .mr-admin-tabs button:hover,
 .mr-admin-tabs button.mr-tab-active {
-  background: var(--iap-rose);
+  background: var(--iap-badge-bg);
   color: var(--iap-text);
-  border-color: var(--iap-rose);
+  border-color: var(--iap-badge-bg);
 }
 
 .mr-admin-search {
@@ -285,9 +285,9 @@
 }
 
 .mr-admin-detail-btn:hover {
-  background: var(--iap-rose);
+  background: var(--iap-badge-bg);
   color: var(--iap-text);
-  border-color: var(--iap-rose);
+  border-color: var(--iap-badge-bg);
 }
 
 .mr-admin-detail {

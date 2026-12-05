@@ -1,10 +1,10 @@
 .im-home {
-  --im-bg: #f5e8e5;
-  --im-card: #faf4f2;
-  --im-border: #decac3;
-  --im-primary: #b77e7d;
-  --im-text: #211c1c;
-  --im-muted: #594745;
+  --im-bg: var(--iap-bg);
+  --im-card: var(--iap-card);
+  --im-border: var(--iap-border);
+  --im-primary: var(--iap-button);
+  --im-text: var(--iap-text);
+  --im-muted: var(--iap-muted);
 
   min-height: 80vh;
   padding: 65px 3.2%;
@@ -30,7 +30,7 @@
 }
 
 .im-heading span {
-  color: #a76565;
+  color: var(--iap-accent);
   font-weight: 700;
   font-size: 12px;
   letter-spacing: 3px;
@@ -74,8 +74,8 @@
 .im-card:hover {
   color: var(--im-text);
   transform: translateY(-7px);
-  border-color: var(--im-primary);
-  box-shadow: 0 15px 35px #b77e7d20;
+  border-color: var(--iap-accent);
+  box-shadow: 0 15px 35px #a5b4fc20;
 }
 
 /* Module Icon */
@@ -85,10 +85,10 @@
   width: 72px;
   display: grid;
   place-items: center;
-  background: #e8dcd8;
+  background: var(--iap-raised);
   border: 1px solid var(--im-border);
   border-radius: 19px;
-  color: var(--im-primary);
+  color: var(--iap-accent);
   font-size: 33px;
   margin-bottom: 24px;
   transition: 0.3s ease;
@@ -96,7 +96,7 @@
 
 .im-card:hover .im-icon {
   background: var(--im-primary);
-  color: var(--im-text);
+  color: var(--iap-button-text);
 }
 
 .im-card h2 {
@@ -122,7 +122,7 @@
   justify-content: space-between;
   padding-top: 18px;
   border-top: 1px solid var(--im-border);
-  color: #a76565;
+  color: var(--iap-accent);
   font-size: 15px;
   font-weight: 650;
 }

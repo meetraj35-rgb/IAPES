@@ -22,6 +22,7 @@ import Footer from "./Components/Footer";
 // Meetraj Pages
 // ==============================
 
+import ApplyNow from "./Pages/Meetraj/ApplyNow";
 import Home from "./Pages/Meetraj/Home";
 import Admin from "./Pages/Meetraj/Admin";
 import AdminInternMdule from "./Pages/Meetraj/AdminInternMdule";
@@ -141,6 +142,8 @@ function ProjectRoutes() {
               </>
             }
           />
+          <Route path="/apply-now" element={<ApplyNow />} />
+
           {/* Authentication Routes */}
 
 <Route

@@ -4,7 +4,7 @@
 }
 
 .mr-home {
-  background: var(--iap-bg);
+  background: radial-gradient(ellipse at 90% 0%, var(--iap-glow), transparent 38%), var(--iap-bg);
   color: var(--iap-text);
   font-family: "Poppins", "Segoe UI", sans-serif;
   line-height: 1.65;
@@ -27,8 +27,8 @@
   align-items: center;
   gap: 9px;
   padding: 8px 15px;
-  background: var(--iap-rose);
-  border: 1px solid var(--iap-rose);
+  background: var(--iap-badge-bg);
+  border: 1px solid var(--iap-badge-bg);
   color: var(--iap-text);
   border-radius: 30px;
   font-size: 11px;
@@ -78,9 +78,9 @@
 }
 
 .mr-home-btn {
-  background: var(--iap-mauve);
-  border: 1px solid var(--iap-mauve);
-  color: var(--iap-text);
+  background: var(--iap-button);
+  border: 1px solid var(--iap-button);
+  color: var(--iap-button-text);
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
 }
 
@@ -92,8 +92,8 @@
 
 .mr-home-btn:hover {
   transform: translateY(-3px);
-  background: var(--iap-rose);
-  border-color: var(--iap-rose);
+  background: var(--iap-badge-bg);
+  border-color: var(--iap-badge-bg);
   color: var(--iap-text);
 }
 

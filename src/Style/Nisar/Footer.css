@@ -15,7 +15,7 @@
 }
 
 .iap-footer a {
-  color: var(--iap-button);
+  color: var(--iap-accent);
   text-decoration: underline;
 }
 

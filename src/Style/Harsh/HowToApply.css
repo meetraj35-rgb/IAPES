@@ -89,7 +89,7 @@
 
 .hsh-apply .hsh-apply-aside li::before {
   content: "✓";
-  color: var(--iap-button);
+  color: var(--iap-accent);
   background: var(--iap-raised);
   border-radius: 50%;
   width: 25px;

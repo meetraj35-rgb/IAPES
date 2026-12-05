@@ -1,4 +1,4 @@
-/* Gallery theme - neutral with pink badge-style selected filter */
+/* Gallery theme - navy with indigo badge-style selected filter */
 .nisar-gallery {
   box-sizing: border-box;
   width: 100%;
@@ -43,8 +43,8 @@
 }
 
 .nisar-gallery .ng-filters button[aria-pressed="true"] {
-  background: var(--iap-rose);
-  border-color: var(--iap-rose);
+  background: var(--iap-badge-bg);
+  border-color: var(--iap-badge-bg);
   color: var(--iap-text);
 }
 .nisar-gallery .ng-filters {
