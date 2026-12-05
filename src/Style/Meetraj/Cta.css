@@ -14,7 +14,7 @@
   text-align: center;
   background: radial-gradient(
     ellipse at 50% 0%,
-    rgba(79, 70, 229, 0.05),
+    rgba(37, 40, 45, 0.05),
     transparent 75%
   ), var(--iap-surface);
 }
@@ -77,8 +77,8 @@
 }
 
 .mr-cta-primary {
-  background: var(--iap-button);
-  border: 1px solid var(--iap-button);
+  background: var(--iap-mauve);
+  border: 1px solid var(--iap-mauve);
   color: var(--iap-button-text);
 }
 
@@ -90,8 +90,8 @@
 
 .mr-cta-primary:hover {
   transform: translateY(-4px);
-  background: var(--iap-badge-bg);
-  border-color: var(--iap-badge-bg);
+  background: var(--iap-rose);
+  border-color: var(--iap-rose);
   color: var(--iap-text);
 }
 

@@ -2,7 +2,7 @@
   --im-bg: var(--iap-bg);
   --im-card: var(--iap-card);
   --im-border: var(--iap-border);
-  --im-primary: var(--iap-button);
+  --im-primary: var(--iap-primary);
   --im-text: var(--iap-text);
   --im-muted: var(--iap-muted);
 
@@ -22,15 +22,13 @@
   margin: auto;
 }
 
-/* Heading */
-
 .im-heading {
   text-align: center;
   margin-bottom: 45px;
 }
 
 .im-heading span {
-  color: var(--iap-accent);
+  color: var(--iap-primary);
   font-weight: 700;
   font-size: 12px;
   letter-spacing: 3px;
@@ -48,15 +46,13 @@
   font-size: 15px;
 }
 
-/* Cards Grid */
+/* Cards */
 
 .im-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 28px;
 }
-
-/* Module Card */
 
 .im-card {
   display: flex;
@@ -74,8 +70,8 @@
 .im-card:hover {
   color: var(--im-text);
   transform: translateY(-7px);
-  border-color: var(--iap-accent);
-  box-shadow: 0 15px 35px #a5b4fc20;
+  border-color: var(--im-primary);
+  box-shadow: 0 15px 35px rgba(35,84,184,.13);
 }
 
 /* Module Icon */
@@ -88,7 +84,7 @@
   background: var(--iap-raised);
   border: 1px solid var(--im-border);
   border-radius: 19px;
-  color: var(--iap-accent);
+  color: var(--im-primary);
   font-size: 33px;
   margin-bottom: 24px;
   transition: 0.3s ease;
@@ -114,15 +110,13 @@
   flex: 1;
 }
 
-/* Explore Module */
-
 .im-card-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding-top: 18px;
   border-top: 1px solid var(--im-border);
-  color: var(--iap-accent);
+  color: var(--iap-primary);
   font-size: 15px;
   font-weight: 650;
 }

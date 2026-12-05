@@ -1,7 +1,7 @@
 .intern-login-page .iap-auth-left {
   background: radial-gradient(
     ellipse at 10% 10%,
-    rgba(79, 70, 229, 0.05),
+    rgba(37, 40, 45, 0.05),
     transparent 75%
   ), var(--iap-surface);
 }

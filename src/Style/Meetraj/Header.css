@@ -4,243 +4,138 @@
   --mr-line: var(--iap-border);
   --mr-text: var(--iap-text);
   --mr-muted: var(--iap-muted);
-  --mr-accent: var(--iap-accent);
-  --mr-primary: var(--iap-button);
-  --mr-glow: rgba(79, 70, 229, 0.05);
+  --mr-accent: var(--iap-primary);
+  --mr-primary: var(--iap-primary);
+  --mr-raised: var(--iap-raised);
 }
 
 .mr-header {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: var(--mr-panel);
-  border-bottom: 1px solid var(--mr-line);
-  font-family: "Poppins", "Segoe UI", sans-serif;
+  background: var(--iap-navbar);
+  color: white;
+  box-shadow: 0 2px 10px #14263e15;
 }
 
 .mr-navbar {
-  max-width: 1600px;
+  max-width: 1200px;
+  min-height: 68px;
   margin: auto;
-  min-height: 80px;
-  padding: 12px 4%;
+  padding: 10px 24px;
   display: flex;
   align-items: center;
+  gap: 40px;
   justify-content: space-between;
-  gap: 20px;
 }
 
 .mr-brand {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-  color: var(--mr-text);
   flex-shrink: 0;
+  color: white;
+  text-decoration: none;
+  line-height: 1.18;
 }
 
-.mr-logo {
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  border-radius: 14px;
-  background: var(--mr-primary);
-  color: var(--iap-button-text);
-  font-size: 25px;
-  box-shadow: 0 0 25px rgba(0, 0, 0, 0.08);
+.mr-brand:hover,
+.mr-brand:focus-visible {
+  color: white;
 }
 
-.mr-brand h2 {
-  font-size: 25px;
-  margin: 0;
+.mr-brand strong {
+  display: block;
+  font-size: 24px;
   font-weight: 800;
-  letter-spacing: 2px;
-  color: var(--mr-text);
-}
-
-.mr-brand h2 span {
-  color: var(--mr-accent);
+  letter-spacing: .5px;
 }
 
 .mr-brand small {
-  color: var(--mr-muted);
-  font-size: 10px;
+  display: block;
+  font-size: 12px;
+  color: #E4EDFF;
 }
 
 .mr-nav-links {
   display: flex;
   align-items: center;
-  gap: 4px;
+  flex: 1;
+  justify-content: flex-end;
+  gap: 8px;
 }
 
-.mr-nav-link {
+.mr-nav-group {
+  position: relative;
+}
+
+.mr-nav-link,
+.mr-login-button,
+.mr-theme-button,
+.mr-menu-button {
+  color: #fff;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  padding: 9px 12px;
+  font-size: 14px;
+  font-weight: 500;
   text-decoration: none;
-  color: var(--mr-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.mr-nav-link:hover,
+.mr-nav-link.active,
+.mr-nav-link:focus-visible,
+.mr-login-button:hover,
+.mr-theme-button:hover {
+  background: #ffffff20;
+  color: white;
+}
+
+.mr-login-button {
+  border: 1px solid #C3D6FF;
+  padding: 9px 15px;
+}
+
+.mr-nav-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 10px 9px;
-  font-size: 13px;
-  font-weight: 500;
-  border-radius: 8px;
-  white-space: nowrap;
-  transition: 0.3s;
-}
-
-.mr-nav-link:hover {
-  color: var(--mr-text);
-  background: var(--mr-raised, var(--iap-raised));
-}
-
-.mr-nav-link.mr-active {
-  color: var(--mr-text);
-  background: var(--mr-raised, var(--iap-raised));
-  border-bottom: 2px solid var(--mr-accent);
+  gap: 8px;
+  margin-left: auto;
 }
 
 .mr-menu-button {
   display: none;
-  background: var(--mr-panel);
-  color: var(--mr-text);
-  border: 1px solid var(--mr-line);
-  border-radius: 10px;
-  padding: 8px 13px;
   font-size: 24px;
-  cursor: pointer;
 }
-
-.mr-theme-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--mr-panel);
-  color: var(--mr-text);
-  border: 1px solid var(--mr-line);
-  border-radius: 10px;
-  padding: 8px 13px;
-  font-size: 20px;
-  cursor: pointer;
-  margin-left: 8px;
-}
-
-@media (max-width: 1200px) {
-  .mr-menu-button {
-    display: block;
-  }
-
-  .mr-theme-button {
-    display: block;
-  }
-
-  .mr-nav-links {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    align-items: stretch;
-    padding: 20px;
-    background: var(--mr-panel);
-    border-bottom: 1px solid var(--mr-line);
-    max-height: 80vh;
-    overflow-y: auto;
-  }
-
-  .mr-nav-links.mr-nav-open {
-    display: flex;
-  }
-
-  .mr-nav-link {
-    padding: 12px 16px;
-  }
-}
-
-/* ==================================
-   Login Dropdown
-   ================================== */
-
-.mr-login-dropdown {
-  position: relative;
-  margin-left: 10px;
-  flex-shrink: 0;
-}
-
-/* Login Button */
-
-.mr-login-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  padding: 11px 17px;
-  border: 1px solid var(--iap-button);
-  border-radius: 9px;
-  background: var(--iap-button);
-  color: var(--iap-button-text);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.3s ease;
-  font-family: inherit;
-}
-
-.mr-login-button:hover {
-  background: var(--iap-badge-bg);
-  color: var(--iap-text);
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
-}
-
-.mr-login-button > i:first-child {
-  font-size: 19px;
-}
-
-.mr-login-arrow {
-  font-size: 11px;
-  transition: transform 0.3s ease;
-}
-
-.mr-arrow-open {
-  transform: rotate(180deg);
-}
-
-/* Dropdown Container */
 
 .mr-login-menu {
   position: absolute;
-  top: calc(100% + 15px);
   right: 0;
-  width: 290px;
-  padding: 12px;
-  background: var(--mr-panel);
-  border: 1px solid var(--mr-line);
-  border-radius: 15px;
-  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
-  z-index: 1100;
-  animation: mrDropdownAnimation 0.25s ease;
+  top: calc(100% + 8px);
+  min-width: 220px;
+  padding: 7px;
+  background: var(--iap-card);
+  border: 1px solid var(--iap-border);
+  border-radius: 9px;
+  box-shadow: 0 12px 36px #14263e25;
 }
-
-/* Dropdown Headings */
-
-.mr-dropdown-heading {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  color: var(--mr-accent);
-  padding: 10px 10px 7px;
-}
-
-/* Dropdown Items */
 
 .mr-dropdown-item {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px 10px;
-  border-radius: 10px;
+  padding: 12px;
+  border-radius: 6px;
+  color: var(--iap-text);
+  font-size: 14px;
   text-decoration: none;
-  color: var(--mr-text);
-  transition: 0.25s ease;
+}
+
+.mr-dropdown-item i {
+  color: var(--iap-primary);
 }
 
 .mr-dropdown-item:hover {
@@ -248,152 +143,59 @@
   color: var(--iap-text);
 }
 
-/* Icons */
-
-.mr-dropdown-icon {
-  width: 40px;
-  height: 40px;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  background: var(--iap-raised);
-  color: var(--iap-accent);
-  font-size: 19px;
+.mr-header :focus-visible {
+  outline: 2px solid #FACC15;
+  outline-offset: 3px;
 }
 
-.mr-dropdown-item:hover .mr-dropdown-icon {
-  background: var(--iap-button);
-  color: var(--iap-button-text);
-}
-
-/* Dropdown Text */
-
-.mr-dropdown-item strong {
-  display: block;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.mr-dropdown-item small {
-  display: block;
-  font-size: 10px;
-  color: var(--iap-muted);
-  margin-top: 4px;
-}
-
-.mr-dropdown-arrow {
-  margin-left: auto;
-  font-size: 11px;
-  color: var(--iap-muted);
-}
-
-/* Divider */
-
-.mr-dropdown-divider {
-  height: 1px;
-  background: var(--iap-border);
-  margin: 10px 5px;
-}
-
-/* Dropdown Animation */
-
-@keyframes mrDropdownAnimation {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
+@media (max-width: 880px) {
+  .mr-navbar {
+    gap: 16px;
   }
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Responsive Navbar */
-
-@media (max-width: 1400px) {
   .mr-menu-button {
-    display: block;
-  }
-
-  .mr-theme-button {
-    display: block;
+    display: inline-flex;
   }
 
   .mr-nav-links {
     display: none;
     position: absolute;
     top: 100%;
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    align-items: stretch;
-    padding: 20px;
-    background: var(--mr-panel);
-    border-bottom: 1px solid var(--mr-line);
+    inset-inline: 0;
+    padding: 12px 24px 22px;
+    background: var(--iap-navbar);
     max-height: 80vh;
-    overflow-y: auto;
+    overflow: auto;
+    align-items: stretch;
   }
 
   .mr-nav-links.mr-nav-open {
     display: flex;
+    flex-direction: column;
   }
 
-  .mr-login-dropdown {
+  .mr-nav-link {
     width: 100%;
-    margin: 10px 0 0;
+    justify-content: space-between;
   }
 
-  .mr-login-button {
-    width: 100%;
-    justify-content: flex-start;
-  }
-
-  .mr-login-arrow {
-    margin-left: auto;
+  .mr-nav-actions {
+    margin: 0;
+    justify-content: space-between;
   }
 
   .mr-login-menu {
     position: static;
+    margin-top: 5px;
     width: 100%;
-    margin-top: 10px;
-    box-shadow: none;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .mr-login-menu {
-    animation: none;
+  .mr-nav-actions .mr-nav-group {
+    flex: 1;
   }
-}
-/* IAPES White Navbar Logo */
 
-.iapes-brand {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  flex-shrink: 0;
-}
-
-.iapes-navbar-logo {
-  width: 85px;
-  height: 65px;
-  object-fit: contain;
-  background: transparent;
-  transition: transform 0.3s ease;
-}
-
-.iapes-brand:hover .iapes-navbar-logo {
-  transform: scale(1.05);
-}
-
-/* Mobile Responsive */
-
-@media (max-width: 768px) {
-  .iapes-navbar-logo {
-    width: 65px;
-    height: 50px;
+  .mr-login-button {
+    width: 100%;
+    justify-content: space-between;
   }
 }

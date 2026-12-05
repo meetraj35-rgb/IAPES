@@ -1,18 +1,15 @@
-
-/* Common Harsh Pages Design */
-
 .hsh-page {
   --hsh-bg: var(--iap-bg);
   --hsh-panel: var(--iap-surface);
   --hsh-line: var(--iap-border);
   --hsh-text: var(--iap-text);
   --hsh-muted: var(--iap-muted);
-  --hsh-accent: var(--iap-accent);
-  --hsh-primary: var(--iap-button);
+  --hsh-accent: var(--iap-mauve);
+  --hsh-primary: var(--iap-mauve);
 
   background: radial-gradient(
     ellipse at 90% 0%,
-    var(--iap-glow) 0%,
+    rgba(37, 40, 45, 0.05) 0%,
     transparent 38%
   ), var(--hsh-bg);
 
@@ -119,7 +116,7 @@
 }
 
 .hsh-page .hsh-btn:hover {
-  background: var(--iap-badge-bg);
+  background: var(--iap-rose);
   color: var(--iap-text);
 }
 
@@ -204,7 +201,11 @@
   justify-content: space-between;
   align-items: center;
   gap: 20px;
-  background: linear-gradient(110deg, rgba(79, 70, 229, 0.05), var(--hsh-panel));
+  background: linear-gradient(
+    110deg,
+    rgba(37, 40, 45, 0.05),
+    var(--hsh-panel)
+  );
   border: 1px solid var(--hsh-line);
   border-radius: 20px;
   padding: 32px;

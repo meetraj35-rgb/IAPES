@@ -4,9 +4,9 @@
   --mr-line: var(--iap-border);
   --mr-text: var(--iap-text);
   --mr-muted: var(--iap-muted);
-  --mr-accent: var(--iap-accent);
-  --mr-primary: var(--iap-button);
-  --mr-glow: rgba(79, 70, 229, 0.05);
+  --mr-accent: var(--iap-mauve);
+  --mr-primary: var(--iap-mauve);
+  --mr-glow: rgba(37, 40, 45, 0.05);
   --mr-raised: var(--iap-raised);
 }
 
@@ -18,11 +18,7 @@
 .mr-intern-page {
   min-height: 85vh;
   padding: 35px 5% 70px;
-  background: radial-gradient(
-    ellipse at 90% 0%,
-    var(--mr-glow),
-    transparent 38%
-  ), var(--mr-bg);
+  background: radial-gradient(ellipse at 90% 0%, var(--mr-glow), transparent 38%), var(--mr-bg);
   color: var(--mr-text);
   font-family: "Poppins", "Segoe UI", sans-serif;
   line-height: 1.65;
@@ -32,8 +28,6 @@
   max-width: 1440px;
   margin: auto;
 }
-
-/* Breadcrumb */
 
 .mr-intern-breadcrumb {
   display: flex;
@@ -54,7 +48,7 @@
   font-size: 10px;
 }
 
-/* Hero Section */
+/* Hero */
 
 .mr-intern-hero {
   padding: 35px;
@@ -102,7 +96,7 @@
   font-size: 45px;
 }
 
-/* Statistics Cards */
+/* Statistics */
 
 .mr-intern-stats {
   display: grid;
@@ -146,8 +140,6 @@
   gap: 24px;
   align-items: start;
 }
-
-/* Sidebar */
 
 .mr-intern-sidebar {
   background: var(--mr-panel);
@@ -207,7 +199,7 @@
 }
 
 .mr-intern-menu.mr-intern-active {
-  background: var(--iap-badge-bg);
+  background: var(--iap-rose);
   color: var(--iap-text);
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
 }
@@ -228,7 +220,7 @@
   border-top: 1px solid var(--mr-line);
 }
 
-/* Main Module Content */
+/* Module Content */
 
 .mr-intern-content {
   min-height: 500px;
@@ -350,9 +342,9 @@
   width: 36px;
   height: 36px;
   margin: auto;
-  background: var(--mr-primary);
+  background: var(--mr-accent);
   border-radius: 50%;
-  color: var(--iap-button-text);
+  color: var(--iap-text);
   font-weight: 700;
 }
 
@@ -362,7 +354,7 @@
   margin: 12px 0 0;
 }
 
-/* Previous and Next Buttons */
+/* Navigation */
 
 .mr-intern-navigation {
   display: flex;
@@ -380,10 +372,10 @@
   justify-content: center;
   gap: 9px;
   padding: 12px 18px;
-  background: var(--mr-primary);
+  background: var(--mr-accent);
   border: 1px solid var(--mr-accent);
   border-radius: 9px;
-  color: var(--iap-button-text);
+  color: var(--iap-text);
   font-weight: 600;
   font-size: 13px;
   cursor: pointer;
@@ -392,9 +384,9 @@
 
 .mr-intern-navigation button:hover:not(:disabled) {
   transform: translateY(-3px);
-  background: var(--iap-badge-bg);
+  background: var(--iap-rose);
   color: var(--iap-text);
-  border-color: var(--iap-badge-bg);
+  border-color: var(--iap-rose);
 }
 
 .mr-intern-navigation button:disabled {
@@ -406,8 +398,6 @@
   color: var(--mr-muted);
   font-size: 13px;
 }
-
-/* Responsive Design */
 
 @media (max-width: 1000px) {
   .mr-intern-layout {
@@ -425,10 +415,7 @@
 }
 
 @media (max-width: 768px) {
-  .mr-intern-layout {
-    grid-template-columns: 1fr;
-  }
-
+  .mr-intern-layout,
   .mr-intern-stats {
     grid-template-columns: 1fr;
   }

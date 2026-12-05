@@ -1,78 +1,117 @@
 :root {
-  color-scheme: dark;
-  --iap-bg: #0B1120;
-  --iap-card: #131D31;
-  --iap-border: #28364F;
-  --iap-text: #F1F5FF;
-  --iap-muted: #A9B8CE;
-  --iap-accent: #A5B4FC;
-  --iap-button: #4F46E5;
-  --iap-glow: #222452;
-  --iap-surface: var(--iap-card);
-  --iap-raised: var(--iap-glow);
-  --iap-control-border: var(--iap-muted);
-  --iap-button-text: #F1F5FF;
-  --iap-focus: var(--iap-accent);
-  --iap-highlight: var(--iap-accent);
-  --iap-badge-bg: var(--iap-raised);
-  --iap-badge-text: var(--iap-accent);
-  --iap-badge-border: var(--iap-border);
+  color-scheme: light;
+
+  /* Background Colors */
+  --iap-bg: #F1F5F9;
+  --iap-card: #FFFFFF;
+  --iap-surface: #FFFFFF;
+  --iap-raised: #E8EFFB;
+
+  /* Text Colors */
+  --iap-text: #14263E;
+  --iap-muted: #475569;
+
+  /* Border Colors */
+  --iap-border: #DCE4EF;
+  --iap-control-border: #94A3B8;
+
+  /* Primary Colors */
+  --iap-primary: #2354B8;
+  --iap-primary-hover: #174294;
+  --iap-navbar: #204DB2;
+
+  /* Supporting Colors */
+  --iap-mauve: #2354B8;
+  --iap-rose: #DFEAFE;
+  --iap-taupe: #DCE4EF;
+
+  /* Button Colors */
+  --iap-button: #2354B8;
+  --iap-button-text: #FFFFFF;
+  --iap-focus: #2354B8;
+
+  /* Badge Colors */
+  --iap-badge-bg: #FACC15;
+  --iap-badge-text: #473600;
+  --iap-badge-border: #EAB308;
+
+  /* Status Colors */
+  --iap-success: #22C55E;
+  --iap-danger: #EF4444;
+  --iap-warning: #FACC15;
+
+  /* Shadow */
+  --iap-shadow: 0 4px 16px rgba(20, 38, 62, 0.06);
 }
 
-:root[data-theme="light"], :root[data-theme=""] {
-  color-scheme: light;
-  --iap-bg: #F1F5FF;
-  --iap-card: #FFFFFF;
-  --iap-border: #BAC7DC;
-  --iap-text: #131D31;
-  --iap-muted: #465771;
-  --iap-accent: #4238BA;
-  --iap-glow: #E0E7FF;
+/* Global CSS */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 84px;
 }
 
 body {
   margin: 0;
   background: var(--iap-bg);
   color: var(--iap-text);
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: "Segoe UI", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+#root {
+  min-height: 100vh;
 }
 
-/* Reusable status badge */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+a {
+  color: var(--iap-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--iap-primary-hover);
+}
+
+/* Common Badge */
+
 .iap-badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 2px 8px;
+  padding: 3px 9px;
   border: 1px solid var(--iap-badge-border);
-  border-radius: 999px;
+  border-radius: 6px;
   background: var(--iap-badge-bg);
   color: var(--iap-badge-text);
   font-size: 11px;
   font-weight: 700;
-  line-height: 1;
   text-transform: uppercase;
-  letter-spacing: 0.4px;
   white-space: nowrap;
 }
 
-/* Shared links */
-a {
-  color: var(--iap-accent);
-  text-decoration: underline;
-}
-
-a:hover, a:focus-visible {
-  color: var(--iap-text);
-}
+/* Focus */
 
 button:focus-visible,
 input:focus-visible,
@@ -81,6 +120,15 @@ textarea:focus-visible {
   outline: 2px solid var(--iap-focus);
   outline-offset: 2px;
 }
+
+/* Text Selection */
+
+::selection {
+  background: #DFEAFE;
+  color: #14263E;
+}
+
+/* Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
   * {

@@ -1,25 +1,64 @@
 .iap-footer {
-  background: var(--iap-surface);
-  color: var(--iap-text);
-  padding: 25px;
-  text-align: center;
-  border-top: 1px solid var(--iap-border);
+  background: #163C8C;
+  color: #fff;
+  padding: 40px 24px 0;
+}
+
+.iap-footer-grid {
+  max-width: 1152px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 28px;
 }
 
 .iap-footer h3 {
-  color: var(--iap-text);
+  margin: 0 0 8px;
+  font-size: 24px;
 }
 
-.iap-footer p {
-  color: var(--iap-muted);
+.iap-footer h4 {
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+
+.iap-footer p,
+.iap-footer a {
+  color: #E1EBFF;
+  font-size: 14px;
+  line-height: 1.65;
 }
 
 .iap-footer a {
-  color: var(--iap-accent);
-  text-decoration: underline;
+  display: block;
+  text-decoration: none;
+  margin-bottom: 8px;
 }
 
 .iap-footer a:hover,
 .iap-footer a:focus-visible {
-  color: var(--iap-text);
+  color: white;
+  text-decoration: underline;
+}
+
+.iap-footer-bottom {
+  max-width: 1152px;
+  margin: 26px auto 0;
+  border-top: 1px solid #ffffff35;
+  padding: 16px 0;
+  color: #E1EBFF;
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .iap-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .iap-footer-grid {
+    grid-template-columns: 1fr;
+  }
 }

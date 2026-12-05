@@ -41,14 +41,14 @@
 }
 
 .nm-buttons button[aria-pressed="true"] {
-  border-color: var(--iap-badge-bg);
-  background: var(--iap-badge-bg);
+  border-color: var(--iap-rose);
+  background: var(--iap-rose);
   color: var(--iap-text);
 }
 
 .nm-buttons button[aria-pressed="true"]:hover {
-  border-color: var(--iap-badge-bg);
-  background: var(--iap-badge-bg);
+  border-color: var(--iap-rose);
+  background: var(--iap-rose);
   color: var(--iap-text);
 }
 
@@ -91,7 +91,7 @@
 
 .nm-feature h3 {
   margin: 0 0 8px;
-  color: var(--iap-accent);
+  color: var(--iap-mauve);
   font-size: 1.05rem;
 }
 

@@ -61,7 +61,7 @@
 }
 
 .nc-info a {
-  color: var(--iap-accent);
+  color: var(--iap-button);
   text-underline-offset: 4px;
   overflow-wrap: anywhere;
 }
@@ -113,8 +113,8 @@
 
 .nc-form button:hover {
   opacity: 0.9;
-  background: var(--iap-badge-bg);
-  border-color: var(--iap-badge-bg);
+  background: var(--iap-rose);
+  border-color: var(--iap-rose);
   color: var(--iap-text);
 }
 

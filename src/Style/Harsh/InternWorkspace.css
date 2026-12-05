@@ -1,17 +1,12 @@
-/* =====================================
-   IAPES INTERN WORKSPACE
-===================================== */
-
 .iw-page {
   --iw-bg: var(--iap-bg);
   --iw-card: var(--iap-card);
   --iw-border: var(--iap-border);
-  --iw-primary: var(--iap-button);
-  --iw-primary-dark: var(--iap-button);
+  --iw-primary: var(--iap-primary);
+  --iw-primary-dark: var(--iap-primary-hover);
   --iw-text: var(--iap-text);
   --iw-muted: var(--iap-muted);
   --iw-soft: var(--iap-raised);
-
   min-height: 100vh;
   padding: 30px 3%;
   background: var(--iw-bg);
@@ -41,9 +36,7 @@
   color: var(--iw-muted);
 }
 
-/* =====================================
-   Main Layout
-===================================== */
+/* Layout */
 
 .iw-layout {
   display: grid;
@@ -58,9 +51,7 @@
   min-width: 0;
 }
 
-/* =====================================
-   Sidebar
-===================================== */
+/* Sidebar */
 
 .iw-sidebar {
   background: var(--iw-card);
@@ -85,7 +76,7 @@
   width: 48px;
   height: 48px;
   background: var(--iw-soft);
-  color: var(--iap-accent);
+  color: var(--iw-primary-dark);
   border-radius: 13px;
   font-size: 25px;
 }
@@ -102,7 +93,7 @@
 }
 
 .iw-menu-label {
-  color: var(--iap-accent);
+  color: var(--iw-primary-dark);
   font-size: 11px;
   letter-spacing: 2px;
   font-weight: 700;
@@ -128,7 +119,7 @@
 }
 
 .iw-nav-link:hover {
-  color: var(--iap-accent);
+  color: var(--iw-primary-dark);
   background: var(--iw-soft);
 }
 
@@ -142,16 +133,14 @@
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  color: var(--iap-accent);
+  color: var(--iw-primary-dark);
   font-size: 13px;
   margin-top: 25px;
   padding: 18px 12px 5px;
   border-top: 1px solid var(--iw-border);
 }
 
-/* =====================================
-   Page Heading
-===================================== */
+/* Heading */
 
 .iw-breadcrumb {
   display: flex;
@@ -164,7 +153,7 @@
 }
 
 .iw-breadcrumb a {
-  color: var(--iap-accent);
+  color: var(--iw-primary-dark);
   text-decoration: none;
 }
 
@@ -182,7 +171,7 @@
 
 .iw-eyebrow {
   font-size: 11px;
-  color: var(--iap-accent);
+  color: var(--iw-primary-dark);
   letter-spacing: 2px;
   font-weight: 700;
 }
@@ -200,12 +189,10 @@
 
 .iw-user-icon {
   font-size: 38px;
-  color: var(--iap-accent);
+  color: var(--iw-primary-dark);
 }
 
-/* =====================================
-   Dashboard Banner
-===================================== */
+/* Dashboard Banner */
 
 .iw-banner {
   display: flex;
@@ -213,18 +200,14 @@
   justify-content: space-between;
   gap: 20px;
   padding: 30px;
-  background: linear-gradient(
-    135deg,
-    var(--iap-raised),
-    var(--iap-card)
-  );
+  background: linear-gradient(135deg, var(--iap-raised), var(--iap-card));
   border: 1px solid var(--iw-border);
   border-radius: 20px;
   margin-bottom: 25px;
 }
 
 .iw-banner span {
-  color: var(--iap-accent);
+  color: var(--iw-primary-dark);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -242,19 +225,14 @@
 
 .iw-banner > i {
   font-size: 60px;
-  color: var(--iap-accent);
+  color: var(--iw-primary);
 }
 
-/* =====================================
-   Statistics Cards
-===================================== */
+/* Statistics */
 
 .iw-stats {
   display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(min(100%, 170px), 1fr)
-  );
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
   gap: 18px;
   margin-bottom: 25px;
 }
@@ -269,12 +247,12 @@
 
 .iw-stat:hover {
   transform: translateY(-4px);
-  border-color: var(--iap-accent);
-  box-shadow: 0 10px 25px #a5b4fc18;
+  border-color: var(--iw-primary);
+  box-shadow: 0 10px 25px rgba(35,84,184,.09);
 }
 
 .iw-stat > i {
-  color: var(--iap-accent);
+  color: var(--iw-primary-dark);
   background: var(--iw-soft);
   display: grid;
   place-items: center;
@@ -295,9 +273,7 @@
   font-size: 13px;
 }
 
-/* =====================================
-   Common Cards
-===================================== */
+/* Cards */
 
 .iw-card {
   background: var(--iw-card);
@@ -332,13 +308,11 @@
   width: 55px;
   height: 55px;
   background: var(--iw-soft);
-  color: var(--iap-accent);
+  color: var(--iw-primary-dark);
   font-size: 26px;
   border-radius: 13px;
   margin-bottom: 18px;
 }
-
-/* Grids */
 
 .iw-two-grid {
   display: grid;
@@ -352,9 +326,7 @@
   gap: 18px;
 }
 
-/* =====================================
-   Progress Bar
-===================================== */
+/* Progress Bar */
 
 .iw-progress {
   width: 100%;
@@ -368,17 +340,11 @@
 .iw-progress > div {
   height: 100%;
   border-radius: 30px;
-  background: linear-gradient(
-    90deg,
-    var(--iw-primary-dark),
-    var(--iap-highlight)
-  );
+  background: linear-gradient(90deg, var(--iw-primary-dark), var(--iw-primary));
   transition: width 0.5s ease;
 }
 
-/* =====================================
-   Tables
-===================================== */
+/* Tables */
 
 .iw-table-wrap {
   width: 100%;
@@ -414,14 +380,12 @@
   background: var(--iap-bg);
 }
 
-/* =====================================
-   Status Badges
-===================================== */
+/* Status Badges */
 
 .iw-badge {
   display: inline-block;
-  background: var(--iap-badge-bg);
-  color: var(--iap-badge-text);
+  background: var(--iap-raised);
+  color: var(--iap-primary);
   padding: 6px 12px;
   border-radius: 30px;
   font-size: 11px;
@@ -447,9 +411,7 @@
   color: #826027;
 }
 
-/* =====================================
-   Forms
-===================================== */
+/* Forms */
 
 .iw-form-grid {
   display: grid;
@@ -490,8 +452,8 @@
 .iw-field select:focus,
 .iw-field textarea:focus,
 .iw-select:focus {
-  border-color: var(--iap-accent);
-  box-shadow: 0 0 0 3px #a5b4fc22;
+  border-color: var(--iw-primary);
+  box-shadow: 0 0 0 3px rgba(35,84,184,.13);
 }
 
 .iw-field input:disabled {
@@ -509,9 +471,7 @@
   min-width: 145px;
 }
 
-/* =====================================
-   Buttons
-===================================== */
+/* Buttons */
 
 .iw-btn {
   display: inline-flex;
@@ -530,9 +490,9 @@
 }
 
 .iw-btn:hover:not(:disabled) {
-  background: var(--iap-button);
+  background: var(--iap-primary-hover);
   transform: translateY(-2px);
-  box-shadow: 0 5px 15px #a5b4fc44;
+  box-shadow: 0 5px 15px rgba(35,84,184,.20);
 }
 
 .iw-btn:disabled {
@@ -579,12 +539,10 @@
 }
 
 .iw-toolbar strong {
-  color: var(--iap-accent);
+  color: var(--iw-primary-dark);
 }
 
-/* =====================================
-   Profile and Team
-===================================== */
+/* Profile and Team */
 
 .iw-profile-header,
 .iw-member {
@@ -615,7 +573,7 @@
   height: 75px;
   flex-shrink: 0;
   background: var(--iw-soft);
-  color: var(--iap-accent);
+  color: var(--iw-primary-dark);
   border-radius: 50%;
   font-size: 30px;
   font-weight: 750;
@@ -661,9 +619,7 @@
   font-size: 12px;
 }
 
-/* =====================================
-   Daily Logbook
-===================================== */
+/* Daily Logbook */
 
 .iw-log-entry {
   background: var(--iw-bg);
@@ -674,13 +630,11 @@
 }
 
 .iw-log-entry small {
-  color: var(--iap-accent);
+  color: var(--iw-primary-dark);
   font-weight: 650;
 }
 
-/* =====================================
-   Performance
-===================================== */
+/* Performance */
 
 .iw-skill {
   margin-top: 25px;
@@ -707,9 +661,7 @@
   color: var(--iw-muted);
 }
 
-/* =====================================
-   Certificate Preview
-===================================== */
+/* Certificate */
 
 .iw-certificate {
   background: var(--iap-card);
@@ -723,13 +675,13 @@
 .iw-certificate > i {
   display: block;
   font-size: 65px;
-  color: var(--iap-accent);
+  color: var(--iw-primary);
   margin: 25px 0;
 }
 
 .iw-certificate h1 {
   font-family: Georgia, serif;
-  color: var(--iap-accent);
+  color: var(--iw-primary-dark);
   font-size: clamp(24px, 4vw, 38px);
   overflow-wrap: anywhere;
 }
@@ -738,9 +690,7 @@
   font-size: 23px;
 }
 
-/* =====================================
-   Responsive Design
-===================================== */
+/* Responsive */
 
 @media (max-width: 1100px) {
   .iw-layout {
