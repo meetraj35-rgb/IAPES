@@ -378,8 +378,8 @@
 }
 
 .iapes-navbar-logo {
-  width: 85px;
-  height: 65px;
+  width: 50px;
+  height: 80px;
   object-fit: contain;
   background: transparent;
   transition: transform 0.3s ease;
