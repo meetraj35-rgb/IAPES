@@ -92,11 +92,9 @@ function Home() {
 
         <div className="mr-hero-art">
           <img
-            src={
-              process.env.PUBLIC_URL +
-              "/images/internship-learning.svg"
-            }
-            alt="Illustration of an open book, learning milestones and internship progress"
+              src="/images/education.png"
+              alt="Internship Education"
+              className="img-fluid"
           />
         </div>
 

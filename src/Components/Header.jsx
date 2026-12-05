@@ -1,3 +1,4 @@
+
 import React, {
   useState,
   useEffect,
@@ -34,10 +35,9 @@ const groups = {
 };
 
 export default function Header() {
+
   const [open, setOpen] = useState(false);
   const [group, setGroup] = useState(null);
-
-  
 
   const root = useRef(null);
   const location = useLocation();
@@ -48,6 +48,7 @@ export default function Header() {
   }, [location.pathname]);
 
   useEffect(() => {
+
     const outside = e => {
       if (root.current && !root.current.contains(e.target)) {
         setGroup(null);
@@ -69,6 +70,7 @@ export default function Header() {
       document.removeEventListener("pointerdown", outside);
       document.removeEventListener("keydown", escape);
     };
+
   }, []);
 
   const close = () => {
@@ -76,9 +78,8 @@ export default function Header() {
     setGroup(null);
   };
 
-
-
   const menu = (id, label) => (
+
     <div className="mr-nav-group">
 
       <button
@@ -94,53 +95,75 @@ export default function Header() {
           setGroup(group === id ? null : id)
         }
       >
+
         {label}
+
         <i
           className="bi bi-chevron-down"
           aria-hidden="true"
         />
+
       </button>
 
       {group === id && (
+
         <div
           id={"mr-menu-" + id}
           className="mr-login-menu"
         >
+
           {groups[id].map(([name, path, icon]) => (
+
             <Link
               key={path}
               to={path}
               onClick={close}
               className="mr-dropdown-item"
             >
+
               <i
                 className={"bi bi-" + icon}
                 aria-hidden="true"
               />
+
               {name}
+
             </Link>
+
           ))}
+
         </div>
+
       )}
 
     </div>
+
   );
 
   return (
+
     <header className="mr-header" ref={root}>
 
       <div className="mr-navbar">
+
+        {/* IAPES WHITE LOGO */}
 
         <NavLink
           to="/"
           className="mr-brand"
           onClick={close}
+          aria-label="IAPES Home"
         >
-          <div>
-            <strong>IAPES</strong>
-            <small>Internship Management</small>
-          </div>
+
+          <img
+            src={`${process.env.PUBLIC_URL}/iapes-white-logo.png`}
+            alt="IAPES Logo"
+            className="mr-brand-logo"
+          />
+
         </NavLink>
+
+        {/* MOBILE MENU BUTTON */}
 
         <button
           className="mr-menu-button"
@@ -150,8 +173,16 @@ export default function Header() {
           aria-controls="mr-navigation"
           onClick={() => setOpen(!open)}
         >
-          <i className={"bi bi-" + (open ? "x-lg" : "list")} />
+
+          <i
+            className={
+              "bi bi-" + (open ? "x-lg" : "list")
+            }
+          />
+
         </button>
+
+        {/* NAVIGATION LINKS */}
 
         <nav
           id="mr-navigation"
@@ -168,38 +199,57 @@ export default function Header() {
             className="mr-nav-link"
             onClick={close}
           >
+
             Home
+
           </NavLink>
+
+          {/* MODULES DROPDOWN */}
 
           {menu("modules", "Modules")}
 
+          {/* RESOURCES DROPDOWN */}
+
           {menu("resources", "Resources")}
+
+          {/* ABOUT PAGE */}
 
           <NavLink
             to="/about"
             className="mr-nav-link"
             onClick={close}
           >
+
             About
+
           </NavLink>
+
+          {/* CONTACT PAGE */}
 
           <NavLink
             to="/contact"
             className="mr-nav-link"
             onClick={close}
           >
+
             Contact
+
           </NavLink>
 
-          <div className="mr-nav-actions">
+          {/* LOGIN DROPDOWN */}
 
-       
+          <div className="mr-nav-actions">
 
             {menu("login", "Login")}
 
           </div>
+
         </nav>
+
       </div>
+
     </header>
+
   );
+
 }

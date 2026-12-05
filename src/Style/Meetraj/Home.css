@@ -1,3 +1,8 @@
+
+/* =====================================
+   IAPES HOME PAGE
+===================================== */
+
 .mr-home {
   background: var(--iap-bg);
   color: var(--iap-text);
@@ -5,19 +10,25 @@
   padding-bottom: 16px;
 }
 
-/* Hero Section */
+/* =====================================
+   HERO SECTION
+===================================== */
 
 .mr-home-hero {
   max-width: 1200px;
   padding: 45px 24px 38px;
   margin: auto;
+
   display: grid;
   grid-template-columns: 1.18fr 0.82fr;
   gap: 40px;
   align-items: center;
+
+  background: transparent;
 }
 
 .mr-hero-content h1 {
+  color: var(--iap-text);
   font-size: clamp(32px, 4vw, 48px);
   line-height: 1.12;
   letter-spacing: -1.6px;
@@ -32,7 +43,9 @@
   margin: 0;
 }
 
-/* Hero Buttons */
+/* =====================================
+   HERO BUTTONS
+===================================== */
 
 .mr-home-actions {
   display: flex;
@@ -47,11 +60,14 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
+
   padding: 11px 18px;
   border-radius: 7px;
+
   text-decoration: none;
   font-size: 14px;
   font-weight: 650;
+
   transition: background 0.2s;
 }
 
@@ -77,21 +93,44 @@
   background: var(--iap-raised);
 }
 
-/* Hero Image */
+/* =====================================
+   HERO IMAGE - BACKGROUND FIXED
+===================================== */
 
 .mr-hero-art {
   display: flex;
+  align-items: center;
   justify-content: center;
+
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
-.mr-hero-art img {
+/* Image Background Matching */
+
+.mr-home .mr-hero-art img {
   width: 100%;
-  max-width: 445px;
+  max-width: 600px;
   height: auto;
+
   display: block;
+  object-fit: contain;
+
+  /* Match image with website background */
+
+  mix-blend-mode: multiply;
+
+  background: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  border-radius: 0;
 }
 
-/* Section Heading */
+/* =====================================
+   SECTION HEADING
+===================================== */
 
 .mr-home-section {
   max-width: 1200px;
@@ -123,27 +162,40 @@
   font-size: 14px;
 }
 
-/* Module Cards */
+/* =====================================
+   MODULE CARDS
+===================================== */
 
 .mr-module-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(
+    3,
+    minmax(0, 1fr)
+  );
   gap: 20px;
 }
 
 .mr-module-card {
   position: relative;
+
   background: var(--iap-card);
   border: 1px solid var(--iap-border);
   box-shadow: var(--iap-shadow);
+
   border-radius: 9px;
   padding: 34px 24px 22px;
+
   text-align: center;
+
   display: flex;
   flex-direction: column;
   align-items: center;
+
   min-height: 260px;
-  transition: transform 0.2s, border-color 0.2s;
+
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
 }
 
 .mr-module-card:hover {
@@ -151,16 +203,21 @@
   border-color: var(--iap-primary);
 }
 
-/* Card Badges */
+/* =====================================
+   CARD BADGES
+===================================== */
 
 .mr-module-badge {
   position: absolute;
   top: 10px;
   right: 10px;
+
   font-size: 10px;
   font-weight: 750;
+
   background: #FACC15;
   color: #473600;
+
   border-radius: 5px;
   padding: 3px 7px;
   letter-spacing: 0.3px;
@@ -171,16 +228,22 @@
   color: #166534;
 }
 
-/* Card Icons */
+/* =====================================
+   CARD ICONS
+===================================== */
 
 .mr-module-icon {
   width: 66px;
   height: 66px;
+
   display: grid;
   place-items: center;
+
   border-radius: 16px;
+
   background: var(--iap-raised);
   color: var(--iap-primary);
+
   font-size: 34px;
   margin: 10px 0 18px;
 }
@@ -203,15 +266,21 @@
   flex: 1;
 }
 
+/* Module Card Link */
+
 .mr-module-card a {
   width: 100%;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
+
   color: var(--iap-primary);
+
   font-size: 14px;
   font-weight: 650;
   text-decoration: none;
+
   padding-top: 14px;
   border-top: 1px solid var(--iap-border);
 }
@@ -220,20 +289,28 @@
   text-decoration: underline;
 }
 
-/* Internship Steps */
+/* =====================================
+   INTERNSHIP STEPS
+===================================== */
 
 .mr-step-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(
+    4,
+    minmax(0, 1fr)
+  );
   gap: 16px;
 }
 
 .mr-step-card {
   position: relative;
+
   background: var(--iap-card);
   border: 1px solid var(--iap-border);
   border-radius: 9px;
+
   box-shadow: var(--iap-shadow);
+
   padding: 26px 18px 20px;
   text-align: center;
 }
@@ -242,7 +319,9 @@
   position: absolute;
   top: 9px;
   right: 12px;
+
   color: var(--iap-primary);
+
   font-weight: 750;
   font-size: 12px;
 }
@@ -263,9 +342,12 @@
   margin: 0;
 }
 
-/* Tablet Responsive */
+/* =====================================
+   TABLET RESPONSIVE
+===================================== */
 
 @media (max-width: 820px) {
+
   .mr-home-hero {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -276,19 +358,26 @@
     display: none;
   }
 
-  .mr-hero-art img {
-    max-width: 360px;
+  .mr-home .mr-hero-art img {
+    max-width: 420px;
   }
 
   .mr-module-grid,
   .mr-step-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(
+      2,
+      minmax(0, 1fr)
+    );
   }
+
 }
 
-/* Mobile Responsive */
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
 
 @media (max-width: 540px) {
+
   .mr-home-hero,
   .mr-home-section {
     padding-inline: 18px;
@@ -302,4 +391,25 @@
   .mr-home-actions a {
     flex: 1;
   }
+
+  .mr-home .mr-hero-art img {
+    max-width: 100%;
+    height: auto;
+  }
+
+}
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .mr-home *,
+  .mr-home *::before,
+  .mr-home *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
 }
