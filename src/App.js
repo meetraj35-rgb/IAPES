@@ -30,6 +30,7 @@ import HowToApply from "./Pages/Harsh/HowToApply";
 import InternModule from "./Pages/Harsh/InternModule/index";
 
 // Intern Workspace
+import AdminModuleRoutes from "./Pages/Meetraj/AdminModules/AdminModuleRoutes";
 import InternDashboard from "./Pages/Harsh/InternModule/InternDashboard";
 import MyProfile from "./Pages/Harsh/InternModule/MyProfile";
 import Attendance from "./Pages/Harsh/InternModule/Attendance";
@@ -136,6 +137,16 @@ function ProjectRoutes() {
           <Route
             path="/admin"
             element={<Admin />}
+          />
+      
+          <Route
+            path="/admin"
+             element={<Admin />}
+          />
+
+          <Route
+           path="/admin/modules/*"
+          element={<AdminModuleRoutes />}
           />
 
           <Route

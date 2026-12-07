@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "../../Style/Meetraj/AdminModules.css";
+import "bootstrap-icons/font/bootstrap-icons.css";
 
 const modules = [
   {
@@ -8,280 +9,336 @@ const modules = [
     icon: "speedometer2",
     category: "Recruitment",
     description: "View the complete internship lifecycle.",
-    features: ["Overview", "Statistics", "Activity reports"],
+    features: [
+      "Overview",
+      "Statistics",
+      "Activity reports"
+    ],
+    path: "enterprise-dashboard"
   },
   {
     title: "Candidates",
     icon: "people",
     category: "Recruitment",
-    description: "Manage candidates and their internship applications.",
-    features: ["Candidate records", "Shortlisting", "Application status"],
+    description: "Manage candidates and internship applications.",
+    features: [
+      "Candidate records",
+      "Shortlisting",
+      "Application status"
+    ],
+    path: "candidates"
   },
   {
     title: "Interview Batches",
     icon: "calendar-event",
     category: "Recruitment",
     description: "Organize and schedule candidate interviews.",
-    features: ["Interview scheduling", "Batch creation", "Results"],
+    features: [
+      "Interview scheduling",
+      "Batch creation",
+      "Results"
+    ],
+    path: "interview-batches"
   },
   {
     title: "Offer Letters",
     icon: "envelope-paper",
     category: "Recruitment",
     description: "Manage internship offer letters and acceptance.",
-    features: ["Offer generation", "Offer status", "Acceptance"],
+    features: [
+      "Offer generation",
+      "Offer status",
+      "Acceptance"
+    ],
+    path: "offer-letters"
   },
   {
     title: "Intern Batches / Cohorts",
     icon: "collection",
     category: "Intern Management",
-    description: "Organize interns into different training batches.",
-    features: ["Batch creation", "Intern allocation", "Batch tracking"],
+    description: "Organize interns into training batches.",
+    features: [
+      "Batch creation",
+      "Intern allocation",
+      "Batch tracking"
+    ],
+    path: "intern-batches"
   },
   {
     title: "Interns Directory",
     icon: "person-vcard",
     category: "Intern Management",
     description: "Access and manage complete intern profiles.",
-    features: ["Personal details", "Search interns", "Intern status"],
+    features: [
+      "Personal details",
+      "Search interns",
+      "Intern status"
+    ],
+    path: "interns-directory"
   },
   {
     title: "Project Teams",
     icon: "diagram-3",
     category: "Intern Management",
     description: "Create teams and assign projects and mentors.",
-    features: ["Team allocation", "Project assignment", "Mentor allocation"],
+    features: [
+      "Team allocation",
+      "Project assignment",
+      "Mentor allocation"
+    ],
+    path: "project-teams"
   },
   {
     title: "Attendance Hub",
     icon: "calendar-check",
     category: "Intern Management",
-    description: "Monitor daily attendance and internship participation.",
-    features: ["Daily attendance", "Attendance history", "Reports"],
+    description: "Monitor daily attendance and participation.",
+    features: [
+      "Daily attendance",
+      "Attendance history",
+      "Reports"
+    ],
+    path: "attendance-hub"
   },
   {
     title: "Intern Logbook Hub",
     icon: "journal-text",
     category: "Intern Management",
     description: "Review daily work logs submitted by interns.",
-    features: ["Daily logbook", "Review submissions", "Feedback"],
+    features: [
+      "Daily logbook",
+      "Review submissions",
+      "Feedback"
+    ],
+    path: "intern-logbook-hub"
   },
   {
     title: "Tasks & Evaluation Hub",
     icon: "clipboard-check",
     category: "Intern Management",
     description: "Assign tasks and evaluate intern performance.",
-    features: ["Task assignment", "Deadlines", "Performance evaluation"],
+    features: [
+      "Task assignment",
+      "Deadlines",
+      "Performance evaluation"
+    ],
+    path: "tasks-evaluation-hub"
   },
   {
     title: "Completion Certificates & Letters",
     icon: "award",
     category: "Intern Management",
     description: "Manage internship completion documents.",
-    features: ["Completion verification", "Certificates", "Completion letters"],
+    features: [
+      "Completion verification",
+      "Certificates",
+      "Completion letters"
+    ],
+    path: "completion-certificates"
   },
   {
     title: "Manual Certificates",
     icon: "file-earmark-check",
     category: "Intern Management",
-    description: "Prepare customized internship certificates manually.",
-    features: ["Intern details", "Internship dates", "Certificate creation"],
-  },
+    description: "Prepare customized internship certificates.",
+    features: [
+      "Intern details",
+      "Internship dates",
+      "Certificate creation"
+    ],
+    path: "manual-certificates"
+  }
 ];
 
-function ModuleScreenshot({ number, title }) {
-  const [failed, setFailed] = useState(false);
-
-  if (failed) {
-    return (
-      <div className="mr-admin-image-placeholder">
-        <i className="bi bi-image"></i>
-        <small>Module screenshot not added yet</small>
-      </div>
-    );
-  }
-
-  return (
-    <img
-      className="mr-admin-screenshot"
-      src={`${process.env.PUBLIC_URL}/images/admin/module-${number}.png`}
-      alt={`${title} reference screenshot`}
-      onError={() => setFailed(true)}
-      loading="lazy"
-    />
-  );
-}
-
-function Admin() {
+export default function Admin() {
   const [category, setCategory] = useState("All Modules");
   const [search, setSearch] = useState("");
-  const [selected, setSelected] = useState(null);
 
   const filteredModules = modules.filter((module) => {
-    const matchesCategory =
-      category === "All Modules" || module.category === category;
+    const matchCategory =
+      category === "All Modules" ||
+      module.category === category;
 
-    const matchesSearch = module.title
+    const matchSearch = module.title
       .toLowerCase()
       .includes(search.toLowerCase());
 
-    return matchesCategory && matchesSearch;
+    return matchCategory && matchSearch;
   });
 
   return (
     <div className="mr-admin-page">
+
       <div className="mr-admin-container">
 
-        {/* Page Heading */}
+        {/* Hero Section */}
+
         <section className="mr-admin-hero">
+
           <div>
+
             <span className="mr-admin-label">
-              <i className="bi bi-shield-check"></i>
+              <i className="bi bi-shield-check" />
               ADMINISTRATION PORTAL
             </span>
 
-            <h1>Admin <span>Dashboard</span></h1>
+            <h1>
+              Admin <span>Dashboard</span>
+            </h1>
 
             <p>
-              Manage the complete internship lifecycle, from
-              candidate recruitment to internship completion.
+              Manage the complete internship lifecycle,
+              from candidate recruitment to internship
+              completion.
             </p>
+
           </div>
 
           <div className="mr-admin-hero-icon">
-            <i className="bi bi-shield-lock"></i>
+            <i className="bi bi-shield-lock" />
           </div>
+
         </section>
 
         {/* Statistics */}
+
         <div className="mr-admin-stats">
+
           {[
             ["grid", "12", "Total Modules"],
             ["people", "4", "Dashboard & Recruitment"],
-            ["mortarboard", "8", "Intern Management"],
+            ["mortarboard", "8", "Intern Management"]
           ].map(([icon, number, label]) => (
+
             <div className="mr-admin-stat" key={label}>
+
               <div className="mr-admin-stat-icon">
-                <i className={`bi bi-${icon}`}></i>
+                <i className={`bi bi-${icon}`} />
               </div>
+
               <div>
                 <h2>{number}</h2>
                 <p>{label}</p>
               </div>
+
             </div>
+
           ))}
+
         </div>
 
-        {/* Filters */}
+        {/* Search and Filters */}
+
         <div className="mr-admin-toolbar">
+
           <div className="mr-admin-tabs">
-            {["All Modules", "Recruitment", "Intern Management"].map(
-              (item) => (
-                <button
-                  key={item}
-                  onClick={() => setCategory(item)}
-                  className={category === item ? "mr-tab-active" : ""}
-                >
-                  {item}
-                </button>
-              )
-            )}
+
+            {[
+              "All Modules",
+              "Recruitment",
+              "Intern Management"
+            ].map((item) => (
+
+              <button
+                type="button"
+                key={item}
+                className={
+                  category === item ? "mr-tab-active" : ""
+                }
+                onClick={() => setCategory(item)}
+              >
+                {item}
+              </button>
+
+            ))}
+
           </div>
 
           <div className="mr-admin-search">
-            <i className="bi bi-search"></i>
+
+            <i className="bi bi-search" />
+
             <input
               type="search"
-              placeholder="Search modules..."
               aria-label="Search modules"
+              placeholder="Search modules..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
+
           </div>
+
         </div>
 
-        {/* 12 Admin Modules */}
+        {/* All 12 Module Cards */}
+
         <div className="mr-admin-grid">
+
           {filteredModules.map((module) => {
+
             const number = String(
               modules.indexOf(module) + 1
             ).padStart(2, "0");
 
             return (
-              <article className="mr-admin-card" key={module.title}>
+
+              <article
+                className="mr-admin-card"
+                key={module.path}
+              >
+
                 <div className="mr-admin-card-top">
+
                   <div className="mr-admin-stat-icon">
-                    <i className={`bi bi-${module.icon}`}></i>
+                    <i className={`bi bi-${module.icon}`} />
                   </div>
+
                   <span>{number}</span>
+
                 </div>
 
                 <small>{module.category}</small>
+
                 <h3>{module.title}</h3>
+
                 <p>{module.description}</p>
 
                 <ul>
                   {module.features.map((feature) => (
                     <li key={feature}>
-                      <i className="bi bi-check2-circle"></i>
+                      <i className="bi bi-check2-circle" />
                       {feature}
                     </li>
                   ))}
                 </ul>
 
-                <button
+                {/* Open Separate Page */}
+
+                <Link
+                  to={`/admin/modules/${module.path}`}
                   className="mr-admin-detail-btn"
-                  aria-expanded={selected === module.title}
-                  onClick={() =>
-                    setSelected(
-                      selected === module.title ? null : module.title
-                    )
-                  }
                 >
-                  {selected === module.title
-                    ? "Hide Details"
-                    : "View Details"}
+                  View Details
+                  <i className="bi bi-arrow-right" />
+                </Link>
 
-                  <i className="bi bi-arrow-right"></i>
-                </button>
-
-                {selected === module.title && (
-                  <div className="mr-admin-detail">
-                    <ModuleScreenshot
-                      key={number}
-                      number={number}
-                      title={module.title}
-                    />
-
-                    {module.category === "Intern Management" ? (
-                      <Link to="/admin/intern-module">
-                        Explore Admin Intern Module
-                      </Link>
-                    ) : module.title !== "Enterprise Dashboard" ? (
-                      <Link to="/candidate-module">
-                        Explore Candidate Module
-                      </Link>
-                    ) : (
-                      <p>Overview of all administration modules.</p>
-                    )}
-                  </div>
-                )}
               </article>
+
             );
           })}
+
         </div>
 
         {filteredModules.length === 0 && (
           <div className="mr-admin-empty">
-            <i className="bi bi-search"></i>
-            <h3>No modules found</h3>
-            <p>Try searching for a different module.</p>
+            <i className="bi bi-search" />
+            <h3>No Modules Found</h3>
+            <p>Try searching for another module.</p>
           </div>
         )}
 
       </div>
+
     </div>
   );
 }
-
-export default Admin;
