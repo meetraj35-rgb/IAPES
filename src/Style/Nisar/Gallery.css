@@ -1,88 +1,245 @@
-.nisar-gallery {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: none;
-  min-height: 80vh;
-  margin: 0;
-  padding: 48px max(20px, calc((100% - 1080px) / 2));
-  background: var(--iap-bg);
-  color: var(--iap-text);
+
+.iapes-gallery {
+  background: #eff4f9;
+  min-height: 100vh;
+  padding: 55px 20px;
+  color: #0f172a;
 }
 
-.nisar-gallery h1 {
-  color: var(--iap-text);
+.ig-container {
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-.nisar-gallery > p {
-  color: var(--iap-muted);
+/* Heading */
+
+.ig-heading {
+  text-align: center;
+  margin-bottom: 35px;
 }
 
-.nisar-gallery .ng-card {
-  background: var(--iap-surface);
-  border: 1px solid var(--iap-border);
-  color: var(--iap-text);
+.ig-badge {
+  display: inline-block;
+  background: #dce8ff;
+  color: #2149ac;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
 }
 
-.nisar-gallery .ng-card img {
-  background: var(--iap-bg);
+.ig-heading h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  margin: 18px 0 12px;
+  color: #10234b;
 }
 
-.nisar-gallery .ng-card:hover,
-.nisar-gallery .ng-card:focus-visible {
-  outline: 2px solid var(--iap-focus);
-  color: var(--iap-text);
+.ig-heading p {
+  color: #64748b;
+  font-size: 16px;
 }
 
-.nisar-gallery .ng-filters button {
-  background: var(--iap-surface);
-  border: 1px solid var(--iap-border);
-  color: var(--iap-text);
-}
+/* Filter Buttons */
 
-.nisar-gallery .ng-filters button[aria-pressed="true"] {
-  background: var(--iap-rose);
-  border-color: var(--iap-rose);
-  color: var(--iap-text);
-}
-
-.nisar-gallery .ng-filters {
+.ig-filters {
   display: flex;
+  justify-content: center;
   flex-wrap: wrap;
-  gap: 10px;
-  margin: 20px 0;
+  gap: 12px;
+  margin-bottom: 35px;
 }
 
-.nisar-gallery .ng-filters button {
-  padding: 8px 16px;
+.ig-filters button {
+  padding: 11px 22px;
+  border: 1px solid #d9e2ef;
+  border-radius: 30px;
+  background: #ffffff;
+  color: #172554;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.ig-filters button:hover,
+.ig-filters button.active {
+  background: #2149ac;
+  border-color: #2149ac;
+  color: white;
+}
+
+/* Gallery Grid */
+
+.ig-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.ig-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: #ffffff;
+  border: 1px solid #dce5f0;
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+}
+
+.ig-card:hover {
+  transform: translateY(-6px);
+  border-color: #2149ac;
+  box-shadow: 0 12px 30px rgba(33, 73, 172, 0.15);
+}
+
+/* Equal Image Size */
+
+.ig-image-box {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+}
+
+.ig-image-box img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.5s ease;
+}
+
+.ig-card:hover img {
+  transform: scale(1.06);
+}
+
+/* Photo Hover */
+
+.ig-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.4);
+  color: white;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.ig-card:hover .ig-overlay,
+.ig-card:focus-visible .ig-overlay {
+  opacity: 1;
+}
+
+/* Card Content */
+
+.ig-card-content {
+  padding: 20px;
+}
+
+.ig-card-content span {
+  display: inline-block;
+  background: #e8efff;
+  color: #2149ac;
+  padding: 5px 12px;
   border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ig-card-content h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 12px 0 6px;
+  color: #10234b;
+}
+
+.ig-card-content p {
+  font-size: 13px;
+  color: #64748b;
+  margin: 0;
+}
+
+.ig-disclaimer {
+  text-align: center;
+  color: #64748b;
+  font-size: 12px;
+  margin-top: 25px;
+}
+
+/* Full Screen Image */
+
+.ig-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 99999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+}
+
+.ig-modal-content {
+  text-align: center;
+}
+
+.ig-modal-content img {
+  max-width: 90vw;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.ig-modal-content h3 {
+  color: white;
+  margin-top: 15px;
+}
+
+.ig-close {
+  position: absolute;
+  top: 15px;
+  right: 25px;
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 45px;
   cursor: pointer;
 }
 
-.nisar-gallery .ng-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: 20px;
+/* Responsive Design */
+
+@media (max-width: 1050px) {
+  .ig-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
-.nisar-gallery .ng-card {
-  display: block;
-  overflow: hidden;
-  border-radius: 14px;
-  background: var(--iap-surface);
-  color: var(--iap-text);
-  text-decoration: none;
+@media (max-width: 768px) {
+  .ig-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ig-image-box {
+    height: 200px;
+  }
 }
 
-.nisar-gallery .ng-card img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: contain;
-  background: var(--iap-bg);
-}
+@media (max-width: 480px) {
+  .ig-grid {
+    grid-template-columns: 1fr;
+  }
 
-.nisar-gallery .ng-card span {
-  display: block;
-  padding: 14px 18px;
-  font-weight: 600;
+  .ig-image-box {
+    height: 250px;
+  }
 }
