@@ -46,6 +46,17 @@ import Contact from "./Pages/Nisar/Contact";
 import CandidateModule from "./Pages/Nisar/CandidateModule";
 import Gallery from "./Pages/Nisar/Gallery";
 
+// Nisar Module Pages
+import CandidateDashboard from "./Pages/Nisar/CandidateDashboard";
+import ApplicantRecords from "./Pages/Nisar/ApplicantRecords";
+import ApplicationForm from "./Pages/Nisar/ApplicationForm";
+import DocumentVerification from "./Pages/Nisar/DocumentVerification";
+import InterviewSchedule from "./Pages/Nisar/InterviewSchedule";
+import SelectionStatus from "./Pages/Nisar/SelectionStatus";
+import ShortlistedCandidates from "./Pages/Nisar/ShortlistedCandidates";
+import OfferLetters from "./Pages/Nisar/OfferLetters";
+import RecruitmentHistory from "./Pages/Nisar/RecruitmentHistory";
+
 // 404 Page
 
 function NotFound() {
@@ -232,8 +243,48 @@ function ProjectRoutes() {
           />
 
           <Route
-            path="/admin/candidates"
-            element={<CandidateModule />}
+            path="/candidate-module/dashboard"
+            element={<CandidateDashboard />}
+          />
+
+          <Route
+            path="/candidate-module/applicants"
+            element={<ApplicantRecords />}
+          />
+
+          <Route
+            path="/candidate-module/application"
+            element={<ApplicationForm />}
+          />
+
+          <Route
+            path="/candidate-module/documents"
+            element={<DocumentVerification />}
+          />
+
+          <Route
+            path="/candidate-module/interviews"
+            element={<InterviewSchedule />}
+          />
+
+          <Route
+            path="/candidate-module/status"
+            element={<SelectionStatus />}
+          />
+
+          <Route
+            path="/candidate-module/shortlisted"
+            element={<ShortlistedCandidates />}
+          />
+
+          <Route
+            path="/candidate-module/offers"
+            element={<OfferLetters />}
+          />
+
+          <Route
+            path="/candidate-module/history"
+            element={<RecruitmentHistory />}
           />
 
           <Route
