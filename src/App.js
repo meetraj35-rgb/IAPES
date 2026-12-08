@@ -12,7 +12,7 @@ import "./App.css";
 
 // Common Components
 import Header from "./Components/Header";
-import Cta from "./Components/CTA";
+import Cta from "./Components/Cta";
 import Footer from "./Components/Footer";
 
 // Meetraj Pages

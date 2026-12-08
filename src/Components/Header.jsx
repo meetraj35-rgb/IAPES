@@ -146,7 +146,7 @@ export default function Header() {
 
       <div className="mr-navbar">
 
-        {/* IAPES WHITE LOGO */}
+        {/* IAPES LOGO */}
 
         <NavLink
           to="/"
@@ -156,7 +156,7 @@ export default function Header() {
         >
 
           <img
-            src={`${process.env.PUBLIC_URL}/iapes-white-logo.png`}
+            src={`${process.env.PUBLIC_URL}/images/iapes-logo.png`}
             alt="IAPES Logo"
             className="mr-brand-logo"
           />
