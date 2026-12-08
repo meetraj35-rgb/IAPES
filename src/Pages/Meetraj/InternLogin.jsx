@@ -35,7 +35,10 @@ function InternLogin() {
         <div className="iap-auth-left">
 
           <div className="iap-auth-logo">
-            <i className="bi bi-mortarboard-fill"></i>
+            <img
+              src={`${process.env.PUBLIC_URL}/images/iapes-logo.png`}
+              alt="IAPES Logo"
+            />
           </div>
 
           <span className="iap-auth-tag">INTERN PORTAL</span>

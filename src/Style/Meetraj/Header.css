@@ -45,6 +45,7 @@
 .mr-brand {
   display: flex;
   align-items: center;
+  gap: 12px;
   flex-shrink: 0;
   color: #FFFFFF;
   text-decoration: none;
@@ -316,38 +317,22 @@
 }
 
 /* ==================================
-   IAPES WHITE NAVBAR LOGO
+   IAPES LOGO
 ================================== */
 
-.mr-header .mr-brand {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  flex-shrink: 0;
-  text-decoration: none;
-  padding: 0;
-  gap: 0;
-}
-
-/* Large Logo */
+/* Logo image - Desktop 85px x 85px */
 
 .mr-header .mr-brand-logo {
   display: block;
-  width: 65px;
-  height: 55px;
+  width: 85px;
+  height: 60px;
   max-width: none;
   object-fit: contain;
   background: transparent;
-  transition: transform 0.3s ease;
+  flex-shrink: 0;
 }
 
-/* Logo Hover Effect */
-
-.mr-header .mr-brand:hover .mr-brand-logo {
-  transform: scale(1.05);
-}
-
-/* Navbar Alignment */
+/* Navbar alignment */
 
 .mr-header .mr-navbar {
   display: flex;
@@ -358,23 +343,27 @@
 /* Tablet Responsive */
 
 @media (max-width: 992px) {
-
   .mr-header .mr-brand-logo {
-    width: 50px;
-    height: 80px;
-  }
-
-}
-
-/* Mobile Responsive */
-
-@media (max-width: 576px) {
-
-  .mr-header .mr-brand-logo {
-    width: 50px;
+    width: 70px;
     height: 70px;
   }
+}
 
+/* Mobile Responsive - 60px x 60px */
+
+@media (max-width: 760px) {
+  .mr-header .mr-brand-logo {
+    width: 60px;
+    height: 60px;
+  }
+
+  .mr-brand strong {
+    font-size: 20px;
+  }
+
+  .mr-brand small {
+    font-size: 10px;
+  }
 }
 
 /* Reduced Motion */
@@ -383,10 +372,6 @@
 
   .mr-header .mr-brand-logo {
     transition: none;
-  }
-
-  .mr-header .mr-brand:hover .mr-brand-logo {
-    transform: none;
   }
 
 }

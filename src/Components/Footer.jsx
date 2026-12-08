@@ -9,7 +9,18 @@ export default function Footer() {
       <div className="iap-footer-grid">
 
         <div>
-          <h3>IAPES</h3>
+          <Link
+            to="/"
+            className="iap-footer-brand"
+            aria-label="IAPES Home"
+          >
+            <img
+              src={`${process.env.PUBLIC_URL}/images/iapes-logo.png`}
+              alt="IAPES Logo"
+              className="iap-footer-logo"
+            />
+            <span className="iap-footer-brand-text">IAPES</span>
+          </Link>
           <p>Internship Management System</p>
           <p>
             Supporting the internship journey
