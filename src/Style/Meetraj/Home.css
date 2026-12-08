@@ -332,7 +332,7 @@
 }
 
 .mr-step-card h3 {
-  font-size: 18px;
+  font-size: 19px;
   margin: 12px 0 6px;
 }
 
@@ -350,7 +350,7 @@
 
   .mr-home-hero {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 26px;
     padding-top: 30px;
   }
 

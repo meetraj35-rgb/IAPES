@@ -12,7 +12,7 @@ import "./App.css";
 
 // Common Components
 import Header from "./Components/Header";
-import Cta from "./Components/Cta";
+import Cta from "./Components/CTA";
 import Footer from "./Components/Footer";
 
 // Meetraj Pages
@@ -22,6 +22,7 @@ import AdminInternMdule from "./Pages/Meetraj/AdminInternMdule";
 import InternLogin from "./Pages/Meetraj/InternLogin";
 import InternRegister from "./Pages/Meetraj/InternRegister";
 import AdminLogin from "./Pages/Meetraj/AdminLogin";
+import ApplyNow from "./Pages/Meetraj/ApplyNow";
 
 // Harsh Pages
 import About from "./Pages/Harsh/About";
@@ -123,7 +124,9 @@ function ProjectRoutes() {
             path="/intern-login"
             element={<InternLogin />}
           />
-
+          <Route path="/apply-now"
+            element={<ApplyNow />} />
+            
           <Route
             path="/intern-register"
             element={<InternRegister />}
