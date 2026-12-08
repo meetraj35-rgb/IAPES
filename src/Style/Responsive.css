@@ -1,0 +1,787 @@
+/* =========================================
+   IAPES MOBILE AND TABLET RESPONSIVE CSS
+========================================= */
+
+
+/* =========================================
+   1. TABLET AND MOBILE - 900px
+========================================= */
+
+@media screen and (max-width: 900px) {
+
+  /* Global Settings */
+
+  html {
+    scroll-padding-top: 80px;
+  }
+
+  body {
+    background-color: #172630;
+    background-attachment: scroll;
+    background-position: center top;
+    background-size: cover;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: rgba(8, 17, 24, 0.42);
+    pointer-events: none;
+  }
+
+  #root {
+    min-width: 0;
+  }
+
+  .app-layout,
+  .app-main {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .app-main img {
+    max-width: 100%;
+  }
+
+  .app-main input,
+  .app-main select,
+  .app-main textarea {
+    max-width: 100%;
+    font-size: 16px;
+  }
+
+
+  /* =========================================
+     2. MOBILE HEADER AND NAVBAR
+  ========================================= */
+
+  .mr-header {
+    width: calc(100% - 20px);
+    margin: 8px auto 0;
+    top: 6px;
+    border-radius: 18px;
+    background: rgba(22, 35, 45, 0.94);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+
+  .mr-header .mr-navbar {
+    min-height: 60px;
+    padding: 8px 14px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .mr-header .mr-brand {
+    order: 1;
+  }
+
+  .mr-header .mr-brand-logo {
+    width: 58px;
+    height: 44px;
+  }
+
+
+  /* Hamburger Menu Button */
+
+  .mr-header .mr-menu-button {
+    display: inline-flex !important;
+    order: 2;
+    margin-left: auto;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+    padding: 0;
+
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 12px;
+
+    color: white;
+    font-size: 24px;
+  }
+
+
+  /* Navigation Links */
+
+  .mr-header .mr-nav-links {
+    display: none;
+    order: 3;
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .mr-header .mr-nav-links.mr-nav-open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 4px;
+    padding: 8px 0;
+    max-height: 72vh;
+
+    overflow-y: auto;
+  }
+
+  .mr-header .mr-nav-group,
+  .mr-header .mr-nav-actions {
+    width: 100%;
+    margin: 0;
+    order: initial;
+  }
+
+  .mr-header .mr-nav-link,
+  .mr-header .mr-login-button {
+    width: 100%;
+    min-height: 44px;
+
+    justify-content: space-between;
+
+    padding: 10px 12px;
+    font-size: 15px;
+    text-align: left;
+  }
+
+
+  /* Dropdown Menu */
+
+  .mr-header .mr-login-menu {
+    position: static;
+    transform: none;
+
+    min-width: 0;
+    width: 100%;
+    margin: 5px 0;
+
+    background: #2a3b46;
+    animation: none;
+    box-shadow: none;
+  }
+
+  .mr-header .mr-dropdown-item {
+    white-space: normal;
+    min-height: 44px;
+  }
+
+
+  /* =========================================
+     3. CANDIDATE MODULE LAYOUT
+  ========================================= */
+
+  :is(
+    .cd-layout,
+    .ar-layout,
+    .af-layout,
+    .dv-layout,
+    .is-layout,
+    .ss-layout,
+    .sc-layout,
+    .ol-layout,
+    .rh-layout
+  ) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 12px;
+    gap: 18px;
+  }
+
+
+  /* Candidate Sidebar and Content */
+
+  :is(
+    .cd-sidebar-wrap,
+    .ar-sidebar-wrap,
+    .af-sidebar-wrap,
+    .dv-sidebar-wrap,
+    .is-sidebar-wrap,
+    .ss-sidebar-wrap,
+    .sc-sidebar-wrap,
+    .ol-sidebar-wrap,
+    .rh-sidebar-wrap
+  ),
+
+  :is(
+    .cd-content,
+    .ar-content,
+    .af-content,
+    .dv-content,
+    .is-content,
+    .sc-content,
+    .ol-content,
+    .rh-content
+  ),
+
+  .ss-layout > .ss-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: auto;
+    overflow: visible;
+  }
+
+
+  /* =========================================
+     4. INTERN MODULE LAYOUT
+  ========================================= */
+
+  .iw-layout,
+  .mr-intern-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .iw-content,
+  .mr-intern-content {
+    min-width: 0;
+    width: 100%;
+  }
+
+
+  /* =========================================
+     5. CANDIDATE AND INTERN SIDEBAR
+  ========================================= */
+
+  .cs-sidebar,
+  .iw-sidebar {
+    position: static;
+
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+
+    border-radius: 18px;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+
+    align-items: stretch;
+
+    background: rgba(24, 38, 49, 0.86);
+  }
+
+
+  /* Sidebar Heading */
+
+  .cs-brand,
+  .cs-label,
+  .cs-back,
+  .iw-brand,
+  .iw-menu-label,
+  .iw-back {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+
+
+  /* Sidebar Navigation Links */
+
+  .cs-sidebar .cs-link,
+  .iw-sidebar .iw-nav-link {
+    margin: 0;
+    min-width: 0;
+    min-height: 44px;
+
+    padding: 8px;
+    gap: 6px;
+
+    font-size: 12px;
+    line-height: 1.35;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+
+    border-radius: 9px;
+  }
+
+
+  /* Sidebar Icons */
+
+  .cs-sidebar .cs-link i,
+  .iw-sidebar .iw-nav-link i {
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+
+  .cs-sidebar .cs-back,
+  .iw-sidebar .iw-back {
+    padding: 10px;
+  }
+
+
+  /* =========================================
+     6. RESPONSIVE TABLES
+  ========================================= */
+
+  .cd-table-section,
+  .ar-table-wrap,
+  .rh-table-wrap,
+  .iw-table-wrap,
+  .am-table-wrap,
+  .table-responsive {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .cd-table,
+  .ar-table,
+  .rh-table,
+  .iw-table,
+  .am-table {
+    min-width: 600px;
+    font-size: 13px;
+  }
+
+
+  /* =========================================
+     7. CANDIDATE MODULE CARDS
+  ========================================= */
+
+  .ar-details-grid,
+  .dv-cards,
+  .is-cards,
+  .sc-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+
+  /* =========================================
+     8. RESPONSIVE FORMS
+  ========================================= */
+
+  .af-row,
+  .iw-form-grid,
+  .am-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .af-actions,
+  .iw-toolbar,
+  .iw-actions,
+  .am-toolbar,
+  .am-actions {
+    flex-wrap: wrap;
+  }
+
+
+  /* =========================================
+     9. OFFER LETTER AND DOCUMENT
+  ========================================= */
+
+  .ol-letter,
+  .am-document {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+
+  /* =========================================
+     10. TABLET FOOTER
+  ========================================= */
+
+  .iap-footer .iap-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .iap-footer-grid > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+}
+
+
+/* =========================================
+   11. MOBILE PHONE - 600px
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+
+  /* =========================================
+     HOME PAGE HERO SECTION
+  ========================================= */
+
+  .mr-home .mr-home-hero {
+    width: calc(100% - 24px);
+    min-height: 0;
+
+    margin: 14px auto 24px;
+    padding: 28px 18px;
+
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+
+    border-radius: 20px;
+    background-color: rgba(19, 31, 41, 0.82);
+  }
+
+
+  /* Hero Content */
+
+  .mr-home .mr-hero-content {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+
+
+  /* Hero Heading */
+
+  .mr-home .mr-hero-content h1 {
+    font-size: clamp(27px, 7vw, 35px);
+    line-height: 1.18;
+    letter-spacing: -0.6px;
+  }
+
+
+  /* Hero Description */
+
+  .mr-home .mr-hero-content p {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+
+  /* Hero Buttons */
+
+  .mr-home .mr-home-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .mr-home .mr-home-actions a {
+    min-height: 46px;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .mr-home .mr-home-section {
+    padding-inline: 14px;
+  }
+
+
+  /* =========================================
+     ALL MODULE RESPONSIVE GRID
+  ========================================= */
+
+  .mr-module-grid,
+  .mr-step-grid,
+  .cm-grid,
+  .im-grid,
+  .mr-admin-page .mr-admin-grid,
+  .ig-grid,
+
+  .iw-two-grid,
+  .iw-three-grid,
+  .mr-intern-feature-grid,
+
+  .ar-details-grid,
+  .dv-cards,
+  .is-cards,
+  .sc-cards,
+
+  .hsh-page .hsh-grid-two,
+  .hsh-page .hsh-grid-three,
+  .hsh-apply .hsh-apply-layout,
+
+  .am-overview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+
+  /* =========================================
+     PAGE SPACING
+  ========================================= */
+
+  .cm-page,
+  .iapes-gallery,
+  .iw-page,
+  .am-page,
+  .mr-admin-page,
+  .mr-intern-page {
+    padding-inline: 14px;
+  }
+
+
+  /* =========================================
+     CANDIDATE MODULE HEADING
+  ========================================= */
+
+  .cm-heading {
+    margin-bottom: 24px;
+  }
+
+  .cm-heading h1 {
+    font-size: 30px;
+    line-height: 1.2;
+  }
+
+
+  /* =========================================
+     MODULE GLASS CARDS
+  ========================================= */
+
+  .cm-page .cm-card,
+  .im-card,
+  .mr-admin-page .mr-admin-card,
+  .mr-module-card {
+    min-height: 0;
+    padding: 20px;
+
+    border-radius: 18px;
+
+    background: rgba(24, 38, 49, 0.80);
+  }
+
+
+  /* Candidate Module Icons */
+
+  .cm-icon {
+    width: 52px;
+    height: 52px;
+
+    font-size: 25px;
+    margin-bottom: 15px;
+  }
+
+
+  /* Candidate Card Title */
+
+  .cm-card h2 {
+    font-size: 21px;
+    margin-bottom: 10px;
+  }
+
+
+  /* Candidate Card Description */
+
+  .cm-card p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+
+  .cm-card-footer {
+    padding-top: 12px;
+  }
+
+
+  /* =========================================
+     DASHBOARD STATISTICS
+  ========================================= */
+
+  .cd-stats,
+  .rh-stats,
+  .iw-stats,
+  .am-stats,
+  .mr-admin-page .mr-admin-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+
+  /* Candidate Dashboard Statistics */
+
+  .cd-stat-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+  }
+
+
+  /* Statistics Glass Cards */
+
+  .cd-stat-card,
+  .rh-stat-card,
+  .iw-stat,
+  .am-stat {
+    min-width: 0;
+    padding: 14px;
+
+    background: rgba(24, 38, 49, 0.86);
+  }
+
+  .cd-stat-label,
+  .rh-stat-label {
+    overflow-wrap: anywhere;
+  }
+
+
+  /* =========================================
+     DASHBOARD PANELS AND FORMS
+  ========================================= */
+
+  .iw-card,
+  .am-panel,
+  .cd-progress-section,
+  .af-form {
+    padding: 15px;
+    min-width: 0;
+  }
+
+
+  /* =========================================
+     ALL MODULE PAGE HEADINGS
+  ========================================= */
+
+  .iw-heading h1,
+  .am-hero h1,
+
+  .cd-header h1,
+  .ar-header h1,
+  .af-header h1,
+  .dv-header h1,
+  .is-header h1,
+  .ss-header h1,
+  .sc-header h1,
+  .ol-header h1,
+  .rh-header h1 {
+    font-size: 25px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+
+  /* =========================================
+     ADMIN AND INTERN BANNERS
+  ========================================= */
+
+  .iw-banner,
+  .mr-admin-page .mr-admin-hero,
+  .am-hero {
+    padding: 18px;
+    flex-wrap: wrap;
+  }
+
+  .iw-banner > i {
+    display: none;
+  }
+
+
+  /* =========================================
+     LOGIN AND REGISTER PAGE
+  ========================================= */
+
+  .iap-auth-container {
+    width: 100%;
+    max-width: 100%;
+
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+
+  /* =========================================
+     GALLERY PAGE
+  ========================================= */
+
+  .ig-image-box {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+
+  .ig-filters {
+    gap: 8px;
+  }
+
+  .ig-filters button {
+    min-height: 44px;
+    padding: 9px 14px;
+  }
+
+  .ig-card {
+    background: rgba(24, 38, 49, 0.82);
+  }
+
+
+  /* =========================================
+     MOBILE FOOTER
+  ========================================= */
+
+  .iap-footer {
+    margin: 14px 12px 12px;
+    padding: 24px 18px 0;
+
+    border-radius: 18px;
+
+    background: rgba(24, 38, 49, 0.92);
+  }
+
+  .iap-footer-grid a {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  .iap-footer-bottom {
+    margin-top: 16px;
+  }
+
+}
+
+
+/* =========================================
+   12. SMALL MOBILE PHONE - 350px
+========================================= */
+
+@media screen and (max-width: 350px) {
+
+
+  /* Sidebar Single Column */
+
+  .cs-sidebar,
+  .iw-sidebar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+
+  /* Statistics Single Column */
+
+  .cd-stats,
+  .rh-stats,
+  .iw-stats,
+  .am-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}
+
+
+/* =========================================
+   13. TOUCH SCREEN HOVER EFFECT
+========================================= */
+
+@media screen and (hover: none) {
+
+  .cm-card:hover,
+  .ig-card:hover,
+  .mr-module-card:hover,
+  .iw-stat:hover {
+    transform: none;
+  }
+
+}
+
+
+/* =========================================
+   END OF RESPONSIVE CSS
+========================================= */

@@ -9,7 +9,7 @@ import App from "./App";
 
 import "./Style/GlassTheme.css";
 import "./Style/Nisar/CandidateGlass.css";
-
+import "./Style/Responsive.css";
 import reportWebVitals from "./reportWebVitals";
 
 localStorage.removeItem("iapes-theme");
