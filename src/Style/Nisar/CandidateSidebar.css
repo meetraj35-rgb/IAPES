@@ -1,0 +1,107 @@
+.cs-sidebar {
+  width: 250px;
+  flex-shrink: 0;
+  background: var(--cm-card);
+  border: 1px solid var(--cm-border);
+  border-radius: 15px;
+  padding: 22px;
+  box-shadow: var(--cm-shadow);
+}
+
+.cs-brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.cs-brand i {
+  font-size: 1.6rem;
+  color: var(--cm-primary);
+}
+
+.cs-brand-text h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--cm-heading);
+}
+
+.cs-brand-text small {
+  color: var(--cm-muted);
+  font-size: 0.8rem;
+  display: block;
+  margin-top: 2px;
+}
+
+.cs-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--cm-muted);
+  margin-bottom: 14px;
+}
+
+.cs-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--cm-heading);
+  text-decoration: none;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+  transition: 0.2s ease;
+}
+
+.cs-link i {
+  font-size: 1.05rem;
+  color: var(--cm-muted);
+  min-width: 20px;
+  text-align: center;
+  transition: 0.2s ease;
+}
+
+.cs-link:hover {
+  background: var(--cm-icon-bg);
+  border-color: var(--cm-border);
+  color: var(--cm-primary);
+}
+
+.cs-link:hover i {
+  color: var(--cm-primary);
+}
+
+.cs-link.cs-active {
+  background: var(--cm-primary);
+  border-color: var(--cm-primary);
+  color: #ffffff;
+}
+
+.cs-link.cs-active i {
+  color: #ffffff;
+}
+
+.cs-back {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--cm-border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--cm-heading);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.cs-back:hover {
+  color: var(--cm-primary);
+}
+
+.cs-back i {
+  font-size: 1rem;
+}
