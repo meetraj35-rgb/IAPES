@@ -1,47 +1,38 @@
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  /* Background Colors */
-  --iap-bg: #F1F5F9;
-  --iap-card: #FFFFFF;
-  --iap-surface: #FFFFFF;
-  --iap-raised: #E8EFFB;
+  --iap-bg: transparent;
+  --iap-card: rgba(28, 42, 51, 0.72);
+  --iap-surface: rgba(35, 48, 56, 0.76);
+  --iap-raised: rgba(224, 231, 233, 0.12);
 
-  /* Text Colors */
-  --iap-text: #14263E;
-  --iap-muted: #475569;
+  --iap-text: #f5f6f6;
+  --iap-muted: #d1d9dd;
+  --iap-border: rgba(232, 240, 242, 0.22);
+  --iap-control-border: rgba(232, 240, 242, 0.46);
 
-  /* Border Colors */
-  --iap-border: #DCE4EF;
-  --iap-control-border: #94A3B8;
+  --iap-primary: #e3c5aa;
+  --iap-primary-hover: #f6dfca;
+  --iap-navbar: rgba(34, 46, 53, 0.76);
 
-  /* Primary Colors */
-  --iap-primary: #2354B8;
-  --iap-primary-hover: #174294;
-  --iap-navbar: #204DB2;
+  --iap-mauve: var(--iap-primary);
+  --iap-rose: rgba(226, 198, 175, 0.22);
+  --iap-taupe: var(--iap-border);
 
-  /* Supporting Colors */
-  --iap-mauve: #2354B8;
-  --iap-rose: #DFEAFE;
-  --iap-taupe: #DCE4EF;
+  --iap-button: #e3c5aa;
+  --iap-button-text: #202c33;
+  --iap-focus: #f6dfca;
 
-  /* Button Colors */
-  --iap-button: #2354B8;
-  --iap-button-text: #FFFFFF;
-  --iap-focus: #2354B8;
+  --iap-badge-bg: #f0d9b7;
+  --iap-badge-text: #49351f;
+  --iap-badge-border: #d7b68e;
 
-  /* Badge Colors */
-  --iap-badge-bg: #FACC15;
-  --iap-badge-text: #473600;
-  --iap-badge-border: #EAB308;
+  --iap-success: #8fe0b2;
+  --iap-danger: #ffb4b4;
+  --iap-warning: #f1d6a0;
 
-  /* Status Colors */
-  --iap-success: #22C55E;
-  --iap-danger: #EF4444;
-  --iap-warning: #FACC15;
-
-  /* Shadow */
-  --iap-shadow: 0 4px 16px rgba(20, 38, 62, 0.06);
+  --iap-shadow: 0 10px 32px rgba(7, 16, 23, 0.19);
+  --iap-blur: px;
 }
 
 /* Global CSS */
@@ -58,9 +49,15 @@ html {
 
 body {
   margin: 0;
-  background: var(--iap-bg);
+  background-color: #263742;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+
   color: var(--iap-text);
   font-family: "Segoe UI", Arial, sans-serif;
+
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -124,8 +121,8 @@ textarea:focus-visible {
 /* Text Selection */
 
 ::selection {
-  background: #DFEAFE;
-  color: #14263E;
+  background: var(--iap-primary);
+  color: var(--iap-button-text);
 }
 
 /* Accessibility */

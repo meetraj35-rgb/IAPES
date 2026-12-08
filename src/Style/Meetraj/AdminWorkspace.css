@@ -1,12 +1,12 @@
 .am-page {
-  --am-bg: #F1F5F9;
-  --am-card: #FFFFFF;
-  --am-primary: #2354B8;
-  --am-hover: #174294;
-  --am-text: #14263E;
-  --am-muted: #475569;
-  --am-border: #DCE4EF;
-  --am-soft: #E8EFFB;
+  --am-bg: var(--iap-bg);
+  --am-card: var(--iap-card);
+  --am-primary: var(--iap-primary);
+  --am-hover: var(--iap-primary-hover);
+  --am-text: var(--iap-text);
+  --am-muted: var(--iap-muted);
+  --am-border: var(--iap-border);
+  --am-soft: var(--iap-raised);
 
   min-height: 85vh;
   padding: 35px 4% 65px;
@@ -243,7 +243,7 @@
   padding: 13px 15px;
   border: 1px solid var(--am-border);
   border-radius: 8px;
-  background: #FFFFFF;
+  background: var(--iap-card);
   color: var(--am-text);
   font: inherit;
   font-size: 14px;
@@ -252,7 +252,7 @@
 }
 
 .am-field input::placeholder {
-  color: #94A3B8;
+  color: var(--iap-muted);
 }
 
 .am-field input:focus,
@@ -283,7 +283,7 @@
 }
 
 .am-btn {
-  color: #FFFFFF;
+  color: var(--iap-button-text);
   background: var(--am-primary);
   border: 1px solid var(--am-primary);
 }
@@ -294,7 +294,7 @@
 }
 
 .am-outline {
-  background: #FFFFFF;
+  background: var(--iap-card);
   color: var(--am-primary);
   border: 1px solid var(--am-border);
 }
@@ -338,7 +338,7 @@
 }
 
 .am-table tbody tr:hover {
-  background: #F8FAFC;
+  background: var(--iap-raised);
 }
 
 .am-table tbody tr:last-child td {
@@ -350,8 +350,8 @@
 .am-badge {
   display: inline-block;
   padding: 6px 12px;
-  background: #E8EFFB;
-  color: #2354B8;
+  background: var(--iap-raised);
+  color: var(--iap-primary);
   border-radius: 6px;
   font-size: 12px;
   font-weight: 650;
@@ -380,13 +380,13 @@
 }
 
 .am-edit {
-  background: #E8EFFB;
-  color: #2354B8;
+  background: var(--iap-raised);
+  color: var(--iap-primary);
 }
 
 .am-edit:hover {
-  background: #2354B8;
-  color: #FFFFFF;
+  background: var(--iap-primary);
+  color: var(--iap-button-text);
 }
 
 .am-delete {
@@ -409,7 +409,7 @@
 
 .am-empty > i {
   font-size: 45px;
-  color: #94A3B8;
+  color: var(--iap-muted);
 }
 
 .am-empty h3 {
@@ -427,9 +427,9 @@
 .am-notice {
   padding: 14px 18px;
   margin-bottom: 20px;
-  background: #E8EFFB;
-  color: #174294;
-  border: 1px solid #CBDCF7;
+  background: var(--iap-raised);
+  color: var(--iap-primary-hover);
+  border: 1px solid var(--iap-border);
   border-radius: 8px;
   font-size: 14px;
 }
@@ -441,7 +441,7 @@
   width: 100%;
   overflow: hidden;
   border-radius: 20px;
-  background: #E8EFFB;
+  background: var(--iap-raised);
 }
 
 .am-progress > div {
@@ -484,14 +484,14 @@
   margin: 20px auto;
   max-width: 800px;
   background: #FFFFFF;
-  border: 5px double #2354B8;
+  border: 5px double #354953;
   text-align: center;
-  color: #14263E;
+  color: #202c33;
 }
 
 .am-document > small {
   display: block;
-  color: #64748B;
+  color: #475569;
   letter-spacing: 2px;
   font-size: 11px;
 }
@@ -500,12 +500,12 @@
   display: block;
   font-size: 65px;
   margin: 20px 0;
-  color: #2354B8;
+  color: #354953;
 }
 
 .am-document h1 {
   font-family: Georgia, serif;
-  color: #2354B8;
+  color: #354953;
   font-size: clamp(24px, 4vw, 36px);
   margin-bottom: 30px;
 }

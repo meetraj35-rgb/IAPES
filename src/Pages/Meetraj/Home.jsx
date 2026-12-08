@@ -62,7 +62,11 @@ function Home() {
             <br className="mr-desktop-break" />
             {" "}Internship System
           </h1>
-
+         <div className="mr-hero-art">
+             <img
+              src="/images/hero.jpeg"
+               alt="IAPES Logo" />
+          </div>
           <p>
             Discover a smarter approach to internship
             management, from candidate selection and

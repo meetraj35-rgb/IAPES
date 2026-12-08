@@ -1,0 +1,425 @@
+/* ==========================
+   HEADER AND NAVBAR
+========================== */
+
+.mr-header {
+  width: calc(100% - 32px);
+  max-width: 1560px;
+  margin: 14px auto 0;
+  top: 10px;
+
+  border: 1px solid var(--iap-border);
+  border-radius: 22px;
+
+  background: var(--iap-navbar);
+  backdrop-filter: blur(var(--iap-blur));
+  box-shadow: var(--iap-shadow);
+}
+
+.mr-header .mr-navbar {
+  min-height: 66px;
+}
+
+.mr-header .mr-nav-link,
+.mr-header .mr-login-button {
+  border-radius: 12px;
+}
+
+.mr-header .mr-login-button {
+  border-color: var(--iap-control-border);
+}
+
+.mr-header .mr-nav-link.active,
+.mr-header .mr-nav-link:hover,
+.mr-header .mr-nav-link[aria-expanded="true"],
+.mr-header .mr-login-button:hover {
+  background: var(--iap-rose);
+}
+
+.mr-header .mr-login-menu {
+  background: #35444c;
+  border-color: var(--iap-border);
+  border-radius: 16px;
+}
+
+.mr-header .mr-dropdown-item {
+  color: var(--iap-text);
+}
+
+.mr-header .mr-dropdown-item i {
+  color: var(--iap-primary);
+}
+
+.mr-header .mr-dropdown-item:hover {
+  background: var(--iap-rose);
+  color: var(--iap-text);
+}
+
+/* ==========================
+   FOOTER
+========================== */
+
+.iap-footer {
+  margin: 0 16px 16px;
+  border: 1px solid var(--iap-border);
+  border-radius: 24px;
+  background: var(--iap-surface);
+  backdrop-filter: blur(var(--iap-blur));
+}
+
+.iap-footer p,
+.iap-footer a,
+.iap-footer .iap-footer-bottom {
+  color: var(--iap-muted);
+}
+
+/* ==========================
+   HOME PAGE
+========================== */
+
+.mr-home .mr-home-hero {
+  margin: 24px auto 10px;
+  width: calc(100% - 48px);
+  padding: clamp(24px, 4vw, 52px);
+
+  background: var(--iap-surface);
+  border: 1px solid var(--iap-border);
+  border-radius: 26px;
+
+  backdrop-filter: blur(var(--iap-blur));
+  box-shadow: var(--iap-shadow);
+}
+
+.mr-home .mr-hero-art img {
+  mix-blend-mode: normal;
+  border-radius: 18px;
+}
+
+.mr-home .mr-home-btn,
+.mr-home .mr-home-outline {
+  border-radius: 12px;
+}
+.mr-home .mr-hero-art {
+  display: none;
+}
+
+/* ==========================
+   ALL WEBSITE CARDS
+========================== */
+
+.mr-module-card,
+.mr-step-card,
+.mr-cta-container,
+.hsh-page .hsh-card,
+.hsh-page .hsh-banner,
+.hsh-faq .hsh-faq-item,
+.im-card,
+.iw-sidebar,
+.iw-banner,
+.iw-stat,
+.iw-card,
+.mr-intern-hero,
+.mr-intern-stat,
+.mr-intern-sidebar,
+.mr-intern-content,
+.mr-admin-page .mr-admin-hero,
+.mr-admin-page .mr-admin-stat,
+.mr-admin-page .mr-admin-card,
+.am-hero,
+.am-stat,
+.am-panel,
+.iap-auth-container,
+.iap-admin-login-card,
+.iap-apply-panel,
+.nisar-candidate .nm-panel,
+.nisar-contact .nc-form,
+.nisar-contact .nc-info,
+.nisar-gallery .ng-card {
+
+  backdrop-filter: blur(var(--iap-blur));
+  -webkit-backdrop-filter: blur(var(--iap-blur));
+
+  border-radius: 20px;
+  box-shadow: var(--iap-shadow);
+}
+
+/* ==========================
+   DASHBOARD SIDEBAR
+========================== */
+
+.iw-sidebar,
+.mr-intern-sidebar {
+  background: linear-gradient(
+    155deg,
+    rgba(100, 113, 116, 0.36),
+    rgba(26, 39, 49, 0.78)
+  );
+
+  border: 1px solid var(--iap-border);
+  border-radius: 28px;
+  padding: 20px 14px;
+}
+
+.iw-sidebar {
+  top: 100px;
+}
+
+.iw-sidebar .iw-nav-link,
+.mr-intern-sidebar .mr-intern-menu {
+  border-radius: 12px;
+}
+
+.iw-sidebar .iw-nav-link:hover,
+.iw-sidebar .iw-nav-link.iw-active,
+.mr-intern-sidebar .mr-intern-menu:hover,
+.mr-intern-sidebar .mr-intern-menu.mr-intern-active {
+  background: var(--iap-rose);
+  color: var(--iap-text);
+}
+
+.iw-sidebar .iw-nav-link.iw-active i,
+.mr-intern-sidebar .mr-intern-menu.mr-intern-active i {
+  color: var(--iap-primary);
+}
+
+.mr-intern-feature,
+.mr-intern-workflow-step,
+.am-overview > div {
+  background: var(--iap-raised);
+}
+
+.mr-intern-step-circle,
+.mr-intern-navigation button {
+  color: var(--iap-button-text);
+}
+
+.mr-intern-navigation button:hover:not(:disabled) {
+  color: var(--iap-text);
+}
+
+/* ==========================
+   LOGIN AND FORM DESIGN
+========================== */
+
+.app-main input,
+.app-main select,
+.app-main textarea {
+  color-scheme: dark;
+}
+
+.app-main select option {
+  background: #263742;
+  color: var(--iap-text);
+}
+
+.app-main input::placeholder,
+.app-main textarea::placeholder {
+  color: var(--iap-muted);
+  opacity: 0.8;
+}
+
+.iap-auth-page .iap-auth-error {
+  color: #ffb4b4;
+}
+
+.iap-auth-page .iap-auth-success {
+  color: #a8e6bd;
+}
+
+.iap-auth-page .iap-auth-left {
+  background: var(--iap-raised);
+}
+
+/* ==========================
+   RESPONSIVE DESIGN
+========================== */
+
+@media (max-width: 760px) {
+
+  .mr-header {
+    width: calc(100% - 20px);
+    top: 5px;
+    margin-top: 8px;
+    border-radius: 17px;
+  }
+
+  .mr-header .mr-brand-logo {
+    height: 44px;
+  }
+
+  .mr-home .mr-home-hero {
+    width: calc(100% - 30px);
+    margin-top: 16px;
+    padding: 22px;
+  }
+
+  .iap-footer {
+    margin: 0 10px 10px;
+  }
+}
+
+@media (max-width: 540px) {
+
+  .mr-home .mr-home-hero {
+    padding: 20px;
+  }
+
+  .iw-sidebar,
+  .mr-intern-sidebar {
+    padding: 14px;
+  }
+}
+.mr-home .mr-hero-art img {
+  width: 100%;
+  max-width: 350px;
+  height: auto;
+  object-fit: contain;
+  background: transparent;
+  mix-blend-mode: normal;
+  border: none;
+  box-shadow: none;
+}
+/* ==========================
+   GALLERY GLASS THEME
+========================== */
+
+/* Gallery Background */
+
+.nisar-gallery {
+  background: transparent !important;
+  color: var(--iap-text);
+  min-height: 100vh;
+  padding-top: 48px;
+  padding-bottom: 60px;
+}
+
+/* Gallery Heading */
+
+.nisar-gallery h1,
+.nisar-gallery h2,
+.nisar-gallery h3,
+.nisar-gallery h4 {
+  color: #ffffff !important;
+}
+
+/* Gallery Description */
+
+.nisar-gallery p,
+.nisar-gallery small {
+  color: #d1d9dd !important;
+}
+
+/* Gallery Filter Buttons */
+
+.nisar-gallery .ng-filters button {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  border-radius: 30px;
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  transition: 0.3s ease;
+}
+
+/* Active Filter Button */
+
+.nisar-gallery .ng-filters button.active,
+.nisar-gallery .ng-filters button[aria-pressed="true"],
+.nisar-gallery .ng-filters button:hover {
+  background: #e3c5aa !important;
+  color: #202c33 !important;
+  border-color: #e3c5aa;
+}
+
+/* Gallery Cards */
+
+.nisar-gallery .ng-card {
+  background: rgba(28, 42, 51, 0.45) !important;
+
+  color: #ffffff !important;
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  border-radius: 20px;
+
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+
+  overflow: hidden;
+  transition: 0.3s ease;
+}
+
+/* Gallery Card Hover */
+
+.nisar-gallery .ng-card:hover {
+  transform: translateY(-6px);
+
+  background: rgba(28, 42, 51, 0.65) !important;
+
+  border-color: #e3c5aa;
+
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.30);
+}
+
+/* Gallery Images */
+
+.nisar-gallery .ng-card img {
+  width: 100%;
+  object-fit: cover;
+  background: transparent;
+  transition: transform 0.4s ease;
+}
+
+/* Gallery Card Content */
+
+.nisar-gallery .ng-card span {
+  color: #ffffff;
+}
+
+/* Gallery Badges */
+
+.nisar-gallery .badge,
+.nisar-gallery .ng-badge {
+  background: #e3c5aa !important;
+  color: #202c33 !important;
+
+  border: none;
+  border-radius: 20px;
+  padding: 6px 12px;
+}
+
+/* Gallery Card Body */
+
+.nisar-gallery .card-body,
+.nisar-gallery .ng-card-body,
+.nisar-gallery .ng-card-content {
+  background: transparent !important;
+  color: #ffffff !important;
+}
+.nisar-gallery .ng-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 1200px) {
+  .nisar-gallery .ng-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 992px) {
+  .nisar-gallery .ng-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .nisar-gallery .ng-grid {
+    grid-template-columns: 1fr;
+  }
+}
