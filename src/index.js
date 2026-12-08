@@ -4,8 +4,11 @@ import { BrowserRouter } from "react-router-dom";
 
 import "./index.css";
 import "bootstrap/dist/css/bootstrap.min.css";
+
 import App from "./App";
+
 import "./Style/GlassTheme.css";
+import "./Style/Nisar/CandidateGlass.css";
 
 import reportWebVitals from "./reportWebVitals";
 
