@@ -99,3 +99,35 @@
   transform: translateY(-4px);
   background: var(--iap-raised);
 }
+.mr-cta-container {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.30);
+
+  overflow: hidden;
+  backdrop-filter: none;
+}
+
+@media (max-width: 768px) {
+  .mr-cta-container {
+    background-position: center;
+    padding: 50px 20px;
+    border-radius: 16px;
+  }
+}
+/* Hide CTA background image on mobile */
+@media screen and (max-width: 768px) {
+
+  .mr-cta-container {
+    background-image: none !important;
+    background-color: #172630 !important;
+    background-size: unset;
+    backdrop-filter: none;
+  }
+
+}

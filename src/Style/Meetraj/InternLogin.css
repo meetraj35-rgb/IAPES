@@ -13,3 +13,131 @@
 .intern-login-page .iap-auth-form-icon {
   border-radius: 50%;
 }
+.intern-login-page .intern-login-image {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+
+  padding: 50px 40px;
+
+  background-color: #0d1c26;
+
+  background-size: cover !important;
+  background-position: right center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: scroll !important;
+
+  border-right: 1px solid rgba(255, 255, 255, 0.20);
+
+  box-sizing: border-box;
+}
+/* Intern Login Main Container */
+
+.intern-login-page .iap-auth-container {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: stretch;
+  overflow: hidden;
+  border-radius: 28px;
+}
+
+
+/* Full Left Side Background Image */
+
+.intern-login-page .intern-login-image {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+
+  width: 100%;
+  height: auto;
+  min-width: 0;
+
+  padding: 50px 40px;
+
+  background-color: #0d1c26;
+  background-size: cover !important;
+  background-position: right center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: scroll !important;
+
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+
+/* Keep All Content Above Background */
+
+.intern-login-page .intern-login-image > * {
+  position: relative;
+  z-index: 2;
+}
+
+
+/* Heading */
+
+.intern-login-page .intern-login-image h1 {
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 800;
+  line-height: 1.25;
+  color: #ffffff;
+
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.8);
+}
+
+.intern-login-page .intern-login-image h1 span {
+  display: block;
+  color: #e5c3a8;
+}
+
+
+/* Description */
+
+.intern-login-page .intern-login-image p {
+  color: #ffffff;
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 400px;
+
+  text-shadow: 0 2px 8px #000000;
+}
+
+
+/* Features */
+
+.intern-login-page .iap-auth-features {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.intern-login-page .iap-auth-features div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+
+  text-shadow: 0 2px 8px #000000;
+}
+
+.intern-login-page .iap-auth-features i {
+  color: #e5c3a8;
+}
+
+
+/* Right Side Login Form */
+
+.intern-login-page .iap-auth-right {
+  background: #172630;
+  position: relative;
+  min-width: 0;
+}

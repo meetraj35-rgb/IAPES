@@ -413,3 +413,134 @@
   }
 
 }
+/* =================================
+   HOME HERO BACKGROUND IMAGE
+================================= */
+
+.mr-home .mr-home-hero {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  min-height: 450px;
+  padding: 55px;
+
+  background-color: #172630;
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+
+  border: 1px solid rgba(229, 195, 168, 0.30);
+  border-radius: 28px;
+
+  overflow: hidden;
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+}
+
+
+/* Hero Content */
+
+.mr-home .mr-hero-content {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+}
+
+
+/* Hero Heading */
+
+.mr-home .mr-hero-content h1 {
+  font-size: clamp(32px, 3.5vw, 55px);
+  font-weight: 800;
+  line-height: 1.2;
+
+  color: #ffffff;
+
+  margin-bottom: 22px;
+
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.30);
+}
+
+.mr-home .mr-hero-content h1 span {
+  color: #e5c3a8;
+}
+
+
+/* Hero Description */
+
+.mr-home .mr-hero-content p {
+  max-width: 600px;
+
+  font-size: 17px;
+  line-height: 1.8;
+  color: #cbd5e1;
+
+  margin-bottom: 25px;
+}
+
+
+/* Hero Buttons */
+
+.mr-home .mr-home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+
+/* Remove Old Image Containers */
+
+.mr-home .mr-hero-art {
+  display: none;
+}
+/* Fix Home Hero Background Image */
+
+.mr-home .mr-home-hero {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  width: 100%;
+  min-height: 480px;
+  padding: 55px;
+
+  background-size: cover !important;
+  background-position: right center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: scroll !important;
+
+  background-color: #172630;
+
+  border: 1px solid rgba(229, 195, 168, 0.35);
+  border-radius: 28px;
+
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Left Side Content */
+
+.mr-home .mr-hero-content {
+  width: 55%;
+  max-width: 650px;
+  position: relative;
+}
+
+.mr-home .mr-hero-content h1 {
+  font-size: clamp(30px, 3vw, 48px);
+  line-height: 1.2;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.mr-home .mr-hero-content h1 span {
+  color: #e5c3a8;
+}
+
+.mr-home .mr-hero-content p {
+  max-width: 550px;
+  color: #cbd5e1;
+  line-height: 1.8;
+}

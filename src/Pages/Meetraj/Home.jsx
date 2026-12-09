@@ -53,20 +53,30 @@ function Home() {
   return (
     <div className="mr-home">
 
-      <section className="mr-home-hero">
+      {/* Hero Section */}
+
+      <section
+        className="mr-home-hero"
+         style={{
+          backgroundImage: `
+            linear-gradient(90deg,
+        rgba(15, 28, 38, 0.75) 0%,
+        rgba(15, 28, 38, 0.20) 50%,
+        rgba(15, 28, 38, 0.05) 100%
+      ),
+      url("${process.env.PUBLIC_URL}/images/home-hero-bg.png")
+    `
+  }}
+>
 
         <div className="mr-hero-content">
 
           <h1>
             Introduction to the IAPES
             <br className="mr-desktop-break" />
-            {" "}Internship System
+            <span>Internship System</span>
           </h1>
-         <div className="mr-hero-art">
-             <img
-              src="/images/hero.jpeg"
-               alt="IAPES Logo" />
-          </div>
+
           <p>
             Discover a smarter approach to internship
             management, from candidate selection and
@@ -92,17 +102,11 @@ function Home() {
             </Link>
 
           </div>
-        </div>
 
-        <div className="mr-hero-art">
-          <img
-              src="/images/education.png"
-              alt="Internship Education"
-              className="img-fluid"
-          />
         </div>
 
       </section>
+
 
       {/* Main Modules */}
 
@@ -112,12 +116,16 @@ function Home() {
       >
 
         <div className="mr-section-heading">
+
           <span>OUR PLATFORM</span>
+
           <h2>Explore Our Modules</h2>
+
           <p>
             Everything you need for a complete
             internship lifecycle.
           </p>
+
         </div>
 
         <div className="mr-module-grid">
@@ -164,19 +172,26 @@ function Home() {
             </article>
 
           ))}
+
         </div>
+
       </section>
+
 
       {/* How It Works */}
 
       <section className="mr-home-section">
 
         <div className="mr-section-heading">
+
           <span>SIMPLE PROCESS</span>
+
           <h2>How IAPES Works</h2>
+
           <p>
             Four steps towards your professional journey.
           </p>
+
         </div>
 
         <div className="mr-step-grid">
@@ -201,7 +216,9 @@ function Home() {
             </div>
 
           ))}
+
         </div>
+
       </section>
 
     </div>

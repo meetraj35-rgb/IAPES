@@ -1,51 +1,28 @@
-
 import React from "react";
 import { Link } from "react-router-dom";
 import "../../Style/Harsh/About.css";
 
-const objectives = [
-  {
-    id: "01",
-    title: "Centralized Management",
-    description: "Manage internship records, tasks and documents in one place."
-  },
-  {
-    id: "02",
-    title: "Structured Learning",
-    description: "Help interns understand their tasks and learning milestones."
-  },
-  {
-    id: "03",
-    title: "Performance Evaluation",
-    description: "Support mentors in reviewing work and monitoring progress."
-  },
-  {
-    id: "04",
-    title: "Clear Communication",
-    description: "Make internship responsibilities and information easy to understand."
-  }
-];
-
-const lifecycle = [
-  "Recruitment & Selection",
-  "Onboarding & Batch Allocation",
-  "Attendance & Daily Logbook",
-  "Tasks & Performance Evaluation",
-  "Completion & Certification"
-];
-
 export default function About() {
   return (
-    <main className="hsh-page hsh-about">
+    <section className="iap-about-section">
 
-      {/* Hero Section */}
-      <section className="hsh-wrap hsh-hero">
-        <div>
-          <span className="hsh-eyebrow">ABOUT IAPES</span>
+      <div className="iap-about-container">
+
+        {/* LEFT CONTENT */}
+
+        <div className="iap-about-content">
+
+          <div className="iap-about-label">
+            ABOUT IAPES
+            <span></span>
+          </div>
 
           <h1>
             Building a better
-            <span> internship experience.</span>
+            <br />
+            <span>
+              internship experience.
+            </span>
           </h1>
 
           <p>
@@ -55,105 +32,130 @@ export default function About() {
             digital workflow.
           </p>
 
-          <div className="hsh-actions">
-            <Link to="/intern-module" className="hsh-btn">
+          {/* Buttons */}
+
+          <div className="iap-about-buttons">
+
+            <Link
+              to="/intern-module"
+              className="iap-about-primary"
+            >
               Explore Intern Module
+              <i className="bi bi-arrow-right"></i>
             </Link>
 
             <Link
               to="/how-to-apply"
-              className="hsh-btn hsh-btn-outline"
+              className="iap-about-secondary"
             >
+              <i className="bi bi-play-circle"></i>
               How to Apply
             </Link>
+
           </div>
-        </div>
 
-        <div className="hsh-card hsh-about-visual">
-          <span className="hsh-eyebrow">
-            THE INTERNSHIP LIFECYCLE
-          </span>
+          {/* Features */}
 
-          {lifecycle.map((step, index) => (
-            <div className="hsh-lifecycle" key={step}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <strong>{step}</strong>
+          <div className="iap-about-features">
+
+            <div className="iap-about-feature">
+              <i className="bi bi-mortarboard"></i>
+              <span>Student<br />Focused</span>
             </div>
-          ))}
-        </div>
-      </section>
 
-      {/* Introduction */}
-      <section className="hsh-wrap hsh-section">
-        <div className="hsh-heading">
-          <span className="hsh-eyebrow">OUR PURPOSE</span>
-          <h2>What is IAPES?</h2>
+            <div className="iap-about-feature">
+              <i className="bi bi-lightning-charge"></i>
+              <span>Process<br />Simplified</span>
+            </div>
 
-          <p>
-            A centralized system designed to simplify
-            internship management and organize activities
-            for administrators, mentors and interns.
-          </p>
-        </div>
+            <div className="iap-about-feature">
+              <i className="bi bi-graph-up-arrow"></i>
+              <span>Career<br />Growth</span>
+            </div>
 
-        <div className="hsh-grid hsh-grid-two">
-
-          <article className="hsh-card">
-            <span className="hsh-index">01 / MISSION</span>
-            <h3>Make internship management simpler</h3>
-
-            <p>
-              Make internship processes organized,
-              accessible and transparent.
-            </p>
-          </article>
-
-          <article className="hsh-card">
-            <span className="hsh-index">02 / VISION</span>
-            <h3>Support meaningful learning</h3>
-
-            <p>
-              Create a digital internship experience
-              where progress and responsibilities
-              are easy to understand.
-            </p>
-          </article>
-
-        </div>
-      </section>
-
-      {/* Objectives */}
-      <section className="hsh-wrap hsh-section">
-        <div className="hsh-heading">
-          <span className="hsh-eyebrow">SYSTEM OBJECTIVES</span>
-          <h2>Designed for every stage</h2>
-        </div>
-
-        <div className="hsh-grid hsh-grid-two">
-          {objectives.map((item) => (
-            <article className="hsh-card" key={item.id}>
-              <span className="hsh-number">{item.id}</span>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="hsh-wrap hsh-section">
-        <div className="hsh-banner">
-          <div>
-            <h2>Ready to start your journey?</h2>
-            <p>Explore the internship application process.</p>
           </div>
 
-          <Link to="/how-to-apply" className="hsh-btn">
-            View Application Steps
-          </Link>
         </div>
-      </section>
 
-    </main>
+
+        {/* CENTER IMAGE */}
+
+        <div className="iap-about-image">
+
+          <div className="iap-about-image-frame">
+
+            <img
+              src={`${process.env.PUBLIC_URL}/images/about-internship.png`}
+              alt="Internship students working together"
+            />
+
+          </div>
+
+        </div>
+
+
+        {/* RIGHT LIFECYCLE SECTION */}
+
+        <div className="iap-about-lifecycle">
+
+          <div className="iap-lifecycle-heading">
+
+            <div className="iap-lifecycle-heading-icon">
+              <i className="bi bi-calendar-check"></i>
+            </div>
+
+            <h2>THE INTERNSHIP LIFECYCLE</h2>
+
+          </div>
+
+
+          <div className="iap-lifecycle-list">
+
+            <div className="iap-lifecycle-item">
+              <span className="iap-step-number">01</span>
+              <i className="bi bi-people"></i>
+              <span>Recruitment & Selection</span>
+              <i className="bi bi-chevron-right"></i>
+            </div>
+
+
+            <div className="iap-lifecycle-item">
+              <span className="iap-step-number">02</span>
+              <i className="bi bi-person-check"></i>
+              <span>Onboarding & Batch Allocation</span>
+              <i className="bi bi-chevron-right"></i>
+            </div>
+
+
+            <div className="iap-lifecycle-item">
+              <span className="iap-step-number">03</span>
+              <i className="bi bi-calendar3"></i>
+              <span>Attendance & Daily Logbook</span>
+              <i className="bi bi-chevron-right"></i>
+            </div>
+
+
+            <div className="iap-lifecycle-item">
+              <span className="iap-step-number">04</span>
+              <i className="bi bi-clipboard-check"></i>
+              <span>Tasks & Performance Evaluation</span>
+              <i className="bi bi-chevron-right"></i>
+            </div>
+
+
+            <div className="iap-lifecycle-item">
+              <span className="iap-step-number">05</span>
+              <i className="bi bi-award"></i>
+              <span>Completion & Certification</span>
+              <i className="bi bi-chevron-right"></i>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
   );
 }

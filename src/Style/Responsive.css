@@ -780,7 +780,47 @@
   }
 
 }
+@media screen and (max-width: 768px) {
 
+  .intern-login-page .iap-auth-container {
+    grid-template-columns: 1fr;
+
+    width: 100%;
+    margin: 15px auto;
+
+    border-radius: 20px;
+  }
+
+  .intern-login-page .intern-login-image {
+    background-image: none !important;
+
+    background-color: #172630 !important;
+
+    padding: 30px 22px;
+
+    border-right: none;
+
+    border-bottom:
+      1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .intern-login-page .iap-auth-left h1 {
+    font-size: 30px;
+  }
+
+  .intern-login-page .iap-auth-right {
+    padding: 30px 22px;
+  }
+
+  .intern-login-page .iap-auth-right h2 {
+    font-size: 28px;
+  }
+
+  .intern-login-page .iap-auth-submit {
+    width: 100%;
+  }
+
+}
 
 /* =========================================
    END OF RESPONSIVE CSS
