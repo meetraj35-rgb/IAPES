@@ -1,13 +1,28 @@
+
 import React, { useState } from "react";
 import WorkspaceLayout from "./WorkspaceLayout";
 import { useDemoStorage } from "./WorkspaceData";
 
-const emptyForm = {
-  date: "",
-  hours: "",
-  activity: "",
-  learning: "",
-};
+// Automatically get today's local date
+function getTodayDate() {
+  const today = new Date();
+
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
+
+// Default form values
+function emptyForm() {
+  return {
+    date: getTodayDate(),
+    hours: "",
+    activity: "",
+    learning: "",
+  };
+}
 
 function DailyLogbook() {
   const [logs, setLogs] = useDemoStorage("iap-logbook", []);
@@ -29,7 +44,9 @@ function DailyLogbook() {
     };
 
     setLogs((previous) => [newLog, ...previous]);
-    setForm(emptyForm);
+
+    // Reset form with today's date
+    setForm(emptyForm());
   }
 
   function deleteLog(id) {
@@ -45,7 +62,6 @@ function DailyLogbook() {
       title="Daily Logbook"
       description="Record your daily activities and learning progress."
     >
-
       <form className="iw-card" onSubmit={addLog}>
 
         <h2>Add Daily Work Entry</h2>
@@ -54,6 +70,7 @@ function DailyLogbook() {
 
           <div className="iw-field">
             <label htmlFor="log-date">Work Date</label>
+
             <input
               id="log-date"
               type="date"
@@ -66,6 +83,7 @@ function DailyLogbook() {
 
           <div className="iw-field">
             <label htmlFor="log-hours">Working Hours</label>
+
             <input
               id="log-hours"
               type="number"
@@ -83,7 +101,10 @@ function DailyLogbook() {
         </div>
 
         <div className="iw-field">
-          <label htmlFor="log-activity">Today's Activity</label>
+
+          <label htmlFor="log-activity">
+            Today's Activity
+          </label>
 
           <textarea
             id="log-activity"
@@ -94,10 +115,14 @@ function DailyLogbook() {
             rows="4"
             required
           />
+
         </div>
 
         <div className="iw-field">
-          <label htmlFor="log-learning">Learning Outcomes</label>
+
+          <label htmlFor="log-learning">
+            Learning Outcomes
+          </label>
 
           <textarea
             id="log-learning"
@@ -108,6 +133,7 @@ function DailyLogbook() {
             rows="3"
             required
           />
+
         </div>
 
         <button type="submit" className="iw-btn">
@@ -122,7 +148,9 @@ function DailyLogbook() {
         <h2>Previous Entries ({logs.length})</h2>
 
         {logs.length === 0 && (
-          <p className="iw-empty">No logbook entries yet.</p>
+          <p className="iw-empty">
+            No logbook entries yet.
+          </p>
         )}
 
         {logs.map((log) => (
@@ -130,7 +158,9 @@ function DailyLogbook() {
 
             <div className="iw-toolbar">
 
-              <span className="iw-badge">{log.date}</span>
+              <span className="iw-badge">
+                {log.date}
+              </span>
 
               <button
                 type="button"
