@@ -375,3 +375,20 @@
   }
 
 }
+/* Login button right side */
+@media (min-width: 992px) {
+  .mr-navbar {
+    position: relative;
+  }
+
+  .mr-nav-links {
+    position: static;
+  }
+
+  .mr-nav-actions {
+    position: absolute;
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
