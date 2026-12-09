@@ -60,14 +60,14 @@ function Home() {
   className="mr-home-hero"
   style={{
     backgroundImage: `
-      linear-gradient(
-        90deg,
-        rgba(15, 28, 38, 0.75) 0%,
-        rgba(15, 28, 38, 0.20) 50%,
-        rgba(15, 28, 38, 0.05) 100%
-      ),
-      url("${process.env.PUBLIC_URL}/images/home-hero-bg.png")
-    `,
+  linear-gradient(
+    90deg,
+    rgba(15, 28, 38, 0.95) 0%,
+    rgba(15, 28, 38, 0.65) 50%,
+    rgba(15, 28, 38, 0.40) 100%
+  ),
+  url("${process.env.PUBLIC_URL}/images/home-hero-bg.png")
+`,
     "--mobile-hero-image":
       `url("${process.env.PUBLIC_URL}/images/mobile-hero.png")`
   }}

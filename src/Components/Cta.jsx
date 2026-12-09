@@ -8,13 +8,17 @@ export default function Cta() {
       <div
         className="mr-cta-container"
         style={{
-          backgroundImage: `
-            linear-gradient(
-              rgba(23, 38, 48, 0.30),
-              rgba(23, 38, 48, 0.50)
-            ),
-            url("${process.env.PUBLIC_URL}/images/cta-bg.png")
-          `
+         backgroundImage: `
+          linear-gradient(
+           90deg,
+          rgba(15, 28, 38, 0.75),
+          rgba(15, 28, 38, 0.25)
+          ),
+         url("${process.env.PUBLIC_URL}/images/cta-bg.png")
+          `,
+       
+         "--mobile-cta-image":
+        `url("${process.env.PUBLIC_URL}/images/mobile-cta.png")`
         }}
       >
         <div className="mr-cta-icon">

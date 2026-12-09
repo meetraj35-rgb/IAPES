@@ -124,7 +124,6 @@
 @media screen and (max-width: 768px) {
 
   .mr-cta-container {
-    background-image: none !important;
     background-color: #172630 !important;
     background-size: unset;
     backdrop-filter: none;
