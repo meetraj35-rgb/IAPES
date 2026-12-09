@@ -1,394 +1,438 @@
-/* Common Theme Variables */
+/* ==============================
+   MAIN HEADER
+================================= */
 
-:root {
-  --mr-bg: var(--iap-bg);
-  --mr-panel: var(--iap-surface);
-  --mr-line: var(--iap-border);
-  --mr-text: var(--iap-text);
-  --mr-muted: var(--iap-muted);
-  --mr-accent: var(--iap-primary);
-  --mr-primary: var(--iap-primary);
-  --mr-raised: var(--iap-raised);
-}
-
-/* Header */
-
-.mr-header {
-  position: sticky;
-  top: 0;
-  width: 100%;
+.iap-new-header {
+  position: relative;
   z-index: 1000;
-  background: #204DB2;
-  color: #FFFFFF;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  margin: 15px 16px;
+  border-radius: 24px;
+  background: rgb(30 43 51 / 85%);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgb(255 255 255 / 18%);
 }
 
-/* Navbar Container */
-
-.mr-navbar {
-  width: 100%;
-  max-width: 1600px;
-  min-height: 70px;
-  margin: auto;
-  padding: 10px 4%;
-
+.iap-new-navbar {
   display: flex;
-  flex-direction: row;
   align-items: center;
   justify-content: space-between;
-
-  gap: 35px;
+  min-height: 84px;
+  padding: 12px 35px;
 }
 
-/* Website Logo */
 
-.mr-brand {
+/* ==============================
+   LEFT SIDE
+================================= */
+
+.iap-nav-left {
   display: flex;
   align-items: center;
-  gap: 12px;
-  flex-shrink: 0;
-  color: #FFFFFF;
-  text-decoration: none;
+  gap: 22px;
 }
 
-.mr-brand:hover {
-  color: #FFFFFF;
-}
-
-.mr-brand strong {
-  display: block;
-  font-size: 28px;
-  font-weight: 800;
-  letter-spacing: 0.5px;
-  line-height: 1.2;
-}
-
-.mr-brand small {
-  display: block;
-  color: #E4EDFF;
-  font-size: 13px;
-}
-
-/* Horizontal Navigation */
-
-.mr-nav-links {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  flex: 1;
-  flex-wrap: nowrap;
-  gap: 15px;
-  position: static;
-}
-
-/* Navigation Links */
-
-.mr-nav-link {
-  display: inline-flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-
-  width: auto;
-  padding: 10px 16px;
-
-  color: #FFFFFF;
+.iap-menu-toggle {
   background: transparent;
+  color: #ffffff;
   border: none;
-  border-radius: 7px;
-
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-  gap: 9px;
-
+  font-size: 32px;
+  padding: 5px 10px;
+  border-radius: 10px;
   cursor: pointer;
-  transition: 0.25s ease;
+  transition: 0.3s;
 }
 
-.mr-nav-link:hover,
-.mr-nav-link.active {
-  background: rgba(255, 255, 255, 0.15);
-  color: #FFFFFF;
+.iap-menu-toggle:hover {
+  background: rgb(255 255 255 / 10%);
+  color: #e6c3a8;
 }
 
-/* Dropdown Container */
 
-.mr-nav-group {
-  position: relative;
-  flex-shrink: 0;
+/* LOGO */
+
+.iap-nav-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
 }
 
-/* Login Button */
+.iap-nav-logo img {
+  width: 65px;
+  height: 60px;
+  object-fit: contain;
+}
 
-.mr-nav-actions {
+
+/* ==============================
+   RIGHT SIDE NAVIGATION
+================================= */
+
+.iap-nav-right {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  flex-shrink: 0;
+  margin-left: auto;
+  gap: 22px;
 }
 
-.mr-login-button {
-  display: inline-flex;
+.iap-nav-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 12px 18px;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.iap-nav-link:hover {
+  color: #e6c3a8;
+  background: rgb(255 255 255 / 8%);
+}
+
+.iap-nav-link.active {
+  color: #ffffff;
+  background: rgb(255 255 255 / 18%);
+}
+
+
+/* ==============================
+   LOGIN BUTTON
+================================= */
+
+.iap-login-container {
+  position: relative;
+}
+
+.iap-login-button {
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-
-  padding: 10px 20px;
-
+  gap: 15px;
+  padding: 12px 22px;
   background: transparent;
-  color: #FFFFFF;
-
-  border: 1px solid #C3D6FF;
-  border-radius: 7px;
-
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 12px;
+  color: #ffffff;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
-  white-space: nowrap;
-
-  transition: 0.25s ease;
+  transition: 0.3s;
 }
 
-.mr-login-button:hover {
-  background: rgba(255, 255, 255, 0.15);
+.iap-login-button:hover {
+  background: rgb(255 255 255 / 10%);
+  border-color: #e6c3a8;
 }
 
-/* Dropdown Menu */
 
-.mr-login-menu {
+/* LOGIN DROPDOWN */
+
+.iap-login-dropdown {
   position: absolute;
-  top: calc(100% + 10px);
-  left: 0;
-
-  min-width: 235px;
-  padding: 8px;
-
-  background: #FFFFFF;
-  border: 1px solid #DCE4EF;
-  border-radius: 9px;
-
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
-  z-index: 1100;
-
-  animation: dropdownFade 0.2s ease;
-}
-
-.mr-nav-actions .mr-login-menu {
+  top: calc(100% + 15px);
   right: 0;
-  left: auto;
+  min-width: 210px;
+  background: #15232c;
+  border: 1px solid rgb(255 255 255 / 15%);
+  border-radius: 14px;
+  padding: 8px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 25%);
+  z-index: 1100;
 }
 
-/* Dropdown Items */
-
-.mr-dropdown-item {
+.iap-login-dropdown a {
   display: flex;
   align-items: center;
   gap: 12px;
-
-  padding: 12px 14px;
-  border-radius: 6px;
-
-  color: #14263E;
-  font-size: 14px;
-  font-weight: 500;
+  padding: 13px 15px;
   text-decoration: none;
-  white-space: nowrap;
-
-  transition: 0.2s ease;
+  color: #ffffff;
+  font-size: 14px;
+  border-radius: 8px;
+  transition: 0.3s;
 }
 
-.mr-dropdown-item i {
-  font-size: 17px;
-  color: #2354B8;
+.iap-login-dropdown a:hover {
+  background: rgb(255 255 255 / 10%);
+  color: #e6c3a8;
 }
 
-.mr-dropdown-item:hover {
-  background: #E8EFFB;
-  color: #2354B8;
+
+/* ==============================
+   SIDEBAR OVERLAY
+================================= */
+
+.iap-sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / 45%);
+  backdrop-filter: blur(3px);
+  z-index: 2000;
 }
 
-/* Remove Hamburger and Theme Icons */
 
-.mr-menu-button,
-.mr-theme-button {
-  display: none !important;
+/* ==============================
+   LEFT SIDEBAR
+================================= */
+
+.iap-nav-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 310px;
+  max-width: 85vw;
+  height: 100vh;
+  height: 100dvh;
+  background: rgb(0 0 0 / 72%);
+  backdrop-filter: blur(15px);
+  border-right: 1px solid rgb(255 255 255 / 15%);
+  color: #ffffff;
+  z-index: 2100;
+  overflow-y: auto;
+
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform 0.35s ease,
+              visibility 0.35s;
 }
 
-/* Animation */
-
-@keyframes dropdownFade {
-  from {
-    opacity: 0;
-    transform: translateY(-5px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.iap-sidebar-open {
+  transform: translateX(0);
+  visibility: visible;
 }
 
-/* Keyboard Accessibility */
 
-.mr-header :focus-visible {
-  outline: 2px solid #FACC15;
-  outline-offset: 3px;
-}
+/* SIDEBAR HEADING */
 
-/* Tablet Responsive */
-
-@media (max-width: 1100px) {
-  .mr-navbar {
-    gap: 15px;
-    padding: 10px 2%;
-  }
-
-  .mr-nav-links {
-    gap: 5px;
-  }
-
-  .mr-nav-link {
-    padding: 9px 10px;
-    font-size: 14px;
-  }
-
-  .mr-brand strong {
-    font-size: 24px;
-  }
-
-  .mr-brand small {
-    font-size: 11px;
-  }
-}
-
-/* Mobile - Horizontal Navigation */
-
-@media (max-width: 760px) {
-  .mr-navbar {
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 12px 15px;
-  }
-
-  .mr-brand {
-    order: 1;
-  }
-
-  .mr-nav-actions {
-    order: 2;
-    margin-left: auto;
-  }
-
-  .mr-nav-links {
-    order: 3;
-    flex: 0 0 100%;
-    flex-direction: row;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 5px;
-  }
-
-  .mr-nav-link {
-    width: auto;
-    padding: 8px;
-    font-size: 12px;
-  }
-
-  .mr-login-button {
-    padding: 8px 14px;
-    font-size: 13px;
-  }
-
-  .mr-login-menu {
-    left: 50%;
-    transform: translateX(-50%);
-    min-width: 195px;
-    animation: none;
-  }
-
-  .mr-nav-actions .mr-login-menu {
-    left: auto;
-    right: 0;
-    transform: none;
-  }
-}
-
-/* ==================================
-   IAPES LOGO
-================================== */
-
-/* Logo image - Desktop 85px x 85px */
-
-.mr-header .mr-brand-logo {
-  display: block;
-  width: 85px;
-  height: 60px;
-  max-width: none;
-  object-fit: contain;
-  background: transparent;
-  flex-shrink: 0;
-}
-
-/* Navbar alignment */
-
-.mr-header .mr-navbar {
+.iap-sidebar-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding: 22px;
+  border-bottom: 1px solid rgb(255 255 255 / 12%);
 }
 
-/* Tablet Responsive */
-
-@media (max-width: 992px) {
-  .mr-header .mr-brand-logo {
-    width: 70px;
-    height: 70px;
-  }
+.iap-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
 }
 
-/* Mobile Responsive - 60px x 60px */
-
-@media (max-width: 760px) {
-  .mr-header .mr-brand-logo {
-    width: 60px;
-    height: 60px;
-  }
-
-  .mr-brand strong {
-    font-size: 20px;
-  }
-
-  .mr-brand small {
-    font-size: 10px;
-  }
+.iap-sidebar-brand img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
 }
 
-/* Reduced Motion */
+.iap-sidebar-brand h3 {
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.iap-sidebar-close {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.iap-sidebar-close:hover {
+  color: #e6c3a8;
+}
+
+
+/* SIDEBAR CONTENT */
+
+.iap-sidebar-content {
+  padding: 25px 18px;
+}
+
+.iap-sidebar-label {
+  color: #e6c3a8;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  margin: 0 0 20px 12px;
+}
+
+
+/* SIDEBAR MAIN BUTTONS */
+
+.iap-sidebar-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  margin-bottom: 10px;
+  background: rgb(255 255 255 / 6%);
+  color: #ffffff;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.iap-sidebar-button span {
+  flex: 1;
+}
+
+.iap-sidebar-button i {
+  color: #e6c3a8;
+}
+
+.iap-sidebar-button:hover {
+  background: rgb(255 255 255 / 12%);
+}
+
+
+/* SIDEBAR SUBMENU */
+
+.iap-sidebar-submenu {
+  padding: 4px 0 12px 15px;
+}
+
+.iap-sidebar-submenu a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 14px 12px;
+  margin-bottom: 5px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.iap-sidebar-submenu a i {
+  color: #e6c3a8;
+}
+
+.iap-sidebar-submenu a:hover,
+.iap-sidebar-submenu a.active {
+  background: rgb(255 255 255 / 12%);
+  color: #ffffff;
+}
+
+
+/* KEYBOARD FOCUS */
+
+.iap-new-header a:focus-visible,
+.iap-new-header button:focus-visible,
+.iap-nav-sidebar a:focus-visible,
+.iap-nav-sidebar button:focus-visible {
+  outline: 2px solid #e6c3a8;
+  outline-offset: 3px;
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+
+  .iap-new-header {
+    margin: 10px;
+    border-radius: 18px;
+  }
+
+  .iap-new-navbar {
+    padding: 10px 15px;
+    min-height: 65px;
+  }
+
+  .iap-nav-left {
+    gap: 8px;
+  }
+
+  .iap-nav-logo img {
+    width: 45px;
+    height: 45px;
+  }
+
+  .iap-menu-toggle {
+    font-size: 27px;
+    padding: 4px;
+  }
+
+  .iap-nav-right {
+    gap: 5px;
+  }
+
+  .iap-nav-link {
+    font-size: 13px;
+    padding: 9px;
+  }
+
+  .iap-login-button {
+    font-size: 13px;
+    padding: 9px 12px;
+    gap: 6px;
+  }
+
+}
+
+@media (max-width: 420px) {
+
+  .iap-new-navbar {
+    padding: 8px;
+  }
+
+  .iap-nav-left {
+    gap: 4px;
+  }
+
+  .iap-nav-logo img {
+    width: 32px;
+    height: 38px;
+  }
+
+  .iap-nav-right {
+    gap: 2px;
+  }
+
+  .iap-nav-link {
+    font-size: 11px;
+    padding: 7px 5px;
+  }
+
+  .iap-login-button {
+    font-size: 11px;
+    padding: 8px 7px;
+  }
+
+  .iap-menu-toggle {
+    font-size: 23px;
+  }
+
+}
+
+@media (max-width: 340px) {
+
+  .iap-new-navbar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .iap-nav-right {
+    width: 100%;
+  }
+
+}
 
 @media (prefers-reduced-motion: reduce) {
 
-  .mr-header .mr-brand-logo {
+  .iap-nav-sidebar {
     transition: none;
   }
 
-}
-/* Login button right side */
-@media (min-width: 992px) {
-  .mr-navbar {
-    position: relative;
-  }
-
-  .mr-nav-links {
-    position: static;
-  }
-
-  .mr-nav-actions {
-    position: absolute;
-    right: 25px;
-    top: 50%;
-    transform: translateY(-50%);
-  }
 }

@@ -1,255 +1,318 @@
-
-import React, {
-  useState,
-  useEffect,
-  useRef
-} from "react";
-
-import {
-  NavLink,
-  Link,
-  useLocation
-} from "react-router-dom";
-
-import "bootstrap-icons/font/bootstrap-icons.css";
+import React, { useState, useEffect } from "react";
+import { Link, NavLink } from "react-router-dom";
 import "../Style/Meetraj/Header.css";
 
-const groups = {
-  modules: [
-    ["Candidate Module", "/candidate-module", "people"],
-    ["Intern Module", "/intern-module", "mortarboard"],
-    ["Admin Module", "/admin", "grid"]
-  ],
+function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [modulesOpen, setModulesOpen] = useState(false);
+  const [resourcesOpen, setResourcesOpen] = useState(false);
+  const [loginOpen, setLoginOpen] = useState(false);
 
-  resources: [
-    ["How To Apply", "/how-to-apply", "file-earmark-text"],
-    ["Gallery", "/gallery", "images"],
-    ["FAQs", "/faqs", "question-circle"]
-  ],
-
-  login: [
-    ["Intern Login", "/intern-login", "box-arrow-in-right"],
-    ["Intern Register", "/intern-register", "person-plus"],
-    ["Admin Login", "/admin-login", "shield-lock"]
-  ]
-};
-
-export default function Header() {
-
-  const [open, setOpen] = useState(false);
-  const [group, setGroup] = useState(null);
-
-  const root = useRef(null);
-  const location = useLocation();
+  function closeMenu() {
+    setMenuOpen(false);
+    setModulesOpen(false);
+    setResourcesOpen(false);
+    setLoginOpen(false);
+  }
 
   useEffect(() => {
-    setOpen(false);
-    setGroup(null);
-  }, [location.pathname]);
-
-  useEffect(() => {
-
-    const outside = e => {
-      if (root.current && !root.current.contains(e.target)) {
-        setGroup(null);
-        setOpen(false);
-      }
-    };
-
-    const escape = e => {
+    function handleEscape(e) {
       if (e.key === "Escape") {
-        setGroup(null);
-        setOpen(false);
+        closeMenu();
       }
-    };
+    }
 
-    document.addEventListener("pointerdown", outside);
-    document.addEventListener("keydown", escape);
+    window.addEventListener("keydown", handleEscape);
 
     return () => {
-      document.removeEventListener("pointerdown", outside);
-      document.removeEventListener("keydown", escape);
+      window.removeEventListener("keydown", handleEscape);
     };
-
   }, []);
 
-  const close = () => {
-    setOpen(false);
-    setGroup(null);
-  };
+  return (
+    <>
+      {/* Main Header */}
 
-  const menu = (id, label) => (
+      <header className="iap-new-header">
 
-    <div className="mr-nav-group">
+        <nav className="iap-new-navbar">
 
-      <button
-        className={
-          id === "login"
-            ? "mr-login-button"
-            : "mr-nav-link"
-        }
-        type="button"
-        aria-expanded={group === id}
-        aria-controls={"mr-menu-" + id}
-        onClick={() =>
-          setGroup(group === id ? null : id)
-        }
-      >
+          {/* Left Side */}
 
-        {label}
+          <div className="iap-nav-left">
 
-        <i
-          className="bi bi-chevron-down"
-          aria-hidden="true"
-        />
-
-      </button>
-
-      {group === id && (
-
-        <div
-          id={"mr-menu-" + id}
-          className="mr-login-menu"
-        >
-
-          {groups[id].map(([name, path, icon]) => (
+            <button
+              type="button"
+              className="iap-menu-toggle"
+              aria-label="Open navigation menu"
+              aria-expanded={menuOpen}
+              onClick={() => {
+                setMenuOpen(!menuOpen);
+                setLoginOpen(false);
+              }}
+            >
+              <i className="bi bi-list"></i>
+            </button>
 
             <Link
-              key={path}
-              to={path}
-              onClick={close}
-              className="mr-dropdown-item"
+              to="/"
+              className="iap-nav-logo"
+              onClick={closeMenu}
             >
-
-              <i
-                className={"bi bi-" + icon}
-                aria-hidden="true"
+              <img
+                src="/images/iapes-logo.png"
+                alt="IAPES Logo"
               />
-
-              {name}
-
             </Link>
 
-          ))}
+          </div>
 
-        </div>
+          {/* Right Side */}
 
-      )}
+          <div className="iap-nav-right">
 
-    </div>
+            <NavLink
+              to="/"
+              end
+              className="iap-nav-link"
+              onClick={closeMenu}
+            >
+              Home
+            </NavLink>
 
-  );
+            <NavLink
+              to="/about"
+              className="iap-nav-link"
+              onClick={closeMenu}
+            >
+              About
+            </NavLink>
 
-  return (
+            <NavLink
+              to="/contact"
+              className="iap-nav-link"
+              onClick={closeMenu}
+            >
+              Contact
+            </NavLink>
 
-    <header className="mr-header" ref={root}>
+            {/* Login Dropdown */}
 
-      <div className="mr-navbar">
+            <div className="iap-login-container">
 
-        {/* IAPES LOGO */}
+              <button
+                type="button"
+                className="iap-login-button"
+                aria-expanded={loginOpen}
+                onClick={() => setLoginOpen(!loginOpen)}
+              >
+                Login
 
-        <NavLink
-          to="/"
-          className="mr-brand"
-          onClick={close}
-          aria-label="IAPES Home"
-        >
+                <i
+                  className={
+                    loginOpen
+                      ? "bi bi-chevron-up"
+                      : "bi bi-chevron-down"
+                  }
+                ></i>
+              </button>
 
-          <img
-            src={`${process.env.PUBLIC_URL}/images/iapes-logo.png`}
-            alt="IAPES Logo"
-            className="mr-brand-logo"
-          />
+              {loginOpen && (
+                <div className="iap-login-dropdown">
 
-        </NavLink>
+                  <Link
+                    to="/intern-login"
+                    onClick={closeMenu}
+                  >
+                    <i className="bi bi-person"></i>
+                    Intern Login
+                  </Link>
 
-        {/* MOBILE MENU BUTTON */}
+                  <Link
+                    to="/intern-register"
+                    onClick={closeMenu}
+                  >
+                    <i className="bi bi-person-plus"></i>
+                    Intern Register
+                  </Link>
 
-        <button
-          className="mr-menu-button"
-          type="button"
-          aria-label="Toggle navigation"
-          aria-expanded={open}
-          aria-controls="mr-navigation"
-          onClick={() => setOpen(!open)}
-        >
+                  <Link
+                    to="/admin-login"
+                    onClick={closeMenu}
+                  >
+                    <i className="bi bi-shield-lock"></i>
+                    Admin Login
+                  </Link>
 
-          <i
-            className={
-              "bi bi-" + (open ? "x-lg" : "list")
-            }
-          />
+                </div>
+              )}
 
-        </button>
-
-        {/* NAVIGATION LINKS */}
-
-        <nav
-          id="mr-navigation"
-          aria-label="Main navigation"
-          className={
-            "mr-nav-links" +
-            (open ? " mr-nav-open" : "")
-          }
-        >
-
-          <NavLink
-            to="/"
-            end
-            className="mr-nav-link"
-            onClick={close}
-          >
-
-            Home
-
-          </NavLink>
-
-          {/* MODULES DROPDOWN */}
-
-          {menu("modules", "Modules")}
-
-          {/* RESOURCES DROPDOWN */}
-
-          {menu("resources", "Resources")}
-
-          {/* ABOUT PAGE */}
-
-          <NavLink
-            to="/about"
-            className="mr-nav-link"
-            onClick={close}
-          >
-
-            About
-
-          </NavLink>
-
-          {/* CONTACT PAGE */}
-
-          <NavLink
-            to="/contact"
-            className="mr-nav-link"
-            onClick={close}
-          >
-
-            Contact
-
-          </NavLink>
-
-          {/* LOGIN DROPDOWN */}
-
-          <div className="mr-nav-actions">
-
-            {menu("login", "Login")}
+            </div>
 
           </div>
 
         </nav>
 
-      </div>
+      </header>
 
-    </header>
+      {/* Sidebar Backdrop */}
 
+      {menuOpen && (
+        <div
+          className="iap-sidebar-overlay"
+          onClick={closeMenu}
+        ></div>
+      )}
+
+      {/* Left Sidebar */}
+
+      <aside
+        className={`iap-nav-sidebar ${
+          menuOpen ? "iap-sidebar-open" : ""
+        }`}
+        aria-label="Modules and resources"
+        aria-hidden={!menuOpen}
+      >
+
+        {/* Sidebar Heading */}
+
+        <div className="iap-sidebar-heading">
+
+          <div className="iap-sidebar-brand">
+            <img
+              src="/images/iapes-logo.png"
+              alt="IAPES"
+            />
+
+            <h3>IAPES</h3>
+          </div>
+
+          <button
+            type="button"
+            className="iap-sidebar-close"
+            aria-label="Close navigation menu"
+            onClick={closeMenu}
+          >
+            <i className="bi bi-x-lg"></i>
+          </button>
+
+        </div>
+
+        <div className="iap-sidebar-content">
+
+          <p className="iap-sidebar-label">
+            MAIN MENU
+          </p>
+
+          {/* Modules Menu */}
+
+          <button
+            type="button"
+            className="iap-sidebar-button"
+            aria-expanded={modulesOpen}
+            onClick={() => setModulesOpen(!modulesOpen)}
+          >
+            <i className="bi bi-grid"></i>
+
+            <span>Modules</span>
+
+            <i
+              className={
+                modulesOpen
+                  ? "bi bi-chevron-up"
+                  : "bi bi-chevron-down"
+              }
+            ></i>
+          </button>
+
+          {modulesOpen && (
+            <div className="iap-sidebar-submenu">
+
+              <NavLink
+                to="/candidate-module"
+                onClick={closeMenu}
+              >
+                <i className="bi bi-people"></i>
+                Candidate Module
+              </NavLink>
+
+              <NavLink
+                to="/intern-module"
+                onClick={closeMenu}
+              >
+                <i className="bi bi-mortarboard"></i>
+                Intern Module
+              </NavLink>
+
+              <NavLink
+                to="/admin"
+                onClick={closeMenu}
+              >
+                <i className="bi bi-shield-check"></i>
+                Admin Module
+              </NavLink>
+
+            </div>
+          )}
+
+          {/* Resources Menu */}
+
+          <button
+            type="button"
+            className="iap-sidebar-button"
+            aria-expanded={resourcesOpen}
+            onClick={() =>
+              setResourcesOpen(!resourcesOpen)
+            }
+          >
+            <i className="bi bi-book"></i>
+
+            <span>Resources</span>
+
+            <i
+              className={
+                resourcesOpen
+                  ? "bi bi-chevron-up"
+                  : "bi bi-chevron-down"
+              }
+            ></i>
+          </button>
+
+          {resourcesOpen && (
+            <div className="iap-sidebar-submenu">
+
+              <NavLink
+                to="/how-to-apply"
+                onClick={closeMenu}
+              >
+                <i className="bi bi-file-earmark-text"></i>
+                How to Apply
+              </NavLink>
+
+              <NavLink
+                to="/faqs"
+                onClick={closeMenu}
+              >
+                <i className="bi bi-question-circle"></i>
+                FAQs
+              </NavLink>
+
+              <NavLink
+                to="/gallery"
+                onClick={closeMenu}
+              >
+                <i className="bi bi-images"></i>
+                Gallery
+              </NavLink>
+
+            </div>
+          )}
+
+        </div>
+
+      </aside>
+    </>
   );
-
 }
+
+export default Header;
