@@ -822,6 +822,109 @@
 
 }
 
+/* Remove Hero Image Only on Mobile */
+
+@media screen and (max-width: 768px) {
+
+  .mr-home .mr-home-hero {
+    background-image: none !important;
+    background-color: #172630 !important;
+
+    min-height: auto !important;
+    height: auto !important;
+
+    padding: 30px 20px !important;
+    border-radius: 20px;
+  }
+
+  .mr-hero-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    text-align: left;
+  }
+
+  .mr-hero-content h1 {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+    color: #FFFFFF;
+  }
+
+  .mr-hero-content p {
+    font-size: 15px !important;
+    line-height: 1.7 !important;
+    color: #CBD5E1;
+  }
+
+  .mr-hero-actions {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px;
+  }
+
+  .mr-hero-actions a {
+    width: 100% !important;
+    text-align: center;
+  }
+
+}
+/* Mobile Hero Background Fix */
+
+@media screen and (max-width: 768px) {
+
+  .mr-home .mr-home-hero {
+
+    background-image:
+      linear-gradient(
+        rgba(8, 22, 32, 0.75),
+        rgba(8, 22, 32, 0.75)
+      ),
+      var(--mobile-hero-image) !important;
+
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+
+    min-height: 420px !important;
+    height: auto !important;
+    padding: 30px 20px !important;
+
+    display: flex;
+    align-items: center;
+    border-radius: 20px;
+  }
+
+  .mr-home .mr-hero-content {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .mr-hero-content h1 {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+  }
+
+  .mr-hero-content p {
+    font-size: 15px !important;
+    line-height: 1.7 !important;
+    color: #E2E8F0 !important;
+  }
+
+  .mr-desktop-break {
+    display: none;
+  }
+
+  .mr-home-actions {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px;
+  }
+
+  .mr-home-actions a {
+    width: 100% !important;
+    justify-content: center;
+    text-align: center;
+  }
+}
 /* =========================================
    END OF RESPONSIVE CSS
 ========================================= */

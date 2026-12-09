@@ -1,3 +1,4 @@
+
 import React from "react";
 import { Link } from "react-router-dom";
 import "../../Style/Meetraj/Home.css";
@@ -56,23 +57,26 @@ function Home() {
       {/* Hero Section */}
 
       <section
-        className="mr-home-hero"
-         style={{
-          backgroundImage: `
-            linear-gradient(90deg,
+  className="mr-home-hero"
+  style={{
+    backgroundImage: `
+      linear-gradient(
+        90deg,
         rgba(15, 28, 38, 0.75) 0%,
         rgba(15, 28, 38, 0.20) 50%,
         rgba(15, 28, 38, 0.05) 100%
       ),
       url("${process.env.PUBLIC_URL}/images/home-hero-bg.png")
-    `
+    `,
+    "--mobile-hero-image":
+      `url("${process.env.PUBLIC_URL}/images/mobile-hero.png")`
   }}
 >
 
         <div className="mr-hero-content">
 
           <h1>
-            Introduction to the IAPES
+            Introduction to the IAPES{" "}
             <br className="mr-desktop-break" />
             <span>Internship System</span>
           </h1>
