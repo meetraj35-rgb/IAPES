@@ -1,7 +1,6 @@
 
 import React from "react";
 import { Link } from "react-router-dom";
-import "../../Style/Harsh/About.css";
 import "../../Style/Harsh/HowToApply.css";
 
 const steps = [

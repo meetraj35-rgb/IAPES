@@ -1,145 +1,445 @@
-.hsh-apply .hsh-apply-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-  gap: 40px;
-  align-items: start;
+/* ==============================
+   HOW TO APPLY PAGE
+============================== */
+
+.hsh-page.hsh-apply {
+  width: 100%;
+  min-height: 100vh;
+
+  padding: 30px 20px 55px;
+
+  background: transparent;
+  color: #ffffff;
+
+  box-sizing: border-box;
 }
 
-/* Timeline */
+.hsh-apply * {
+  box-sizing: border-box;
+}
+
+.hsh-apply .hsh-wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+
+/* Hero Section */
+
+.hsh-apply .hsh-center-hero {
+  padding: 48px 25px;
+
+  text-align: center;
+
+  background: rgba(23, 38, 48, 0.85);
+
+  border: 1px solid rgba(229, 195, 168, 0.35);
+  border-radius: 25px;
+}
+
+.hsh-apply .hsh-eyebrow {
+  display: inline-block;
+
+  color: #e5c3a8 !important;
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+
+  margin-bottom: 12px;
+}
+
+.hsh-apply .hsh-center-hero h1 {
+  color: #ffffff !important;
+
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 800;
+  line-height: 1.2;
+
+  margin: 0 0 16px;
+}
+
+.hsh-apply .hsh-center-hero h1 span {
+  color: #e5c3a8 !important;
+}
+
+.hsh-apply p {
+  color: #cbd5e1 !important;
+  line-height: 1.7;
+}
+
+.hsh-apply h2,
+.hsh-apply h3 {
+  color: #ffffff !important;
+}
+
+.hsh-apply .hsh-center-hero p {
+  max-width: 700px;
+  margin: 0 auto;
+  font-size: 16px;
+}
+
+
+/* Buttons */
+
+.hsh-apply .hsh-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.hsh-apply .hsh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 13px 22px;
+
+  border: 1px solid #e5c3a8;
+  border-radius: 11px;
+
+  background: #e5c3a8;
+  color: #172630 !important;
+
+  font-weight: 700;
+  text-decoration: none;
+
+  cursor: pointer;
+}
+
+.hsh-apply .hsh-btn:hover {
+  background: #f1d5be;
+}
+
+.hsh-apply .hsh-btn.hsh-btn-outline {
+  background: transparent;
+  color: #ffffff !important;
+
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.hsh-apply .hsh-btn.hsh-btn-outline:hover {
+  background: rgba(229, 195, 168, 0.12);
+}
+
+
+/* Main Section */
+
+.hsh-apply .hsh-section {
+  margin-top: 30px;
+  padding: 0;
+}
+
+
+/* Application Layout */
+
+.hsh-apply .hsh-apply-layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.5fr) minmax(0, 1fr);
+
+  align-items: start;
+
+  gap: 28px;
+
+  scroll-margin-top: 110px;
+}
+
+
+/* Section Heading */
+
+.hsh-apply .hsh-heading {
+  margin-bottom: 22px;
+}
+
+.hsh-apply .hsh-heading-left {
+  text-align: left;
+}
+
+.hsh-apply .hsh-heading h2 {
+  font-size: 30px;
+  margin: 0;
+}
+
+
+/* Application Timeline */
 
 .hsh-apply .hsh-timeline {
   position: relative;
+
+  display: grid;
+  gap: 18px;
+
   list-style: none;
+
   margin: 0;
   padding: 0;
 }
 
+
+/* Timeline Line */
+
 .hsh-apply .hsh-timeline::before {
   content: "";
+
   position: absolute;
-  top: 23px;
-  bottom: 35px;
-  left: 22px;
+
+  top: 24px;
+  bottom: 24px;
+  left: 24px;
+
   width: 2px;
-  background: var(--iap-border);
+
+  background: rgba(229, 195, 168, 0.50);
 }
 
-.hsh-apply .hsh-timeline li {
+
+/* Timeline Items */
+
+.hsh-apply .hsh-timeline > li {
   position: relative;
+
   display: grid;
-  grid-template-columns: 46px minmax(0, 1fr);
-  align-items: start;
+  grid-template-columns: 50px minmax(0, 1fr);
+
   gap: 15px;
-  margin-bottom: 20px;
+  align-items: start;
+
+  list-style: none;
+
+  margin: 0;
+  padding: 0;
 }
+
+
+/* Step Number */
 
 .hsh-apply .hsh-step-number {
-  z-index: 1;
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: var(--iap-raised);
-  color: var(--iap-text);
-  border: 2px solid var(--iap-border);
-  font-weight: 750;
-  font-size: 14px;
-  box-shadow: 0 0 18px rgba(0, 0, 0, 0.05);
+
+  width: 50px;
+  height: 50px;
+
+  border-radius: 12px;
+
+  background: #e5c3a8;
+  color: #172630 !important;
+
+  font-size: 20px;
+  font-weight: 800;
+
+  z-index: 1;
+}
+
+
+/* Step Cards */
+
+.hsh-apply .hsh-card,
+.hsh-apply .hsh-banner {
+  background: rgba(23, 38, 48, 0.85);
+
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 20px;
+
+  padding: 26px;
 }
 
 .hsh-apply .hsh-timeline .hsh-card {
-  padding: 22px;
-}
-
-.hsh-apply .hsh-timeline h3 {
-  margin-bottom: 10px;
+  min-height: 125px;
 }
 
 .hsh-apply .hsh-timeline .hsh-card:hover {
-  transform: translateX(5px);
+  border-color: #e5c3a8;
 }
 
-/* Checklist */
+.hsh-apply .hsh-card h3 {
+  font-size: 21px;
+  margin: 0 0 10px;
+}
+
+.hsh-apply .hsh-card p {
+  margin: 0;
+  font-size: 15px;
+}
+
+
+/* Documents Checklist */
 
 .hsh-apply .hsh-apply-aside {
   position: sticky;
-  top: 100px;
+  top: 110px;
+
+  border-color: rgba(229, 195, 168, 0.35);
 }
 
 .hsh-apply .hsh-apply-aside h2 {
-  font-size: 25px;
+  font-size: 28px;
+  margin: 0 0 12px;
 }
 
 .hsh-apply .hsh-apply-aside ul {
+  display: grid;
+
+  gap: 12px;
   list-style: none;
+
   padding: 0;
   margin: 22px 0;
 }
 
 .hsh-apply .hsh-apply-aside li {
   display: flex;
+  gap: 10px;
   align-items: center;
-  gap: 12px;
-  padding: 12px 0;
-  color: var(--iap-text);
-  border-bottom: 1px solid var(--iap-border);
+
+  padding: 12px;
+
+  background: rgba(255, 255, 255, 0.05);
+
+  border-radius: 10px;
+
+  color: #ffffff !important;
 }
+
+
+/* Checklist Icon */
 
 .hsh-apply .hsh-apply-aside li::before {
-  content: "✓";
-  color: var(--iap-button);
-  background: var(--iap-raised);
-  border-radius: 50%;
-  width: 25px;
-  height: 25px;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  font-weight: bold;
+  content: "\2713";
+  color: #e5c3a8;
+  font-weight: 700;
 }
 
-.hsh-apply .hsh-apply-note {
+
+/* Important Note */
+
+.hsh-apply .hsh-apply-aside .hsh-apply-note {
+  border-left: 3px solid #e5c3a8;
+
+  background: rgba(229, 195, 168, 0.08);
+
   padding: 14px;
-  border: 1px solid var(--iap-border);
-  border-radius: 10px;
-  background: var(--iap-raised);
-  color: var(--iap-text);
-  font-size: 14px;
-  margin-bottom: 18px;
+  margin: 20px 0;
+
+  border-radius: 6px;
 }
 
 .hsh-apply .hsh-apply-aside .hsh-btn {
   width: 100%;
 }
 
-@media (max-width: 850px) {
+
+/* FAQ Banner */
+
+.hsh-apply .hsh-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+}
+
+.hsh-apply .hsh-banner h2 {
+  margin: 0 0 8px;
+  font-size: 27px;
+}
+
+.hsh-apply .hsh-banner p {
+  margin: 0;
+}
+
+
+/* Keyboard Focus */
+
+.hsh-apply button:focus-visible,
+.hsh-apply a:focus-visible,
+.hsh-apply input:focus-visible {
+  outline: 2px solid #e5c3a8;
+  outline-offset: 3px;
+}
+
+
+/* ==============================
+   TABLET RESPONSIVE
+============================== */
+
+@media screen and (max-width: 992px) {
+
   .hsh-apply .hsh-apply-layout {
     grid-template-columns: 1fr;
-    gap: 20px;
   }
 
   .hsh-apply .hsh-apply-aside {
     position: static;
   }
+
 }
 
-@media (max-width: 480px) {
-  .hsh-apply .hsh-timeline li {
-    grid-template-columns: 36px minmax(0, 1fr);
+
+/* ==============================
+   MOBILE RESPONSIVE
+============================== */
+
+@media screen and (max-width: 768px) {
+
+  .hsh-page.hsh-apply {
+    padding: 18px 12px 30px;
+  }
+
+  .hsh-apply .hsh-center-hero {
+    padding: 30px 16px;
+    border-radius: 18px;
+  }
+
+  .hsh-apply .hsh-center-hero h1 {
+    font-size: 32px;
+  }
+
+  .hsh-apply .hsh-center-hero p {
+    font-size: 15px;
+  }
+
+  .hsh-apply .hsh-actions .hsh-btn {
+    width: 100%;
+  }
+
+  .hsh-apply .hsh-timeline > li {
+    grid-template-columns: 38px minmax(0, 1fr);
     gap: 10px;
   }
 
-  .hsh-apply .hsh-step-number {
-    width: 36px;
-    height: 36px;
-  }
-
   .hsh-apply .hsh-timeline::before {
-    left: 17px;
+    left: 18px;
   }
 
-  .hsh-apply .hsh-timeline .hsh-card {
-    padding: 16px;
+  .hsh-apply .hsh-step-number {
+    width: 38px;
+    height: 38px;
+    font-size: 15px;
   }
+
+  .hsh-apply .hsh-card {
+    padding: 18px 14px;
+  }
+
+  .hsh-apply .hsh-heading h2 {
+    font-size: 25px;
+  }
+
+  .hsh-apply .hsh-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 22px 16px;
+  }
+
+  .hsh-apply .hsh-banner .hsh-btn {
+    width: 100%;
+  }
+
 }
