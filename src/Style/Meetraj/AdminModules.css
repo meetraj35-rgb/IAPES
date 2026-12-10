@@ -521,3 +521,435 @@
     transition: none !important;
   }
 }
+/* Explore Module Link Design */
+
+.mr-admin-explore {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  margin-top: auto;
+  padding: 18px 0 0;
+
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid rgb(255 255 255 / 18%) !important;
+  border-radius: 0;
+
+  color: #e6c3a8;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.mr-admin-explore:hover {
+  background: transparent !important;
+  color: #ffffff;
+}
+
+.mr-admin-explore i {
+  font-size: 16px;
+  transition: transform 0.3s ease;
+}
+
+.mr-admin-explore:hover i {
+  transform: translateX(5px);
+}
+/* ======================================
+   ADMIN MODULE - HARSH MODULE STYLE
+====================================== */
+
+/* Main Page */
+
+.mr-admin-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 60px 5% 70px;
+  background: transparent;
+}
+
+/* Main Container */
+
+.mr-admin-page .mr-admin-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: auto;
+}
+
+/* ======================================
+   HERO HEADING
+====================================== */
+
+.mr-admin-page .mr-admin-hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+
+  background: transparent;
+  border: none;
+  box-shadow: none;
+
+  padding: 10px 0 30px;
+  margin-bottom: 20px;
+}
+
+.mr-admin-page .mr-admin-label {
+  justify-content: center;
+  color: #e6c3a8;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.mr-admin-page .mr-admin-label i {
+  display: none;
+}
+
+.mr-admin-page .mr-admin-hero h1 {
+  color: #ffffff;
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: 800;
+  margin: 18px 0 12px;
+}
+
+.mr-admin-page .mr-admin-hero h1 span {
+  color: #ffffff;
+}
+
+.mr-admin-page .mr-admin-hero p {
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+/* Hide Hero Shield Icon */
+
+.mr-admin-page .mr-admin-hero-icon {
+  display: none;
+}
+
+
+/* ======================================
+   FOUR CARDS PER ROW
+====================================== */
+
+.mr-admin-page .mr-admin-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+
+/* ======================================
+   MODULE CARDS
+====================================== */
+
+.mr-admin-page .mr-admin-card {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 280px;
+  height: 100%;
+
+  padding: 28px;
+
+  background: var(--iap-card);
+  border: 1px solid var(--iap-border);
+  border-radius: 18px;
+
+  backdrop-filter: blur(10px);
+
+  box-shadow: none;
+  transition: 0.3s ease;
+}
+
+.mr-admin-page .mr-admin-card:hover {
+  transform: translateY(-5px);
+  border-color: #e6c3a8;
+  box-shadow: 0 10px 25px rgb(0 0 0 / 15%);
+}
+
+
+/* ======================================
+   CARD ICON
+====================================== */
+
+.mr-admin-page .mr-admin-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 22px;
+}
+
+.mr-admin-page .mr-admin-card-top .mr-admin-stat-icon {
+  width: 60px;
+  height: 60px;
+
+  background: rgb(255 255 255 / 10%);
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 15px;
+
+  color: #e6c3a8;
+}
+
+.mr-admin-page .mr-admin-card-top .mr-admin-stat-icon i {
+  color: #e6c3a8;
+  font-size: 28px;
+}
+
+.mr-admin-page .mr-admin-card:hover .mr-admin-stat-icon {
+  background: rgb(255 255 255 / 15%);
+  border-color: #e6c3a8;
+}
+
+.mr-admin-page .mr-admin-card:hover .mr-admin-stat-icon i {
+  color: #e6c3a8;
+}
+
+
+/* ======================================
+   HIDE UNNECESSARY CONTENT
+====================================== */
+
+/* Hide Module Numbers: 01, 02, 03 */
+
+.mr-admin-page .mr-admin-card-top > span {
+  display: none;
+}
+
+/* Hide Recruitment and Intern Management Badges */
+
+.mr-admin-page .mr-admin-card > small {
+  display: none;
+}
+
+/* Hide Features List */
+
+.mr-admin-page .mr-admin-card ul {
+  display: none;
+}
+
+
+/* ======================================
+   CARD HEADING AND DESCRIPTION
+====================================== */
+
+.mr-admin-page .mr-admin-card h3 {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 750;
+  line-height: 1.4;
+  margin: 0 0 14px;
+}
+
+.mr-admin-page .mr-admin-card p {
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0 0 24px;
+}
+
+
+/* ======================================
+   EXPLORE MODULE LINK
+====================================== */
+
+.mr-admin-page .mr-admin-explore,
+.mr-admin-page .mr-admin-detail-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  margin-top: auto;
+  padding: 18px 0 0;
+
+  background: transparent !important;
+
+  border: none !important;
+  border-top: 1px solid rgb(255 255 255 / 18%) !important;
+  border-radius: 0;
+
+  color: #e6c3a8 !important;
+  font-size: 14px;
+  font-weight: 650;
+
+  text-decoration: none;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.mr-admin-page .mr-admin-explore:hover,
+.mr-admin-page .mr-admin-detail-btn:hover {
+  background: transparent !important;
+  color: #ffffff !important;
+}
+
+.mr-admin-page .mr-admin-explore i,
+.mr-admin-page .mr-admin-detail-btn i {
+  font-size: 16px;
+  transition: transform 0.3s ease;
+}
+
+.mr-admin-page .mr-admin-explore:hover i,
+.mr-admin-page .mr-admin-detail-btn:hover i {
+  transform: translateX(5px);
+}
+
+
+/* ======================================
+   LAPTOP RESPONSIVE
+====================================== */
+
+@media (max-width: 1200px) {
+
+  .mr-admin-page .mr-admin-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+}
+
+
+/* ======================================
+   TABLET RESPONSIVE
+====================================== */
+
+@media (max-width: 900px) {
+
+  .mr-admin-page .mr-admin-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .mr-admin-page {
+    padding: 35px 4%;
+  }
+
+}
+
+
+/* ======================================
+   MOBILE RESPONSIVE
+====================================== */
+
+@media (max-width: 576px) {
+
+  .mr-admin-page {
+    padding: 30px 15px;
+  }
+
+  .mr-admin-page .mr-admin-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .mr-admin-page .mr-admin-card {
+    min-height: 250px;
+    padding: 22px;
+  }
+
+  .mr-admin-page .mr-admin-card h3 {
+    font-size: 19px;
+  }
+
+  .mr-admin-page .mr-admin-hero h1 {
+    font-size: 27px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mr-admin-page .mr-admin-card:hover,
+  .mr-admin-page .mr-admin-explore:hover i,
+  .mr-admin-page .mr-admin-detail-btn:hover i {
+    transform: none;
+  }
+}
+/* ===================================
+   FULL CARD CLICKABLE
+=================================== */
+
+.mr-admin-page .mr-admin-card {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  text-decoration: none !important;
+  color: inherit;
+}
+
+/* Card Hover Effect */
+
+.mr-admin-page .mr-admin-card:hover {
+  text-decoration: none !important;
+  color: inherit;
+  transform: translateY(-5px);
+  border-color: #e6c3a8;
+}
+
+/* Module Heading */
+
+.mr-admin-page .mr-admin-card h3 {
+  color: #ffffff;
+}
+
+/* Module Description */
+
+.mr-admin-page .mr-admin-card p {
+  color: #cbd5e1;
+}
+
+/* Explore Module */
+
+.mr-admin-page .mr-admin-explore {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  margin-top: auto;
+  padding: 18px 0 0;
+
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid rgb(255 255 255 / 18%) !important;
+  border-radius: 0;
+
+  color: #e6c3a8 !important;
+  font-size: 14px;
+  font-weight: 650;
+
+  text-decoration: none;
+  box-shadow: none;
+}
+
+/* Arrow Animation */
+
+.mr-admin-page .mr-admin-explore i {
+  transition: transform 0.3s ease;
+}
+
+.mr-admin-page .mr-admin-card:hover .mr-admin-explore i {
+  transform: translateX(5px);
+}
+
+/* Keyboard Navigation */
+
+.mr-admin-page .mr-admin-card:focus-visible {
+  outline: 2px solid #e6c3a8;
+  outline-offset: 4px;
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .mr-admin-page .mr-admin-card:hover,
+  .mr-admin-page .mr-admin-card:hover .mr-admin-explore i {
+    transform: none;
+  }
+}

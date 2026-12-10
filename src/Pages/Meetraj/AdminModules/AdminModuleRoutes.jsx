@@ -7,6 +7,8 @@ import {
   useLocation
 } from "react-router-dom";
 
+import AdminWorkspace from "./AdminWorkspace";
+
 import EnterpriseDashboard from "./EnterpriseDashboard";
 import Candidates from "./Candidates";
 import InterviewBatches from "./InterviewBatches";
@@ -21,6 +23,7 @@ import CompletionCertificates from "./CompletionCertificates";
 import ManualCertificates from "./ManualCertificates";
 
 export default function AdminModuleRoutes() {
+
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -30,65 +33,71 @@ export default function AdminModuleRoutes() {
   return (
     <Routes>
 
-      <Route
-        path="enterprise-dashboard"
-        element={<EnterpriseDashboard />}
-      />
+      {/* Common Admin Sidebar */}
 
-      <Route
-        path="candidates"
-        element={<Candidates />}
-      />
+      <Route element={<AdminWorkspace />}>
 
-      <Route
-        path="interview-batches"
-        element={<InterviewBatches />}
-      />
+        <Route
+          path="enterprise-dashboard"
+          element={<EnterpriseDashboard />}
+        />
 
-      <Route
-        path="offer-letters"
-        element={<OfferLetters />}
-      />
+        <Route
+          path="candidates"
+          element={<Candidates />}
+        />
 
-      <Route
-        path="intern-batches"
-        element={<InternBatches />}
-      />
+        <Route
+          path="interview-batches"
+          element={<InterviewBatches />}
+        />
 
-      <Route
-        path="interns-directory"
-        element={<InternsDirectory />}
-      />
+        <Route
+          path="offer-letters"
+          element={<OfferLetters />}
+        />
 
-      <Route
-        path="project-teams"
-        element={<ProjectTeams />}
-      />
+        <Route
+          path="intern-batches"
+          element={<InternBatches />}
+        />
 
-      <Route
-        path="attendance-hub"
-        element={<AttendanceHub />}
-      />
+        <Route
+          path="interns-directory"
+          element={<InternsDirectory />}
+        />
 
-      <Route
-        path="intern-logbook-hub"
-        element={<InternLogbookHub />}
-      />
+        <Route
+          path="project-teams"
+          element={<ProjectTeams />}
+        />
 
-      <Route
-        path="tasks-evaluation-hub"
-        element={<TasksEvaluationHub />}
-      />
+        <Route
+          path="attendance-hub"
+          element={<AttendanceHub />}
+        />
 
-      <Route
-        path="completion-certificates"
-        element={<CompletionCertificates />}
-      />
+        <Route
+          path="intern-logbook-hub"
+          element={<InternLogbookHub />}
+        />
 
-      <Route
-        path="manual-certificates"
-        element={<ManualCertificates />}
-      />
+        <Route
+          path="tasks-evaluation-hub"
+          element={<TasksEvaluationHub />}
+        />
+
+        <Route
+          path="completion-certificates"
+          element={<CompletionCertificates />}
+        />
+
+        <Route
+          path="manual-certificates"
+          element={<ManualCertificates />}
+        />
+
+      </Route>
 
       <Route
         path="*"

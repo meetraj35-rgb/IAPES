@@ -9,11 +9,6 @@ const modules = [
     icon: "speedometer2",
     category: "Recruitment",
     description: "View the complete internship lifecycle.",
-    features: [
-      "Overview",
-      "Statistics",
-      "Activity reports"
-    ],
     path: "enterprise-dashboard"
   },
   {
@@ -21,11 +16,6 @@ const modules = [
     icon: "people",
     category: "Recruitment",
     description: "Manage candidates and internship applications.",
-    features: [
-      "Candidate records",
-      "Shortlisting",
-      "Application status"
-    ],
     path: "candidates"
   },
   {
@@ -33,11 +23,6 @@ const modules = [
     icon: "calendar-event",
     category: "Recruitment",
     description: "Organize and schedule candidate interviews.",
-    features: [
-      "Interview scheduling",
-      "Batch creation",
-      "Results"
-    ],
     path: "interview-batches"
   },
   {
@@ -45,11 +30,6 @@ const modules = [
     icon: "envelope-paper",
     category: "Recruitment",
     description: "Manage internship offer letters and acceptance.",
-    features: [
-      "Offer generation",
-      "Offer status",
-      "Acceptance"
-    ],
     path: "offer-letters"
   },
   {
@@ -57,11 +37,6 @@ const modules = [
     icon: "collection",
     category: "Intern Management",
     description: "Organize interns into training batches.",
-    features: [
-      "Batch creation",
-      "Intern allocation",
-      "Batch tracking"
-    ],
     path: "intern-batches"
   },
   {
@@ -69,11 +44,6 @@ const modules = [
     icon: "person-vcard",
     category: "Intern Management",
     description: "Access and manage complete intern profiles.",
-    features: [
-      "Personal details",
-      "Search interns",
-      "Intern status"
-    ],
     path: "interns-directory"
   },
   {
@@ -81,11 +51,6 @@ const modules = [
     icon: "diagram-3",
     category: "Intern Management",
     description: "Create teams and assign projects and mentors.",
-    features: [
-      "Team allocation",
-      "Project assignment",
-      "Mentor allocation"
-    ],
     path: "project-teams"
   },
   {
@@ -93,11 +58,6 @@ const modules = [
     icon: "calendar-check",
     category: "Intern Management",
     description: "Monitor daily attendance and participation.",
-    features: [
-      "Daily attendance",
-      "Attendance history",
-      "Reports"
-    ],
     path: "attendance-hub"
   },
   {
@@ -105,11 +65,6 @@ const modules = [
     icon: "journal-text",
     category: "Intern Management",
     description: "Review daily work logs submitted by interns.",
-    features: [
-      "Daily logbook",
-      "Review submissions",
-      "Feedback"
-    ],
     path: "intern-logbook-hub"
   },
   {
@@ -117,11 +72,6 @@ const modules = [
     icon: "clipboard-check",
     category: "Intern Management",
     description: "Assign tasks and evaluate intern performance.",
-    features: [
-      "Task assignment",
-      "Deadlines",
-      "Performance evaluation"
-    ],
     path: "tasks-evaluation-hub"
   },
   {
@@ -129,11 +79,6 @@ const modules = [
     icon: "award",
     category: "Intern Management",
     description: "Manage internship completion documents.",
-    features: [
-      "Completion verification",
-      "Certificates",
-      "Completion letters"
-    ],
     path: "completion-certificates"
   },
   {
@@ -141,20 +86,17 @@ const modules = [
     icon: "file-earmark-check",
     category: "Intern Management",
     description: "Prepare customized internship certificates.",
-    features: [
-      "Intern details",
-      "Internship dates",
-      "Certificate creation"
-    ],
     path: "manual-certificates"
   }
 ];
 
 export default function Admin() {
+
   const [category, setCategory] = useState("All Modules");
   const [search, setSearch] = useState("");
 
   const filteredModules = modules.filter((module) => {
+
     const matchCategory =
       category === "All Modules" ||
       module.category === category;
@@ -164,6 +106,7 @@ export default function Admin() {
       .includes(search.toLowerCase());
 
     return matchCategory && matchSearch;
+
   });
 
   return (
@@ -182,9 +125,7 @@ export default function Admin() {
               ADMINISTRATION PORTAL
             </span>
 
-            <h1>
-              Admin <span>Dashboard</span>
-            </h1>
+            <h1>Admin Management Modules</h1>
 
             <p>
               Manage the complete internship lifecycle,
@@ -199,6 +140,7 @@ export default function Admin() {
           </div>
 
         </section>
+
 
         {/* Statistics */}
 
@@ -226,6 +168,7 @@ export default function Admin() {
           ))}
 
         </div>
+
 
         {/* Search and Filters */}
 
@@ -270,71 +213,71 @@ export default function Admin() {
 
         </div>
 
-        {/* All 12 Module Cards */}
+
+        {/* All 12 Clickable Module Cards */}
 
         <div className="mr-admin-grid">
 
-          {filteredModules.map((module) => {
+          {filteredModules.map((module) => (
 
-            const number = String(
-              modules.indexOf(module) + 1
-            ).padStart(2, "0");
+            <Link
+              key={module.path}
+              to={`/admin/modules/${module.path}`}
+              className="mr-admin-card"
+            >
 
-            return (
+              {/* Module Icon */}
 
-              <article
-                className="mr-admin-card"
-                key={module.path}
-              >
+              <div className="mr-admin-card-top">
 
-                <div className="mr-admin-card-top">
-
-                  <div className="mr-admin-stat-icon">
-                    <i className={`bi bi-${module.icon}`} />
-                  </div>
-
-                  <span>{number}</span>
-
+                <div className="mr-admin-stat-icon">
+                  <i className={`bi bi-${module.icon}`} />
                 </div>
 
-                <small>{module.category}</small>
+              </div>
 
-                <h3>{module.title}</h3>
 
-                <p>{module.description}</p>
+              {/* Module Title */}
 
-                <ul>
-                  {module.features.map((feature) => (
-                    <li key={feature}>
-                      <i className="bi bi-check2-circle" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
+              <h3>{module.title}</h3>
 
-                {/* Open Separate Page */}
 
-                <Link
-                  to={`/admin/modules/${module.path}`}
-                  className="mr-admin-detail-btn"
-                >
-                  View Details
-                  <i className="bi bi-arrow-right" />
-                </Link>
+              {/* Module Description */}
 
-              </article>
+              <p>{module.description}</p>
 
-            );
-          })}
+
+              {/* Explore Module */}
+
+              <div className="mr-admin-explore">
+
+                <span>Explore Module</span>
+
+                <i className="bi bi-arrow-right" />
+
+              </div>
+
+            </Link>
+
+          ))}
 
         </div>
 
+
+        {/* Empty Search Result */}
+
         {filteredModules.length === 0 && (
+
           <div className="mr-admin-empty">
+
             <i className="bi bi-search" />
+
             <h3>No Modules Found</h3>
+
             <p>Try searching for another module.</p>
+
           </div>
+
         )}
 
       </div>
