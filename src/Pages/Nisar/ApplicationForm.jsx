@@ -15,11 +15,9 @@ export default function ApplicationForm() {
     setSubmitted(true);
   }
 
-  function handleReset(event) {
-    event.preventDefault();
-    event.target.reset();
-    setSubmitted(false);
-  }
+ const handleReset = (event) => {
+  event.currentTarget.form.reset();
+};
 
   if (submitted) {
     return (
