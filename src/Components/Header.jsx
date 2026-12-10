@@ -1,12 +1,40 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link, NavLink } from "react-router-dom";
 import "../Style/Meetraj/Header.css";
 
 function Header() {
+
   const [menuOpen, setMenuOpen] = useState(false);
   const [modulesOpen, setModulesOpen] = useState(false);
   const [resourcesOpen, setResourcesOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
+
+  const headerRef = useRef(null);
+  const [headerHeight, setHeaderHeight] = useState(80);
+
+  // Automatically calculate header height
+
+  useEffect(() => {
+
+    const header = headerRef.current;
+
+    if (!header) return;
+
+    function updateHeight() {
+      setHeaderHeight(header.offsetHeight);
+    }
+
+    updateHeight();
+
+    const observer = new ResizeObserver(updateHeight);
+
+    observer.observe(header);
+
+    return () => observer.disconnect();
+
+  }, []);
+
+  // Close all menus
 
   function closeMenu() {
     setMenuOpen(false);
@@ -15,7 +43,10 @@ function Header() {
     setLoginOpen(false);
   }
 
+  // Close menu using Escape key
+
   useEffect(() => {
+
     function handleEscape(e) {
       if (e.key === "Escape") {
         closeMenu();
@@ -27,13 +58,18 @@ function Header() {
     return () => {
       window.removeEventListener("keydown", handleEscape);
     };
+
   }, []);
 
   return (
     <>
-      {/* Main Header */}
 
-      <header className="iap-new-header">
+      {/* Fixed Main Header */}
+
+      <header
+        className="iap-new-header"
+        ref={headerRef}
+      >
 
         <nav className="iap-new-navbar">
 
@@ -67,6 +103,7 @@ function Header() {
 
           </div>
 
+
           {/* Right Side */}
 
           <div className="iap-nav-right">
@@ -96,6 +133,7 @@ function Header() {
               Contact
             </NavLink>
 
+
             {/* Login Dropdown */}
 
             <div className="iap-login-container">
@@ -104,7 +142,10 @@ function Header() {
                 type="button"
                 className="iap-login-button"
                 aria-expanded={loginOpen}
-                onClick={() => setLoginOpen(!loginOpen)}
+                onClick={() => {
+                  setLoginOpen(!loginOpen);
+                  setMenuOpen(false);
+                }}
               >
                 Login
 
@@ -115,9 +156,11 @@ function Header() {
                       : "bi bi-chevron-down"
                   }
                 ></i>
+
               </button>
 
               {loginOpen && (
+
                 <div className="iap-login-dropdown">
 
                   <Link
@@ -145,6 +188,7 @@ function Header() {
                   </Link>
 
                 </div>
+
               )}
 
             </div>
@@ -155,14 +199,27 @@ function Header() {
 
       </header>
 
+
+      {/* Automatic Header Spacing */}
+
+      <div
+        className="iap-header-spacer"
+        style={{ height: headerHeight }}
+        aria-hidden="true"
+      ></div>
+
+
       {/* Sidebar Backdrop */}
 
       {menuOpen && (
+
         <div
           className="iap-sidebar-overlay"
           onClick={closeMenu}
         ></div>
+
       )}
+
 
       {/* Left Sidebar */}
 
@@ -179,12 +236,14 @@ function Header() {
         <div className="iap-sidebar-heading">
 
           <div className="iap-sidebar-brand">
+
             <img
               src="/images/iapes-logo.png"
               alt="IAPES"
             />
 
             <h3>IAPES</h3>
+
           </div>
 
           <button
@@ -198,11 +257,15 @@ function Header() {
 
         </div>
 
+
+        {/* Sidebar Content */}
+
         <div className="iap-sidebar-content">
 
           <p className="iap-sidebar-label">
             MAIN MENU
           </p>
+
 
           {/* Modules Menu */}
 
@@ -212,6 +275,7 @@ function Header() {
             aria-expanded={modulesOpen}
             onClick={() => setModulesOpen(!modulesOpen)}
           >
+
             <i className="bi bi-grid"></i>
 
             <span>Modules</span>
@@ -223,9 +287,11 @@ function Header() {
                   : "bi bi-chevron-down"
               }
             ></i>
+
           </button>
 
           {modulesOpen && (
+
             <div className="iap-sidebar-submenu">
 
               <NavLink
@@ -253,7 +319,9 @@ function Header() {
               </NavLink>
 
             </div>
+
           )}
+
 
           {/* Resources Menu */}
 
@@ -265,6 +333,7 @@ function Header() {
               setResourcesOpen(!resourcesOpen)
             }
           >
+
             <i className="bi bi-book"></i>
 
             <span>Resources</span>
@@ -276,9 +345,11 @@ function Header() {
                   : "bi bi-chevron-down"
               }
             ></i>
+
           </button>
 
           {resourcesOpen && (
+
             <div className="iap-sidebar-submenu">
 
               <NavLink
@@ -306,11 +377,13 @@ function Header() {
               </NavLink>
 
             </div>
+
           )}
 
         </div>
 
       </aside>
+
     </>
   );
 }

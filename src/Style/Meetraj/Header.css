@@ -436,3 +436,205 @@
   }
 
 }
+/* Global Fixed Header - All Pages */
+
+:root {
+  --header-height: 80px;
+}
+
+.mr-header {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 9999 !important;
+}
+
+/* All Pages Content Spacing */
+
+body {
+  margin: 0;
+}
+
+html {
+  scroll-padding-top: var(--header-height);
+}
+
+/* Mobile Responsive */
+
+@media screen and (max-width: 768px) {
+  :root {
+    --header-height: 70px;
+  }
+
+  .mr-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0;
+    width: 100%;
+  }
+}
+/* =========================================
+   IAPES GLOBAL FIXED HEADER - ALL PAGES
+========================================= */
+
+:root {
+  --header-height: 80px;
+}
+
+
+/* Fixed Main Header */
+
+.iap-new-header {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0;
+  right: 0;
+
+  width: 100%;
+  max-width: 100%;
+
+  z-index: 9999 !important;
+
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+
+/* Navbar */
+
+.iap-new-navbar {
+  min-height: var(--header-height);
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+
+/* Automatic Header Space */
+
+.iap-header-spacer {
+  display: block;
+  width: 100%;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+
+/* Global Page Settings */
+
+html {
+  scroll-padding-top: calc(var(--header-height) + 10px);
+}
+
+body {
+  margin: 0;
+}
+
+
+/* Remove Previous Header Padding */
+
+#root {
+  padding-top: 0;
+}
+
+
+/* Login Container */
+
+.iap-login-container {
+  position: relative;
+}
+
+
+/* Login Dropdown */
+
+.iap-login-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 10000 !important;
+}
+
+
+/* Sidebar Backdrop */
+
+.iap-sidebar-overlay {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.55);
+
+  z-index: 10001 !important;
+}
+
+
+/* Left Sidebar */
+
+.iap-nav-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  height: 100vh;
+  height: 100dvh;
+
+  z-index: 10002 !important;
+
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+
+/* Hide Sidebar Scrollbar */
+
+.iap-nav-sidebar::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media screen and (max-width: 900px) {
+
+  :root {
+    --header-height: 70px;
+  }
+
+  .iap-new-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0;
+    right: 0;
+    width: 100%;
+  }
+
+  .iap-new-navbar {
+    min-height: var(--header-height);
+  }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media screen and (max-width: 480px) {
+
+  :root {
+    --header-height: 65px;
+  }
+
+  .iap-new-header {
+    position: fixed !important;
+    top: 0 !important;
+    width: 100%;
+  }
+
+  .iap-login-dropdown {
+    right: 0;
+  }
+
+}
