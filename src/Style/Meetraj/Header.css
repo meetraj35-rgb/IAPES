@@ -638,3 +638,565 @@ body {
   }
 
 }
+/* =====================================
+   LOGIN AFTER PROFILE ICON
+===================================== */
+
+.iap-login-container {
+  position: relative;
+}
+
+
+/* Profile Icon */
+
+.iap-profile-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+  padding: 0;
+
+  background: transparent;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 50%;
+
+  font-size: 38px;
+  cursor: pointer;
+
+  transition: 0.3s ease;
+}
+
+.iap-profile-icon i {
+  line-height: 1;
+}
+
+.iap-profile-icon:hover {
+  color: #e6c3a8;
+  transform: scale(1.08);
+}
+
+.iap-profile-icon:focus-visible {
+  outline: 2px solid #e6c3a8;
+  outline-offset: 4px;
+}
+
+
+/* Profile Dropdown */
+
+.iap-profile-dropdown {
+  position: absolute;
+
+  top: calc(100% + 15px);
+  right: 0;
+
+  width: 280px;
+  max-width: calc(100vw - 24px);
+
+  padding: 12px;
+
+  background: #192830;
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 15px;
+
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+
+  z-index: 10000;
+  box-sizing: border-box;
+}
+
+
+/* User Account Details */
+
+.iap-profile-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 20px 10px;
+
+  text-align: center;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.iap-profile-details > i {
+  font-size: 55px;
+  color: #e6c3a8;
+  line-height: 1;
+}
+
+.iap-profile-details h4 {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+
+  margin: 15px 0 8px;
+}
+
+.iap-profile-details p {
+  color: #cbd5e1;
+  font-size: 13px;
+
+  max-width: 100%;
+  overflow-wrap: anywhere;
+
+  margin: 0;
+}
+
+
+/* Logged In Status */
+
+.iap-account-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.12);
+
+  padding: 6px 12px;
+
+  border-radius: 20px;
+
+  margin-top: 12px;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.iap-account-status i {
+  font-size: 12px;
+}
+
+
+/* Logout Button */
+
+.iap-profile-logout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  width: 100%;
+  padding: 12px;
+
+  margin-top: 10px;
+
+  background: rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.iap-profile-logout:hover {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.iap-profile-logout:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* Authentication Loading */
+
+.iap-auth-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  font-size: 22px;
+  color: #ffffff;
+}
+
+.iap-auth-loading i {
+  animation: iapAuthSpin 1s linear infinite;
+}
+
+@keyframes iapAuthSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* Mobile Responsive */
+
+@media screen and (max-width: 768px) {
+
+  .iap-profile-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 32px;
+  }
+
+  .iap-profile-dropdown {
+    width: 250px;
+    right: 0;
+  }
+
+  .iap-profile-details > i {
+    font-size: 45px;
+  }
+
+  .iap-profile-details h4 {
+    font-size: 16px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .iap-profile-icon,
+  .iap-profile-logout {
+    transition: none;
+  }
+
+  .iap-auth-loading i {
+    animation: none;
+  }
+
+}
+/* ========================================
+   IAPES USER PROFILE AND GOOGLE AVATAR
+======================================== */
+
+.iap-login-container {
+  position: relative;
+}
+
+
+/* Navbar Profile Button */
+
+.iap-profile-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+  padding: 0;
+
+  background: transparent;
+
+  border: none;
+  border-radius: 50%;
+
+  cursor: pointer;
+  flex-shrink: 0;
+
+  transition: 0.25s ease;
+}
+
+.iap-profile-icon:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.15);
+}
+
+.iap-profile-icon:focus-visible {
+  outline: 2px solid #e6c3a8;
+  outline-offset: 4px;
+}
+
+
+/* Original Google Profile Photo */
+
+.iap-google-avatar {
+  display: block;
+
+  width: 44px;
+  height: 44px;
+
+  object-fit: cover;
+
+  border-radius: 50%;
+  flex-shrink: 0;
+
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  box-sizing: border-box;
+}
+
+
+/* Email First Letter Avatar */
+
+.iap-email-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  background: #4285f4;
+  color: #ffffff;
+
+  border-radius: 50%;
+  flex-shrink: 0;
+
+  font-size: 22px;
+  font-weight: 600;
+
+  font-family: Arial, sans-serif;
+}
+
+
+/* Profile Dropdown */
+
+.iap-profile-dropdown {
+  position: absolute;
+
+  top: calc(100% + 15px);
+  right: 0;
+
+  width: 280px;
+  max-width: calc(100vw - 24px);
+
+  padding: 12px;
+
+  background: var(--iap-card, #192830);
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+
+  z-index: 10000 !important;
+
+  box-sizing: border-box;
+}
+
+
+/* Account Details */
+
+.iap-profile-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 25px 10px 20px;
+
+  text-align: center;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+
+/* Large Profile Photo */
+
+.iap-profile-details .iap-google-avatar,
+.iap-profile-details .iap-email-avatar {
+  width: 85px;
+  height: 85px;
+
+  font-size: 38px;
+
+  margin-bottom: 5px;
+
+  border-radius: 50%;
+}
+
+
+/* Account Title */
+
+.iap-profile-details h4 {
+  color: #ffffff;
+
+  font-size: 20px;
+  font-weight: 700;
+
+  margin: 15px 0 10px;
+}
+
+
+/* Email Address */
+
+.iap-profile-details p {
+  color: #cbd5e1;
+
+  font-size: 13px;
+
+  margin: 0;
+
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+
+/* Logged In Status */
+
+.iap-account-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  background: rgba(34, 197, 94, 0.12);
+  color: #86efac;
+
+  padding: 7px 12px;
+  margin-top: 14px;
+
+  border-radius: 20px;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.iap-account-status i {
+  font-size: 12px;
+}
+
+
+/* Logout Button */
+
+.iap-profile-logout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  width: 100%;
+  padding: 13px;
+
+  margin-top: 12px;
+
+  background: rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: 9px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.iap-profile-logout:hover {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.iap-profile-logout:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* Authentication Loading */
+
+.iap-auth-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  color: #ffffff;
+  font-size: 22px;
+}
+
+.iap-auth-loading i {
+  animation: iapAuthSpin 1s linear infinite;
+}
+
+@keyframes iapAuthSpin {
+
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media screen and (max-width: 768px) {
+
+  .iap-profile-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .iap-profile-icon .iap-google-avatar,
+  .iap-profile-icon .iap-email-avatar {
+    width: 36px;
+    height: 36px;
+
+    font-size: 18px;
+  }
+
+  .iap-profile-dropdown {
+    width: 250px;
+    right: 0;
+  }
+
+  .iap-profile-details .iap-google-avatar,
+  .iap-profile-details .iap-email-avatar {
+    width: 70px;
+    height: 70px;
+
+    font-size: 32px;
+  }
+
+  .iap-profile-details h4 {
+    font-size: 17px;
+  }
+
+  .iap-profile-details p {
+    font-size: 12px;
+  }
+
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .iap-profile-icon,
+  .iap-profile-logout {
+    transition: none;
+  }
+
+  .iap-profile-icon:hover {
+    transform: none;
+  }
+
+  .iap-auth-loading i {
+    animation: none;
+  }
+
+}

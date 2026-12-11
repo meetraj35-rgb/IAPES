@@ -1,19 +1,57 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import "../Style/Meetraj/Header.css";
 import supabase from "../config/supabase";
 
 function Header() {
+
+  const navigate = useNavigate();
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [modulesOpen, setModulesOpen] = useState(false);
   const [resourcesOpen, setResourcesOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
 
+  // Authentication State
+
+  const [user, setUser] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [logoutLoading, setLogoutLoading] = useState(false);
+
+  // Header Height
+
   const headerRef = useRef(null);
   const [headerHeight, setHeaderHeight] = useState(80);
 
-  // Automatically calculate header height
+
+  // Automatically Detect Login and Logout
+
+  useEffect(() => {
+
+    const { data } = supabase.auth.onAuthStateChange(
+      (event, session) => {
+
+        setUser(session?.user || null);
+        setAuthLoading(false);
+
+        if (
+          event === "SIGNED_IN" ||
+          event === "SIGNED_OUT"
+        ) {
+          setLoginOpen(false);
+        }
+
+      }
+    );
+
+    return () => {
+      data.subscription.unsubscribe();
+    };
+
+  }, []);
+
+
+  // Automatically Calculate Header Height
 
   useEffect(() => {
 
@@ -35,23 +73,64 @@ function Header() {
 
   }, []);
 
-  // Close all menus
+
+  // Close All Menus
 
   function closeMenu() {
+
     setMenuOpen(false);
     setModulesOpen(false);
     setResourcesOpen(false);
     setLoginOpen(false);
+
   }
 
-  // Close menu using Escape key
+
+  // Logout Function
+
+  async function handleLogout() {
+
+    setLogoutLoading(true);
+
+    try {
+
+      const { error } = await supabase.auth.signOut({
+        scope: "local"
+      });
+
+      if (error) {
+        throw error;
+      }
+
+      setUser(null);
+
+      closeMenu();
+
+      navigate("/", { replace: true });
+
+    } catch (error) {
+
+      alert(error.message);
+
+    } finally {
+
+      setLogoutLoading(false);
+
+    }
+
+  }
+
+
+  // Close Menu Using Escape Key
 
   useEffect(() => {
 
     function handleEscape(e) {
+
       if (e.key === "Escape") {
         closeMenu();
       }
+
     }
 
     window.addEventListener("keydown", handleEscape);
@@ -61,6 +140,7 @@ function Header() {
     };
 
   }, []);
+
 
   return (
     <>
@@ -84,8 +164,10 @@ function Header() {
               aria-label="Open navigation menu"
               aria-expanded={menuOpen}
               onClick={() => {
+
                 setMenuOpen(!menuOpen);
                 setLoginOpen(false);
+
               }}
             >
               <i className="bi bi-list"></i>
@@ -135,60 +217,174 @@ function Header() {
             </NavLink>
 
 
-            {/* Login Dropdown */}
+            {/* Login and Profile Section */}
 
             <div className="iap-login-container">
 
-              <button
-                type="button"
-                className="iap-login-button"
-                aria-expanded={loginOpen}
-                onClick={() => {
-                  setLoginOpen(!loginOpen);
-                  setMenuOpen(false);
-                }}
-              >
-                Login
+              {authLoading ? (
 
-                <i
-                  className={
-                    loginOpen
-                      ? "bi bi-chevron-up"
-                      : "bi bi-chevron-down"
-                  }
-                ></i>
-
-              </button>
-
-              {loginOpen && (
-
-                <div className="iap-login-dropdown">
-
-                  <Link
-                    to="/intern-login"
-                    onClick={closeMenu}
-                  >
-                    <i className="bi bi-person"></i>
-                    Intern Login
-                  </Link>
-
-                  <Link
-                    to="/intern-register"
-                    onClick={closeMenu}
-                  >
-                    <i className="bi bi-person-plus"></i>
-                    Intern Register
-                  </Link>
-
-                  <Link
-                    to="/admin-login"
-                    onClick={closeMenu}
-                  >
-                    <i className="bi bi-shield-lock"></i>
-                    Admin Login
-                  </Link>
-
+                <div
+                  className="iap-auth-loading"
+                  role="status"
+                  aria-label="Checking login session"
+                >
+                  <i className="bi bi-arrow-repeat"></i>
                 </div>
+
+              ) : user ? (
+
+                /* After Login */
+
+                <>
+
+                  {/* Only Profile Icon */}
+
+                  <button
+                    type="button"
+                    className="iap-profile-icon"
+                    aria-label="My Account"
+                    aria-expanded={loginOpen}
+                    onClick={() => {
+
+                      setLoginOpen(!loginOpen);
+                      setMenuOpen(false);
+
+                    }}
+                  >
+
+                    {user.user_metadata?.avatar_url ||
+user.user_metadata?.picture ? (
+
+  <img
+    className="iap-google-avatar"
+    src={
+      user.user_metadata?.avatar_url ||
+      user.user_metadata?.picture
+    }
+    alt="Profile"
+    referrerPolicy="no-referrer"
+  />
+
+) : (
+
+  <span className="iap-email-avatar">
+    {user.email?.charAt(0).toUpperCase() || "U"}
+  </span>
+
+)}
+
+                  </button>
+
+
+                  {/* Profile Dropdown */}
+
+                  {loginOpen && (
+
+                    <div className="iap-login-dropdown iap-profile-dropdown">
+
+                      <div className="iap-profile-details">
+
+                        <h4>My Account</h4>
+
+                        <p>{user.email}</p>
+
+                        <span className="iap-account-status">
+                          <i className="bi bi-check-circle-fill"></i>
+                          Logged In
+                        </span>
+
+                      </div>
+
+
+                      {/* Logout Button */}
+
+                      <button
+                        type="button"
+                        className="iap-profile-logout"
+                        onClick={handleLogout}
+                        disabled={logoutLoading}
+                      >
+
+                        <i className="bi bi-box-arrow-right"></i>
+
+                        {logoutLoading
+                          ? "Logging out..."
+                          : "Logout"}
+
+                      </button>
+
+                    </div>
+
+                  )}
+
+                </>
+
+              ) : (
+
+                /* Before Login */
+
+                <>
+
+                  <button
+                    type="button"
+                    className="iap-login-button"
+                    aria-expanded={loginOpen}
+                    onClick={() => {
+
+                      setLoginOpen(!loginOpen);
+                      setMenuOpen(false);
+
+                    }}
+                  >
+
+                    Login
+
+                    <i
+                      className={
+                        loginOpen
+                          ? "bi bi-chevron-up"
+                          : "bi bi-chevron-down"
+                      }
+                    ></i>
+
+                  </button>
+
+
+                  {/* Login Dropdown */}
+
+                  {loginOpen && (
+
+                    <div className="iap-login-dropdown">
+
+                      <Link
+                        to="/intern-login"
+                        onClick={closeMenu}
+                      >
+                        <i className="bi bi-person"></i>
+                        Intern Login
+                      </Link>
+
+                      <Link
+                        to="/intern-register"
+                        onClick={closeMenu}
+                      >
+                        <i className="bi bi-person-plus"></i>
+                        Intern Register
+                      </Link>
+
+                      <Link
+                        to="/admin-login"
+                        onClick={closeMenu}
+                      >
+                        <i className="bi bi-shield-lock"></i>
+                        Admin Login
+                      </Link>
+
+                    </div>
+
+                  )}
+
+                </>
 
               )}
 
