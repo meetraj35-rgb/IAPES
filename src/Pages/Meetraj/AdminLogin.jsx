@@ -11,21 +11,62 @@ function AdminLogin() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  function handleAdminLogin(e) {
-    e.preventDefault();
-    setError("");
+ async function handleLogin(e) {
+  e.preventDefault();
 
-    // Public demo credentials - not real admin security
-    if (
-      email.trim().toLowerCase() === "admin@iapes.com" &&
-      password === "Admin@123"
-    ) {
-      navigate("/admin");
-    } else {
-      setError("Invalid demo administrator credentials.");
+  if (loading) return;
+
+  setError("");
+  setLoading(true);
+
+  try {
+    const { data, error } =
+      await supabase.auth.signInWithPassword({
+        email: email.trim().toLowerCase(),
+        password: password,
+      });
+
+    if (error) {
+      setError(error.message);
+      return;
     }
+
+    const { data: profile, error: profileError } =
+      await supabase
+        .from("profiles")
+        .select("id, name, email, role, status")
+        .eq("id", data.user.id)
+        .single();
+
+    if (profileError || !profile) {
+      await supabase.auth.signOut();
+      setError("Admin profile not found.");
+      return;
+    }
+
+    if (profile.role !== "admin") {
+      await supabase.auth.signOut();
+      setError("Access denied. You are not an administrator.");
+      return;
+    }
+
+    if (profile.status !== "active") {
+      await supabase.auth.signOut();
+      setError("Admin account is inactive.");
+      return;
+    }
+
+    navigate("/admin", { replace: true });
+
+  } catch (err) {
+    console.error("Admin Login Error:", err.message);
+    setError("Login failed. Please try again.");
+  } finally {
+    setLoading(false);
   }
+}
 
   return (
     <div className="iap-auth-page admin-login-page">
@@ -50,7 +91,7 @@ function AdminLogin() {
 
         </div>
 
-        <form onSubmit={handleAdminLogin}>
+        <form onSubmit={handleLogin}>
 
           <div className="iap-auth-field">
             <label htmlFor="admin-email">
@@ -105,7 +146,7 @@ function AdminLogin() {
             </div>
           )}
 
-          <button type="submit" className="iap-auth-submit">
+          <button type="submit" className="iap-auth-submit" disabled={loading}>
             <i className="bi bi-shield-check"></i>
             Access Dashboard
           </button>
