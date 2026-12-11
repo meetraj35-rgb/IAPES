@@ -1,60 +1,136 @@
-import React, { useState, useEffect, useRef } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+
+import React, {
+  useState,
+  useEffect,
+  useRef,
+  useCallback,
+} from "react";
+
+import {
+  Link,
+  NavLink,
+  useNavigate,
+  useLocation,
+} from "react-router-dom";
+
 import "../Style/Meetraj/Header.css";
 import supabase from "../config/supabase";
 
 function Header() {
-
   const navigate = useNavigate();
+  const location = useLocation();
+
+  // Menu States
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [modulesOpen, setModulesOpen] = useState(false);
   const [resourcesOpen, setResourcesOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
 
-  // Authentication State
+  // Authentication States
 
   const [user, setUser] = useState(null);
+  const [profile, setProfile] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
+  const [profileLoading, setProfileLoading] = useState(false);
   const [logoutLoading, setLogoutLoading] = useState(false);
+  const [logoutError, setLogoutError] = useState("");
+  const [avatarFailed, setAvatarFailed] = useState(false);
 
-  // Header Height
+  // References
 
   const headerRef = useRef(null);
+  const loginRef = useRef(null);
+
   const [headerHeight, setHeaderHeight] = useState(80);
 
+  const userId = user?.id;
 
-  // Automatically Detect Login and Logout
+  // Close All Menus
+
+  const closeMenu = useCallback(() => {
+    setMenuOpen(false);
+    setModulesOpen(false);
+    setResourcesOpen(false);
+    setLoginOpen(false);
+  }, []);
+
+  // Detect Login and Logout
 
   useEffect(() => {
-
     const { data } = supabase.auth.onAuthStateChange(
       (event, session) => {
-
         setUser(session?.user || null);
         setAuthLoading(false);
 
-        if (
-          event === "SIGNED_IN" ||
-          event === "SIGNED_OUT"
-        ) {
-          setLoginOpen(false);
+        if (event === "SIGNED_OUT") {
+          setProfile(null);
+          closeMenu();
         }
-
       }
     );
 
     return () => {
       data.subscription.unsubscribe();
     };
+  }, [closeMenu]);
 
-  }, []);
-
-
-  // Automatically Calculate Header Height
+  // Fetch User Profile From Supabase
 
   useEffect(() => {
+    let cancelled = false;
 
+    setProfile(null);
+    setAvatarFailed(false);
+
+    if (!userId) {
+      setProfileLoading(false);
+      return;
+    }
+
+    async function fetchProfile() {
+      setProfileLoading(true);
+
+      try {
+        const { data, error } = await supabase
+          .from("profiles")
+          .select("id, name, email, role, status")
+          .eq("id", userId)
+          .single();
+
+        if (error) {
+          throw error;
+        }
+
+        if (!cancelled) {
+          setProfile(data);
+        }
+      } catch (error) {
+        console.error(
+          "Profile Fetch Error:",
+          error.message
+        );
+
+        if (!cancelled) {
+          setProfile(null);
+        }
+      } finally {
+        if (!cancelled) {
+          setProfileLoading(false);
+        }
+      }
+    }
+
+    fetchProfile();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [userId, location.key]);
+
+  // Calculate Header Height Automatically
+
+  useEffect(() => {
     const header = headerRef.current;
 
     if (!header) return;
@@ -70,32 +146,69 @@ function Header() {
     observer.observe(header);
 
     return () => observer.disconnect();
-
   }, []);
 
+  // Close Menus on Route Change
 
-  // Close All Menus
+  useEffect(() => {
+    closeMenu();
+  }, [location.pathname, closeMenu]);
 
-  function closeMenu() {
+  // Close Menu Using Escape Key
 
-    setMenuOpen(false);
-    setModulesOpen(false);
-    setResourcesOpen(false);
-    setLoginOpen(false);
+  useEffect(() => {
+    function handleEscape(e) {
+      if (e.key === "Escape") {
+        closeMenu();
+      }
+    }
 
-  }
+    window.addEventListener("keydown", handleEscape);
 
+    return () => {
+      window.removeEventListener(
+        "keydown",
+        handleEscape
+      );
+    };
+  }, [closeMenu]);
+
+  // Close Profile Dropdown on Outside Click
+
+  useEffect(() => {
+    function handleOutsideClick(e) {
+      if (
+        loginRef.current &&
+        !loginRef.current.contains(e.target)
+      ) {
+        setLoginOpen(false);
+      }
+    }
+
+    document.addEventListener(
+      "pointerdown",
+      handleOutsideClick
+    );
+
+    return () => {
+      document.removeEventListener(
+        "pointerdown",
+        handleOutsideClick
+      );
+    };
+  }, []);
 
   // Logout Function
 
   async function handleLogout() {
+    if (logoutLoading) return;
 
     setLogoutLoading(true);
+    setLogoutError("");
 
     try {
-
       const { error } = await supabase.auth.signOut({
-        scope: "local"
+        scope: "local",
       });
 
       if (error) {
@@ -103,49 +216,66 @@ function Header() {
       }
 
       setUser(null);
+      setProfile(null);
 
       closeMenu();
 
-      navigate("/", { replace: true });
-
+      navigate("/", {
+        replace: true,
+      });
     } catch (error) {
+      console.error("Logout Error:", error.message);
 
-      alert(error.message);
-
+      setLogoutError(
+        "Unable to logout. Please try again."
+      );
     } finally {
-
       setLogoutLoading(false);
-
     }
-
   }
 
+  // Current User Information
 
-  // Close Menu Using Escape Key
+  const currentProfile =
+    profile?.id === userId ? profile : null;
 
-  useEffect(() => {
+  const displayName =
+    currentProfile?.name ||
+    user?.user_metadata?.full_name ||
+    user?.user_metadata?.name ||
+    user?.email?.split("@")[0] ||
+    "User";
 
-    function handleEscape(e) {
+  const avatarUrl =
+    user?.user_metadata?.avatar_url ||
+    user?.user_metadata?.picture;
 
-      if (e.key === "Escape") {
-        closeMenu();
-      }
+  const avatarLetter =
+    user?.email?.charAt(0).toUpperCase() || "U";
 
-    }
+  const userRole = currentProfile?.role;
+  const userStatus = currentProfile?.status;
 
-    window.addEventListener("keydown", handleEscape);
+  const isAdmin =
+    userRole === "admin" &&
+    userStatus === "active";
 
-    return () => {
-      window.removeEventListener("keydown", handleEscape);
-    };
+  const isIntern =
+    userRole === "intern" &&
+    userStatus === "active";
 
-  }, []);
+  // Toggle Login Dropdown
 
+  function toggleLogin() {
+    setLoginOpen((previous) => !previous);
+    setMenuOpen(false);
+    setLogoutError("");
+  }
 
   return (
     <>
 
-      {/* Fixed Main Header */}
+      {/* Main Header */}
 
       <header
         className="iap-new-header"
@@ -164,14 +294,14 @@ function Header() {
               aria-label="Open navigation menu"
               aria-expanded={menuOpen}
               onClick={() => {
-
-                setMenuOpen(!menuOpen);
+                setMenuOpen((previous) => !previous);
                 setLoginOpen(false);
-
               }}
             >
               <i className="bi bi-list"></i>
             </button>
+
+            {/* Website Logo */}
 
             <Link
               to="/"
@@ -179,13 +309,12 @@ function Header() {
               onClick={closeMenu}
             >
               <img
-                src="/images/iapes-logo.png"
+                src={`${process.env.PUBLIC_URL}/images/iapes-logo.png`}
                 alt="IAPES Logo"
               />
             </Link>
 
           </div>
-
 
           {/* Right Side */}
 
@@ -216,12 +345,16 @@ function Header() {
               Contact
             </NavLink>
 
-
             {/* Login and Profile Section */}
 
-            <div className="iap-login-container">
+            <div
+              className="iap-login-container"
+              ref={loginRef}
+            >
 
               {authLoading ? (
+
+                /* Authentication Loading */
 
                 <div
                   className="iap-auth-loading"
@@ -237,44 +370,35 @@ function Header() {
 
                 <>
 
-                  {/* Only Profile Icon */}
+                  {/* Profile Icon */}
 
                   <button
                     type="button"
                     className="iap-profile-icon"
                     aria-label="My Account"
                     aria-expanded={loginOpen}
-                    onClick={() => {
-
-                      setLoginOpen(!loginOpen);
-                      setMenuOpen(false);
-
-                    }}
+                    onClick={toggleLogin}
                   >
 
-                    {user.user_metadata?.avatar_url ||
-user.user_metadata?.picture ? (
+                    {avatarUrl && !avatarFailed ? (
 
-  <img
-    className="iap-google-avatar"
-    src={
-      user.user_metadata?.avatar_url ||
-      user.user_metadata?.picture
-    }
-    alt="Profile"
-    referrerPolicy="no-referrer"
-  />
+                      <img
+                        className="iap-google-avatar"
+                        src={avatarUrl}
+                        alt="Profile"
+                        referrerPolicy="no-referrer"
+                        onError={() => setAvatarFailed(true)}
+                      />
 
-) : (
+                    ) : (
 
-  <span className="iap-email-avatar">
-    {user.email?.charAt(0).toUpperCase() || "U"}
-  </span>
+                      <span className="iap-email-avatar">
+                        {avatarLetter}
+                      </span>
 
-)}
+                    )}
 
                   </button>
-
 
                   {/* Profile Dropdown */}
 
@@ -282,19 +406,167 @@ user.user_metadata?.picture ? (
 
                     <div className="iap-login-dropdown iap-profile-dropdown">
 
+                      {/* User Details */}
+
                       <div className="iap-profile-details">
 
-                        <h4>My Account</h4>
+                        <div className="iap-dropdown-avatar">
+
+                          {avatarUrl && !avatarFailed ? (
+
+                            <img
+                              src={avatarUrl}
+                              alt="Profile"
+                              referrerPolicy="no-referrer"
+                              onError={() =>
+                                setAvatarFailed(true)
+                              }
+                            />
+
+                          ) : (
+
+                            <span>{avatarLetter}</span>
+
+                          )}
+
+                        </div>
+
+                        <h4>{displayName}</h4>
 
                         <p>{user.email}</p>
 
-                        <span className="iap-account-status">
-                          <i className="bi bi-check-circle-fill"></i>
-                          Logged In
+                        {/* Role */}
+
+                        <span className="iap-role-badge">
+
+                          <i
+                            className={
+                              isAdmin
+                                ? "bi bi-shield-check"
+                                : "bi bi-person-circle"
+                            }
+                          ></i>
+
+                          {profileLoading
+                            ? "Loading profile..."
+                            : userRole === "admin"
+                            ? "Administrator"
+                            : userRole === "intern"
+                            ? "Intern"
+                            : "User"}
+
                         </span>
+
+                        {/* Account Status */}
+
+                        {currentProfile && (
+
+                          <span
+                            className={`iap-account-status ${
+                              userStatus === "active"
+                                ? "status-active"
+                                : userStatus === "pending"
+                                ? "status-pending"
+                                : "status-inactive"
+                            }`}
+                          >
+
+                            <i
+                              className={
+                                userStatus === "active"
+                                  ? "bi bi-check-circle-fill"
+                                  : "bi bi-info-circle"
+                              }
+                            ></i>
+
+                            {userStatus === "active"
+                              ? "Active Account"
+                              : userStatus === "pending"
+                              ? "Pending Approval"
+                              : "Inactive Account"}
+
+                          </span>
+
+                        )}
+
+                        {!profileLoading && !currentProfile && (
+                          <p className="iap-profile-unavailable">
+                            Profile unavailable. Contact support.
+                          </p>
+                        )}
 
                       </div>
 
+                      {/* Administrator Dashboard */}
+
+                      {isAdmin && (
+
+                        <Link
+                          to="/admin"
+                          className="iap-profile-link"
+                          onClick={closeMenu}
+                        >
+                          <i className="bi bi-speedometer2"></i>
+
+                          Admin Dashboard
+                        </Link>
+
+                      )}
+
+                      {/* Intern Dashboard */}
+
+                      {isIntern && (
+
+                        <>
+
+                          <Link
+                            to="/intern-module/dashboard"
+                            className="iap-profile-link"
+                            onClick={closeMenu}
+                          >
+                            <i className="bi bi-grid"></i>
+
+                            Intern Dashboard
+                          </Link>
+
+                          <Link
+                            to="/intern-module/profile"
+                            className="iap-profile-link"
+                            onClick={closeMenu}
+                          >
+                            <i className="bi bi-person"></i>
+
+                            My Profile
+                          </Link>
+
+                        </>
+
+                      )}
+
+                      {/* Contact Support */}
+
+                      <Link
+                        to="/contact"
+                        className="iap-profile-link"
+                        onClick={closeMenu}
+                      >
+                        <i className="bi bi-headset"></i>
+
+                        Contact Support
+                      </Link>
+
+                      {/* Logout Error */}
+
+                      {logoutError && (
+
+                        <p
+                          className="iap-logout-error"
+                          role="alert"
+                        >
+                          {logoutError}
+                        </p>
+
+                      )}
 
                       {/* Logout Button */}
 
@@ -329,12 +601,7 @@ user.user_metadata?.picture ? (
                     type="button"
                     className="iap-login-button"
                     aria-expanded={loginOpen}
-                    onClick={() => {
-
-                      setLoginOpen(!loginOpen);
-                      setMenuOpen(false);
-
-                    }}
+                    onClick={toggleLogin}
                   >
 
                     Login
@@ -348,7 +615,6 @@ user.user_metadata?.picture ? (
                     ></i>
 
                   </button>
-
 
                   {/* Login Dropdown */}
 
@@ -396,7 +662,6 @@ user.user_metadata?.picture ? (
 
       </header>
 
-
       {/* Automatic Header Spacing */}
 
       <div
@@ -404,7 +669,6 @@ user.user_metadata?.picture ? (
         style={{ height: headerHeight }}
         aria-hidden="true"
       ></div>
-
 
       {/* Sidebar Backdrop */}
 
@@ -416,7 +680,6 @@ user.user_metadata?.picture ? (
         ></div>
 
       )}
-
 
       {/* Left Sidebar */}
 
@@ -435,7 +698,7 @@ user.user_metadata?.picture ? (
           <div className="iap-sidebar-brand">
 
             <img
-              src="/images/iapes-logo.png"
+              src={`${process.env.PUBLIC_URL}/images/iapes-logo.png`}
               alt="IAPES"
             />
 
@@ -448,12 +711,12 @@ user.user_metadata?.picture ? (
             className="iap-sidebar-close"
             aria-label="Close navigation menu"
             onClick={closeMenu}
+            tabIndex={menuOpen ? 0 : -1}
           >
             <i className="bi bi-x-lg"></i>
           </button>
 
         </div>
-
 
         {/* Sidebar Content */}
 
@@ -463,14 +726,16 @@ user.user_metadata?.picture ? (
             MAIN MENU
           </p>
 
-
           {/* Modules Menu */}
 
           <button
             type="button"
             className="iap-sidebar-button"
             aria-expanded={modulesOpen}
-            onClick={() => setModulesOpen(!modulesOpen)}
+            tabIndex={menuOpen ? 0 : -1}
+            onClick={() =>
+              setModulesOpen((previous) => !previous)
+            }
           >
 
             <i className="bi bi-grid"></i>
@@ -487,7 +752,7 @@ user.user_metadata?.picture ? (
 
           </button>
 
-          {modulesOpen && (
+          {modulesOpen && menuOpen && (
 
             <div className="iap-sidebar-submenu">
 
@@ -519,15 +784,15 @@ user.user_metadata?.picture ? (
 
           )}
 
-
           {/* Resources Menu */}
 
           <button
             type="button"
             className="iap-sidebar-button"
             aria-expanded={resourcesOpen}
+            tabIndex={menuOpen ? 0 : -1}
             onClick={() =>
-              setResourcesOpen(!resourcesOpen)
+              setResourcesOpen((previous) => !previous)
             }
           >
 
@@ -545,7 +810,7 @@ user.user_metadata?.picture ? (
 
           </button>
 
-          {resourcesOpen && (
+          {resourcesOpen && menuOpen && (
 
             <div className="iap-sidebar-submenu">
 
