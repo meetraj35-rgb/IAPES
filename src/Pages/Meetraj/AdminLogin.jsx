@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "../../Style/Meetraj/Auth.css";
 import "../../Style/Meetraj/AdminLogin.css";
+import supabase from "../../config/supabase";
 
 function AdminLogin() {
   const navigate = useNavigate();
