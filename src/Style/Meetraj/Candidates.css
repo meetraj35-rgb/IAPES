@@ -1,7 +1,7 @@
 /* Candidate Management Theme */
 
 .mc-page {
-  --mc-card: rgb(0 0 0 / 72%);
+  --mc-card: var(--iap-card, #192830);
   --mc-accent: #e6c3a8;
   --mc-border: rgb(255 255 255 / 18%);
   --mc-text: #ffffff;
@@ -484,4 +484,29 @@
   .mc-stat:hover {
     transform: none;
   }
+}
+/* Restore Original IAPES Card Theme */
+
+.mc-hero,
+.mc-stat,
+.mc-panel {
+  background: var(--iap-card, #192830) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+}
+
+/* Input Fields */
+
+.mc-page input,
+.mc-page select {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+/* Dropdown Options */
+
+.mc-page select option {
+  background: #192830;
+  color: #ffffff;
 }
