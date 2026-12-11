@@ -1,16 +1,9 @@
 import { createClient } from "@supabase/supabase-js";
 
-const supabaseUrl =
-  process.env.REACT_APP_SUPABASE_URL;
-
-const supabaseKey =
-  process.env.REACT_APP_SUPABASE_PUBLISHABLE_KEY;
-
-const supabase = createClient(
-  supabaseUrl,
-  supabaseKey
-);
-
-export { supabase };
+const supabaseUrl = process.env.REACT_APP_SUPABASE_URL;
+const supabaseAnonKey = process.env.REACT_APP_SUPABASE_ANON_KEY;
+console.log("Supabase URL exists:", !!supabaseUrl);
+console.log("Supabase Key exists:", !!supabaseAnonKey);
+const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
 export default supabase;
