@@ -953,3 +953,25 @@
     transform: none;
   }
 }
+/* Admin Module Updated Spacing */
+
+.mr-admin-page .mr-admin-hero {
+  margin-bottom: 30px;
+}
+
+.mr-admin-page .mr-admin-grid {
+  margin-top: 0;
+}
+
+/* Full Card Clickable */
+
+.mr-admin-page .mr-admin-card {
+  cursor: pointer;
+  text-decoration: none !important;
+  color: inherit;
+}
+
+.mr-admin-page .mr-admin-card:hover {
+  text-decoration: none !important;
+  color: inherit;
+}
