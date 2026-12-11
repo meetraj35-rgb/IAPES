@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import supabase from "../../config/supabase";
 import "../../Style/Meetraj/Auth.css";
 import "../../Style/Meetraj/InternRegister.css";
 
@@ -7,6 +8,7 @@ function InternRegister() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const [form, setForm] = useState({
     name: "",
@@ -31,37 +33,93 @@ function InternRegister() {
     setSuccess("");
   }
 
-  function handleRegister(e) {
-    e.preventDefault();
-    setError("");
-    setSuccess("");
+async function handleRegister(e) {
+  e.preventDefault();
 
-    if (!/^[6-9]\d{9}$/.test(form.mobile)) {
-      setError("Please enter a valid 10-digit Indian mobile number.");
-      return;
-    }
+  setError("");
+  setSuccess("");
 
-    if (form.password.length < 8) {
-      setError("Password must contain at least 8 characters.");
-      return;
-    }
+  if (loading) return;
 
-    if (form.password !== form.confirmPassword) {
-      setError("Passwords do not match.");
-      return;
-    }
+  if (!/^[6-9]\d{9}$/.test(form.mobile)) {
+    setError("Please enter a valid 10-digit mobile number.");
+    return;
+  }
 
-    // Frontend demonstration only
-    setSuccess(
-      "Form validated successfully! Account creation requires backend integration."
+  if (form.password.length < 8) {
+    setError("Password must contain at least 8 characters.");
+    return;
+  }
+
+  if (
+    !/[A-Z]/.test(form.password) ||
+    !/[a-z]/.test(form.password) ||
+    !/[0-9]/.test(form.password) ||
+    !/[^A-Za-z0-9\s]/.test(form.password)
+  ) {
+    setError(
+      "Password must contain uppercase, lowercase, number and special character."
     );
+    return;
+  }
 
-    setForm((previous) => ({
-      ...previous,
+  if (form.password !== form.confirmPassword) {
+    setError("Passwords do not match.");
+    return;
+  }
+
+  setLoading(true);
+
+  try {
+    const { data, error } = await supabase.auth.signUp({
+      email: form.email.trim().toLowerCase(),
+      password: form.password,
+
+      options: {
+        emailRedirectTo: "https://iapes-education-intro.vercel.app/",
+
+        data: {
+          name: form.name.trim(),
+          mobile: form.mobile,
+          college: form.college.trim(),
+          course: form.course,
+          domain: form.domain,
+        },
+      },
+    });
+
+    if (error) {
+      setError(error.message);
+      return;
+    }
+
+    if (data.session) {
+      setSuccess(
+        "Registration successful! Wait for admin approval."
+      );
+    } else {
+      setSuccess(
+        "Registration request submitted! Please check your email for verification."
+      );
+    }
+
+    setForm({
+      name: "",
+      email: "",
+      mobile: "",
+      college: "",
+      course: "",
+      domain: "",
       password: "",
       confirmPassword: "",
-    }));
+    });
+
+  } catch (error) {
+    setError("Registration failed. Please try again.");
+  } finally {
+    setLoading(false);
   }
+}
 
   const fields = [
     {
@@ -246,10 +304,15 @@ function InternRegister() {
             </div>
           )}
 
-          <button type="submit" className="iap-auth-submit">
-            Create Account
-            <i className="bi bi-arrow-right"></i>
-          </button>
+            <button
+              type="submit"
+              className="iap-auth-submit"
+              disabled={loading}
+            >
+              {loading ? "Creating Account..." : "Create Account"}
+
+              <i className="bi bi-arrow-right"></i>
+            </button>
 
         </form>
 

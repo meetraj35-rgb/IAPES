@@ -10,6 +10,9 @@ import {
 
 import "./App.css";
 
+// Importing Supabase test connection
+import "./config/testConnection";
+
 // Common Components
 import Header from "./Components/Header";
 import Cta from "./Components/Cta";
@@ -23,6 +26,7 @@ import InternLogin from "./Pages/Meetraj/InternLogin";
 import InternRegister from "./Pages/Meetraj/InternRegister";
 import AdminLogin from "./Pages/Meetraj/AdminLogin";
 import ApplyNow from "./Pages/Meetraj/ApplyNow";
+import ForgotPassword from "./Pages/Meetraj/ForgotPassword";
 
 // Harsh Pages
 import About from "./Pages/Harsh/About";
@@ -298,7 +302,10 @@ function ProjectRoutes() {
             path="*"
             element={<NotFound />}
           />
-
+          <Route
+            path="/forgot-password"
+            element={<ForgotPassword />}
+          />
         </Routes>
 
       </main>

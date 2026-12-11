@@ -141,3 +141,107 @@
   position: relative;
   min-width: 0;
 }
+/* Resend Verification Email Button */
+
+.iap-resend-btn {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 12px;
+  padding: 12px 15px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  background: transparent;
+  color: #204db2;
+
+  border: 1px solid #204db2;
+  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.iap-resend-btn:hover:not(:disabled) {
+  background: #204db2;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(32, 77, 178, 0.2);
+}
+
+.iap-resend-btn i {
+  font-size: 17px;
+}
+
+.iap-resend-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Success Message */
+
+.iap-auth-success {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin: 12px 0;
+  padding: 13px 15px;
+
+  background: #dcfce7;
+  color: #166534;
+
+  border: 1px solid #86efac;
+  border-radius: 8px;
+
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.iap-auth-success i {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+/* Disabled Sign In Button */
+
+.iap-auth-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Mobile Responsive */
+
+@media screen and (max-width: 576px) {
+  .iap-resend-btn {
+    min-height: 45px;
+    font-size: 13px;
+    padding: 10px;
+  }
+
+  .iap-auth-success {
+    font-size: 12px;
+    padding: 10px;
+  }
+}
+.iap-forgot-link {
+  display: flex;
+  justify-content: flex-end;
+  margin: 10px 0 15px;
+}
+
+.iap-forgot-link a {
+  color: #204db2;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.iap-forgot-link a:hover {
+  text-decoration: underline;
+}
