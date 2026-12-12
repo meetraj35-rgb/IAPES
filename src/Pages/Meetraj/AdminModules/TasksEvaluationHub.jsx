@@ -6,6 +6,7 @@ import React, {
 } from "react";
 
 import { Link } from "react-router-dom";
+import { TaskSubmissionDialog } from "../../../Components/TaskSubmissions";
 import supabase from "../../../config/supabase";
 import "../../../Style/Meetraj/AdminWorkspace.css";
 
@@ -46,6 +47,7 @@ const emptyEvaluation = {
 export default function TasksEvaluationHub() {
 
   const [tab, setTab] = useState("tasks");
+  const [submissionTask, setSubmissionTask] = useState(null);
 
   const [interns, setInterns] = useState([]);
   const [tasks, setTasks] = useState([]);
@@ -276,7 +278,7 @@ export default function TasksEvaluationHub() {
 
     } catch (err) {
 
-      setError(err.message);
+      setError(err.code === "23503" ? "This task has saved submissions and cannot be deleted. Keep it for review/history." : err.message);
 
     } finally {
 
@@ -942,6 +944,15 @@ export default function TasksEvaluationHub() {
 
                               <button
                                 type="button"
+                                className="ts-secondary"
+                                disabled={saving}
+                                onClick={() => setSubmissionTask(task)}
+                              >
+                                <i className="bi bi-folder2-open" /> Submissions
+                              </button>
+
+                              <button
+                                type="button"
                                 className="am-edit"
                                 title="Edit Task"
                                 aria-label="Edit task"
@@ -1226,6 +1237,10 @@ export default function TasksEvaluationHub() {
         )}
 
       </div>
+
+      {submissionTask && (
+        <TaskSubmissionDialog task={submissionTask} onClose={() => setSubmissionTask(null)} />
+      )}
 
     </div>
 

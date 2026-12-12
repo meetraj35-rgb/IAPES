@@ -6,6 +6,7 @@ import React, {
 } from "react";
 
 import WorkspaceLayout from "./WorkspaceLayout";
+import TaskSubmissions from "../../../Components/TaskSubmissions";
 import supabase from "../../../config/supabase";
 
 const statuses = [
@@ -341,6 +342,8 @@ export default function MyTasks() {
                 </select>
 
               </div>
+
+              <TaskSubmissions taskId={task.id} />
 
             </div>
 

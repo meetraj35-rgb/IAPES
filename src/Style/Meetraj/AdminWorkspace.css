@@ -1642,3 +1642,478 @@
   }
 
 }
+/* =====================================
+   INTERNS DIRECTORY - GLASSMORPHISM
+===================================== */
+
+.idr-page {
+  min-width: 0;
+  color: var(--iap-text);
+}
+
+/* Hero Banner */
+
+.idr-page .am-hero {
+  background: linear-gradient(
+    145deg,
+    rgba(100, 113, 116, 0.36),
+    rgba(26, 39, 49, 0.78)
+  ) !important;
+
+  border: 1px solid var(--iap-border);
+  border-radius: 20px;
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  box-shadow: var(--iap-shadow);
+}
+
+.idr-page .am-hero h1 {
+  color: var(--iap-text) !important;
+}
+
+.idr-page .am-hero p {
+  color: var(--iap-muted) !important;
+}
+
+.idr-page .am-hero-text span {
+  color: var(--iap-primary);
+}
+
+/* Hero Icon */
+
+.idr-page .am-hero-icon {
+  background: var(--iap-raised);
+  color: var(--iap-primary);
+  border: 1px solid var(--iap-border);
+  border-radius: 16px;
+}
+
+/* Search and Filter */
+
+.idr-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-width: 0;
+}
+
+.idr-filter {
+  min-height: 44px;
+  padding: 10px 15px;
+
+  background: var(--iap-card);
+  color: var(--iap-text);
+
+  border: 1px solid var(--iap-border);
+  border-radius: 10px;
+
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+}
+
+.idr-filter option {
+  background: #263742;
+  color: #ffffff;
+}
+
+.idr-filter:focus-visible {
+  outline: 2px solid var(--iap-primary);
+}
+
+.idr-page .am-search {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--iap-border);
+}
+
+.idr-page .am-search input {
+  color: var(--iap-text);
+}
+
+.idr-page .am-search input::placeholder {
+  color: var(--iap-muted);
+}
+
+.idr-result-count {
+  color: var(--iap-muted);
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+/* Glass Statistics Cards */
+
+.idr-page .am-stat {
+  background: var(--iap-card) !important;
+  border: 1px solid var(--iap-border);
+  border-radius: 20px;
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  box-shadow: var(--iap-shadow);
+  transition: 0.25s ease;
+}
+
+.idr-page .am-stat:hover {
+  transform: translateY(-4px);
+  border-color: var(--iap-primary);
+}
+
+.idr-page .am-stat h2 {
+  color: var(--iap-text);
+}
+
+.idr-page .am-stat p {
+  color: var(--iap-muted);
+}
+
+.idr-page .am-stat:nth-child(1) > i {
+  background: rgba(96, 165, 250, 0.15);
+  color: #93c5fd;
+}
+
+.idr-page .am-stat:nth-child(2) > i {
+  background: rgba(34, 197, 94, 0.15);
+  color: #86efac;
+}
+
+.idr-page .am-stat:nth-child(3) > i {
+  background: rgba(250, 204, 21, 0.15);
+  color: #fde68a;
+}
+
+.idr-page .am-stat:nth-child(4) > i {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+}
+
+/* Main Panel */
+
+.idr-page .am-panel {
+  background: var(--iap-card);
+  border: 1px solid var(--iap-border);
+  border-radius: 20px;
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  box-shadow: var(--iap-shadow);
+}
+
+.idr-page .am-panel h2 {
+  color: var(--iap-text);
+}
+
+/* Intern Table */
+
+.idr-page .am-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--iap-border);
+  border-radius: 12px;
+}
+
+.idr-table {
+  min-width: 1100px;
+  border-collapse: collapse;
+}
+
+.idr-table thead {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.idr-table th {
+  color: var(--iap-primary);
+  white-space: nowrap;
+  padding: 15px;
+  border-color: var(--iap-border);
+}
+
+.idr-table td {
+  color: var(--iap-text);
+  vertical-align: middle;
+  padding: 14px;
+  border-color: var(--iap-border);
+}
+
+.idr-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.idr-table tbody tr:hover {
+  background: rgba(227, 197, 170, 0.08);
+}
+
+/* Intern Avatar */
+
+.idr-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 170px;
+}
+
+.idr-person strong {
+  color: var(--iap-text);
+  font-weight: 650;
+}
+
+.idr-avatar {
+  width: 42px;
+  height: 42px;
+
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  background: rgba(227, 197, 170, 0.14);
+  color: var(--iap-primary);
+
+  border: 1px solid rgba(227, 197, 170, 0.35);
+  border-radius: 12px;
+
+  font-size: 18px;
+  font-weight: 800;
+}
+
+/* Status Badges */
+
+.idr-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 7px 12px;
+  border-radius: 20px;
+
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.idr-active {
+  background: rgba(34, 197, 94, 0.12);
+  color: #86efac;
+  border: 1px solid rgba(34, 197, 94, 0.30);
+}
+
+.idr-pending {
+  background: rgba(250, 204, 21, 0.12);
+  color: #fde68a;
+  border: 1px solid rgba(250, 204, 21, 0.30);
+}
+
+.idr-inactive {
+  background: rgba(239, 68, 68, 0.12);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.30);
+}
+
+/* Intern Profile Fields */
+
+.idr-page .am-field span {
+  color: var(--iap-text);
+}
+
+.idr-page .am-field input,
+.idr-page .am-field select {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--iap-text);
+  border: 1px solid var(--iap-border);
+  border-radius: 10px;
+}
+
+.idr-page .am-field input[readonly] {
+  color: var(--iap-muted);
+  opacity: 1;
+}
+
+.idr-page .am-field select option {
+  background: #263742;
+  color: #ffffff;
+}
+
+.idr-page .am-field input:focus,
+.idr-page .am-field select:focus {
+  border-color: var(--iap-primary);
+}
+
+/* Buttons */
+
+.idr-page .am-btn {
+  background: var(--iap-button);
+  color: var(--iap-button-text);
+  border: 1px solid var(--iap-primary);
+  border-radius: 10px;
+}
+
+.idr-page .am-btn:hover:not(:disabled) {
+  background: var(--iap-primary-hover);
+  color: var(--iap-button-text);
+}
+
+.idr-page .am-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* View Profile Button */
+
+.idr-page .am-edit {
+  width: 40px;
+  height: 40px;
+  display: inline-grid;
+  place-items: center;
+
+  background: rgba(227, 197, 170, 0.14);
+  color: var(--iap-primary);
+
+  border: 1px solid rgba(227, 197, 170, 0.30);
+  border-radius: 10px;
+
+  transition: 0.25s ease;
+}
+
+.idr-page .am-edit:hover:not(:disabled) {
+  background: var(--iap-primary);
+  color: var(--iap-button-text);
+}
+
+/* Error Message */
+
+.idr-error {
+  background: rgba(239, 68, 68, 0.12) !important;
+  color: #fca5a5 !important;
+  border: 1px solid rgba(239, 68, 68, 0.30);
+  border-radius: 12px;
+}
+
+/* Success Message */
+
+.idr-success {
+  background: rgba(34, 197, 94, 0.12) !important;
+  color: #86efac !important;
+  border: 1px solid rgba(34, 197, 94, 0.30);
+  border-radius: 12px;
+}
+
+/* Warning Message */
+
+.idr-warning {
+  padding: 13px 15px;
+  border-radius: 12px;
+
+  background: rgba(250, 204, 21, 0.12);
+  color: #fde68a;
+
+  border: 1px solid rgba(250, 204, 21, 0.30);
+  font-size: 14px;
+}
+
+/* Empty State */
+
+.idr-page .am-empty h3 {
+  color: var(--iap-text);
+}
+
+.idr-page .am-empty p {
+  color: var(--iap-muted);
+}
+
+.idr-page .am-empty > i {
+  color: var(--iap-primary);
+}
+
+/* Loading Animation */
+
+.idr-spin {
+  display: inline-block;
+  animation: idr-rotate 1s linear infinite;
+}
+
+@keyframes idr-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+
+  .idr-toolbar {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .idr-toolbar .am-search,
+  .idr-filter {
+    width: 100%;
+  }
+
+  .idr-toolbar .am-search input {
+    width: 100%;
+  }
+
+  .idr-page .am-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px;
+  }
+
+  .idr-page .am-hero .am-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .idr-page .am-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .idr-page .am-stat {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  .idr-page .am-stat h2 {
+    font-size: 25px;
+  }
+
+  .idr-page .am-stat p {
+    font-size: 12px;
+  }
+
+  .idr-page .am-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .idr-page .am-panel {
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .idr-spin {
+    animation: none;
+  }
+
+  .idr-page .am-stat {
+    transition: none;
+  }
+
+  .idr-page .am-stat:hover {
+    transform: none;
+  }
+}

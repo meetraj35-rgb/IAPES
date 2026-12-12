@@ -1,0 +1,416 @@
+/* =========================================
+   IAPES - TASK SUBMISSION SYSTEM
+   DARK GLASSMORPHISM THEME
+========================================= */
+
+
+/* =========================================
+   THEME VARIABLES
+========================================= */
+
+.ts-box,
+.ts-dialog {
+  --ts-ink: #f5f6f6;
+  --ts-muted: #d1d9dd;
+  --ts-accent: #e3c5aa;
+  --ts-border: rgba(232, 240, 242, 0.24);
+  --ts-glass: rgba(28, 42, 51, 0.72);
+
+  color: var(--ts-ink);
+  color-scheme: dark;
+  min-width: 0;
+}
+
+.ts-box *,
+.ts-dialog * {
+  box-sizing: border-box;
+}
+
+
+/* =========================================
+   TASK SUBMISSION CONTAINER
+========================================= */
+
+.ts-box {
+  margin-top: 20px;
+  padding: 18px;
+
+  border: 1px solid var(--ts-border);
+  border-radius: 16px;
+
+  background: var(--ts-glass);
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.ts-box h3 {
+  color: var(--ts-accent);
+  font-size: 17px;
+  margin: 0 0 12px;
+}
+
+.ts-box p,
+.ts-box small,
+.ts-dialog p {
+  color: var(--ts-muted);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   SUBMISSION FORM
+========================================= */
+
+.ts-form {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.ts-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  min-width: 0;
+
+  color: var(--ts-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+/* =========================================
+   INPUT AND TEXTAREA
+========================================= */
+
+.ts-box .ts-field input,
+.ts-box .ts-field textarea {
+  width: 100%;
+  min-width: 0;
+
+  padding: 10px 12px;
+
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ts-ink);
+
+  border: 1px solid var(--ts-border);
+  border-radius: 10px;
+
+  font: inherit;
+}
+
+.ts-box .ts-field input::placeholder,
+.ts-box .ts-field textarea::placeholder {
+  color: var(--ts-muted);
+}
+
+.ts-field textarea {
+  resize: vertical;
+}
+
+
+/* =========================================
+   FILE UPLOAD BUTTON
+========================================= */
+
+.ts-field input[type="file"]::file-selector-button {
+  padding: 8px;
+  margin-right: 8px;
+
+  background: var(--ts-accent);
+  color: #202c33;
+
+  border: 0;
+  border-radius: 7px;
+
+  cursor: pointer;
+}
+
+
+/* =========================================
+   COMMON BUTTON DESIGN
+========================================= */
+
+.ts-primary,
+.ts-secondary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+
+  min-height: 40px;
+  padding: 9px 13px;
+
+  border-radius: 10px;
+
+  font-weight: 650;
+  font-size: 13px;
+
+  cursor: pointer;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   PRIMARY BUTTON - SUBMIT TASK
+========================================= */
+
+.ts-primary {
+  width: 100%;
+
+  background: #e3c5aa;
+  color: #202c33;
+
+  border: 1px solid #e3c5aa;
+}
+
+.ts-primary:hover:not(:disabled) {
+  background: #f6dfca;
+}
+
+
+/* =========================================
+   SECONDARY BUTTON
+========================================= */
+
+.ts-secondary {
+  background: rgba(227, 197, 170, 0.10);
+  color: #e3c5aa;
+
+  border: 1px solid rgba(227, 197, 170, 0.34);
+
+  text-align: left;
+}
+
+.ts-secondary:hover:not(:disabled) {
+  background: rgba(227, 197, 170, 0.22);
+  color: #f6dfca;
+}
+
+
+/* =========================================
+   DISABLED BUTTONS
+========================================= */
+
+.ts-primary:disabled,
+.ts-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* =========================================
+   KEYBOARD FOCUS
+========================================= */
+
+.ts-box :is(a, button, input, textarea):focus-visible,
+.ts-dialog button:focus-visible {
+  outline: 2px solid #e3c5aa;
+  outline-offset: 3px;
+}
+
+
+/* =========================================
+   SUBMISSION HEADING
+========================================= */
+
+.ts-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.ts-heading h3 {
+  margin: 0;
+}
+
+
+/* =========================================
+   SUBMISSION HISTORY CARDS
+========================================= */
+
+.ts-record {
+  display: grid;
+  gap: 10px;
+
+  min-width: 0;
+
+  padding: 13px;
+  margin-top: 12px;
+
+  background: rgba(255, 255, 255, 0.04);
+
+  border: 1px solid var(--ts-border);
+  border-radius: 12px;
+}
+
+.ts-record .ts-heading {
+  margin: 0;
+}
+
+
+/* =========================================
+   SUBMITTED STATUS BADGE
+========================================= */
+
+.ts-badge {
+  padding: 5px 10px;
+
+  background: rgba(34, 197, 94, 0.12);
+  color: #86efac;
+
+  border: 1px solid rgba(34, 197, 94, 0.30);
+  border-radius: 24px;
+
+  font-size: 12px;
+}
+
+
+/* =========================================
+   SUBMISSION LINKS
+========================================= */
+
+.ts-link {
+  color: #e3c5aa;
+
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   SUBMISSION REMARKS
+========================================= */
+
+.ts-remarks {
+  white-space: pre-wrap;
+}
+
+
+/* =========================================
+   SUCCESS AND ERROR MESSAGES
+========================================= */
+
+.ts-box .ts-error,
+.ts-box .ts-success {
+  padding: 10px;
+  margin: 12px 0;
+
+  border-radius: 9px;
+}
+
+
+/* Error Message */
+
+.ts-box .ts-error {
+  background: rgba(239, 68, 68, 0.13);
+  color: #ffb4b4;
+}
+
+
+/* Success Message */
+
+.ts-box .ts-success {
+  background: rgba(34, 197, 94, 0.12);
+  color: #86efac;
+}
+
+
+/* =========================================
+   ADMIN SUBMISSION POPUP
+========================================= */
+
+.ts-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+
+  width: min(760px, calc(100% - 24px));
+
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+
+  overflow: auto;
+
+  padding: 20px;
+
+  background: #263742;
+
+  border: 1px solid var(--ts-border);
+  border-radius: 22px;
+
+  box-shadow: 0 25px 80px #0009;
+}
+
+
+/* =========================================
+   POPUP BACKGROUND OVERLAY
+========================================= */
+
+.ts-dialog::backdrop {
+  background: rgba(8, 17, 25, 0.80);
+
+  backdrop-filter: blur(6px);
+}
+
+
+/* =========================================
+   POPUP HEADER
+========================================= */
+
+.ts-dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 12px;
+}
+
+.ts-dialog-header h2 {
+  color: var(--ts-ink);
+
+  font-size: 24px;
+
+  margin: 0 0 8px;
+}
+
+
+/* =========================================
+   POPUP FOOTER
+========================================= */
+
+.ts-dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+
+  margin-top: 15px;
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 576px) {
+
+  .ts-box {
+    padding: 12px;
+  }
+
+  .ts-dialog {
+    padding: 15px;
+  }
+
+  .ts-dialog-header h2 {
+    font-size: 20px;
+  }
+
+}
