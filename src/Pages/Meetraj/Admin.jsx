@@ -1,85 +1,403 @@
-import React from "react";
+
+import React, {
+  useState,
+  useEffect,
+  useCallback,
+} from "react";
+
 import { Link } from "react-router-dom";
+
+import supabase from "../../config/supabase";
+
 import "../../Style/Meetraj/AdminModules.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
+
+// All 12 Admin Modules
 
 const modules = [
   {
     title: "Enterprise Dashboard",
     icon: "speedometer2",
-    description: "View the complete internship lifecycle.",
-    path: "enterprise-dashboard"
+    category: "Recruitment",
+    description:
+      "View the complete internship lifecycle.",
+    features: [
+      "Overview",
+      "Statistics",
+      "Activity reports",
+    ],
+    path: "enterprise-dashboard",
   },
   {
     title: "Candidates",
     icon: "people",
-    description: "Manage candidates and internship applications.",
-    path: "candidates"
+    category: "Recruitment",
+    description:
+      "Manage candidates and internship applications.",
+    features: [
+      "Candidate records",
+      "Shortlisting",
+      "Application status",
+    ],
+    path: "candidates",
   },
   {
     title: "Interview Batches",
     icon: "calendar-event",
-    description: "Organize and schedule candidate interviews.",
-    path: "interview-batches"
+    category: "Recruitment",
+    description:
+      "Organize and schedule candidate interviews.",
+    features: [
+      "Interview scheduling",
+      "Batch creation",
+      "Results",
+    ],
+    path: "interview-batches",
   },
   {
     title: "Offer Letters",
     icon: "envelope-paper",
-    description: "Manage internship offer letters and acceptance.",
-    path: "offer-letters"
+    category: "Recruitment",
+    description:
+      "Manage internship offer letters and acceptance.",
+    features: [
+      "Offer generation",
+      "Offer status",
+      "Acceptance",
+    ],
+    path: "offer-letters",
   },
   {
     title: "Intern Batches / Cohorts",
     icon: "collection",
-    description: "Organize interns into training batches.",
-    path: "intern-batches"
+    category: "Intern Management",
+    description:
+      "Organize interns into training batches.",
+    features: [
+      "Batch creation",
+      "Intern allocation",
+      "Batch tracking",
+    ],
+    path: "intern-batches",
   },
   {
     title: "Interns Directory",
     icon: "person-vcard",
-    description: "Access and manage complete intern profiles.",
-    path: "interns-directory"
+    category: "Intern Management",
+    description:
+      "Access and manage complete intern profiles.",
+    features: [
+      "Personal details",
+      "Search interns",
+      "Intern status",
+    ],
+    path: "interns-directory",
   },
   {
     title: "Project Teams",
     icon: "diagram-3",
-    description: "Create teams and assign projects and mentors.",
-    path: "project-teams"
+    category: "Intern Management",
+    description:
+      "Create teams and assign projects and mentors.",
+    features: [
+      "Team allocation",
+      "Project assignment",
+      "Mentor allocation",
+    ],
+    path: "project-teams",
   },
   {
     title: "Attendance Hub",
     icon: "calendar-check",
-    description: "Monitor daily attendance and participation.",
-    path: "attendance-hub"
+    category: "Intern Management",
+    description:
+      "Monitor daily attendance and participation.",
+    features: [
+      "Daily attendance",
+      "Attendance history",
+      "Reports",
+    ],
+    path: "attendance-hub",
   },
   {
     title: "Intern Logbook Hub",
     icon: "journal-text",
-    description: "Review daily work logs submitted by interns.",
-    path: "intern-logbook-hub"
+    category: "Intern Management",
+    description:
+      "Review daily work logs submitted by interns.",
+    features: [
+      "Daily logbook",
+      "Review submissions",
+      "Feedback",
+    ],
+    path: "intern-logbook-hub",
   },
   {
     title: "Tasks & Evaluation Hub",
     icon: "clipboard-check",
-    description: "Assign tasks and evaluate intern performance.",
-    path: "tasks-evaluation-hub"
+    category: "Intern Management",
+    description:
+      "Assign tasks and evaluate intern performance.",
+    features: [
+      "Task assignment",
+      "Deadlines",
+      "Performance evaluation",
+    ],
+    path: "tasks-evaluation-hub",
   },
   {
     title: "Completion Certificates & Letters",
     icon: "award",
-    description: "Manage internship completion documents.",
-    path: "completion-certificates"
+    category: "Intern Management",
+    description:
+      "Manage internship completion documents.",
+    features: [
+      "Completion verification",
+      "Certificates",
+      "Completion letters",
+    ],
+    path: "completion-certificates",
   },
   {
     title: "Manual Certificates",
     icon: "file-earmark-check",
-    description: "Prepare customized internship certificates.",
-    path: "manual-certificates"
-  }
+    category: "Intern Management",
+    description:
+      "Prepare customized internship certificates.",
+    features: [
+      "Intern details",
+      "Internship dates",
+      "Certificate creation",
+    ],
+    path: "manual-certificates",
+  },
 ];
 
 export default function Admin() {
+
+  // Search and Filter States
+
+  const [category, setCategory] =
+    useState("All Modules");
+
+  const [search, setSearch] = useState("");
+
+  // Database States
+
+  const [stats, setStats] = useState(null);
+
+  const [adminName, setAdminName] =
+    useState("Administrator");
+
+  const [loading, setLoading] = useState(true);
+
+  const [error, setError] = useState("");
+
+  const [lastUpdated, setLastUpdated] =
+    useState(null);
+
+
+  // ====================================
+  // FETCH ADMIN DASHBOARD
+  // ====================================
+
+  const fetchDashboard = useCallback(async () => {
+
+    setLoading(true);
+    setError("");
+
+    try {
+
+      // Get Current User
+
+      const { data: authData, error: authError } =
+        await supabase.auth.getUser();
+
+      if (authError || !authData.user) {
+        throw new Error("Administrator login required.");
+      }
+
+      // Get Administrator Profile
+
+      const { data: profile, error: profileError } =
+        await supabase
+          .from("profiles")
+          .select("name, role, status")
+          .eq("id", authData.user.id)
+          .single();
+
+      if (profileError) {
+        throw profileError;
+      }
+
+      if (
+        profile.role !== "admin" ||
+        profile.status !== "active"
+      ) {
+        throw new Error("Unauthorized administrator access.");
+      }
+
+      setAdminName(
+        profile.name || "Administrator"
+      );
+
+      // Get All Database Statistics
+
+      const { data, error: statsError } =
+        await supabase.rpc(
+          "get_admin_dashboard_stats"
+        );
+
+      if (statsError) {
+        throw statsError;
+      }
+
+      setStats(data);
+
+      setLastUpdated(new Date());
+
+    } catch (err) {
+
+      console.error(
+        "Admin Dashboard Error:",
+        err.message
+      );
+
+      setStats(null);
+      setLastUpdated(null);
+      setError(err.message);
+
+    } finally {
+
+      setLoading(false);
+
+    }
+
+  }, []);
+
+
+  // Load Dashboard on Page Open
+
+  useEffect(() => {
+
+    fetchDashboard();
+
+  }, [fetchDashboard]);
+
+
+  // ====================================
+  // DATABASE STATISTICS CARDS
+  // ====================================
+
+  const dashboardStats = [
+
+    [
+      "people-fill",
+      stats?.total_interns,
+      "Total Interns",
+      "blue",
+      "interns-directory",
+    ],
+
+    [
+      "person-check-fill",
+      stats?.active_interns,
+      "Active Interns",
+      "green",
+      "interns-directory",
+    ],
+
+    [
+      "hourglass-split",
+      stats?.pending_interns,
+      "Pending Approval",
+      "orange",
+      "interns-directory",
+    ],
+
+    [
+      "person-x-fill",
+      stats?.inactive_interns,
+      "Inactive Interns",
+      "red",
+      "interns-directory",
+    ],
+
+    [
+      "clipboard",
+      stats?.total_tasks,
+      "Assigned Tasks",
+      "blue",
+      "tasks-evaluation-hub",
+    ],
+
+    [
+      "clipboard-check",
+      stats?.completed_tasks,
+      "Completed Tasks",
+      "green",
+      "tasks-evaluation-hub",
+    ],
+
+    [
+      "calendar-check",
+      stats?.present_today,
+      "Present Today",
+      "green",
+      "attendance-hub",
+    ],
+
+    [
+      "diagram-3",
+      stats?.total_projects,
+      "Project Teams",
+      "purple",
+      "project-teams",
+    ],
+
+    [
+      "award",
+      stats?.issued_certificates,
+      "Issued Certificates",
+      "blue",
+      "completion-certificates",
+    ],
+
+  ];
+
+
+  // Calculate Task Progress
+
+  const taskProgress =
+    stats?.total_tasks > 0
+      ? Math.round(
+          (stats.completed_tasks /
+            stats.total_tasks) * 100
+        )
+      : 0;
+
+
+  // ====================================
+  // SEARCH AND CATEGORY FILTER
+  // ====================================
+
+  const filteredModules = modules.filter((module) => {
+
+    const matchCategory =
+      category === "All Modules" ||
+      module.category === category;
+
+    const matchSearch = module.title
+      .toLowerCase()
+      .includes(search.trim().toLowerCase());
+
+    return matchCategory && matchSearch;
+
+  });
+
+
   return (
+
     <div className="mr-admin-page">
 
       <div className="mr-admin-container">
@@ -91,11 +409,24 @@ export default function Admin() {
           <div>
 
             <span className="mr-admin-label">
+
               <i className="bi bi-shield-check" />
+
               ADMINISTRATION PORTAL
+
             </span>
 
-            <h1>Admin Management Modules</h1>
+            <h1>
+
+              Admin <span>Dashboard</span>
+
+            </h1>
+
+            <h4 className="mr-admin-welcome">
+
+              Welcome back, {adminName}!
+
+            </h4>
 
             <p>
               Manage the complete internship lifecycle,
@@ -106,63 +437,407 @@ export default function Admin() {
           </div>
 
           <div className="mr-admin-hero-icon">
+
             <i className="bi bi-shield-lock" />
+
           </div>
 
         </section>
 
 
-        {/* All 12 Clickable Module Cards */}
+        {/* Database Overview Heading */}
 
-        <div className="mr-admin-grid">
+        <div className="mr-db-heading">
 
-          {modules.map((module) => (
+          <div>
 
-            <Link
-              key={module.path}
-              to={`/admin/modules/${module.path}`}
-              className="mr-admin-card"
-            >
+            <h2>Database Overview</h2>
 
-              {/* Module Icon */}
+            <p>
+              Live internship statistics from Supabase.
+            </p>
 
-              <div className="mr-admin-card-top">
+          </div>
 
-                <div className="mr-admin-stat-icon">
-                  <i className={`bi bi-${module.icon}`} />
+          <button
+            type="button"
+            className="mr-db-refresh"
+            onClick={fetchDashboard}
+            disabled={loading}
+          >
+
+            <i className="bi bi-arrow-clockwise" />
+
+            {loading ? "Loading..." : "Refresh Data"}
+
+          </button>
+
+        </div>
+
+
+        {/* Connection Status */}
+
+        <div className="mr-db-connection">
+
+          <span
+            className={
+              error
+                ? "mr-db-offline"
+                : loading
+                ? "mr-db-loading"
+                : "mr-db-online"
+            }
+          >
+
+            <i
+              className={
+                error
+                  ? "bi bi-exclamation-circle"
+                  : loading
+                  ? "bi bi-arrow-repeat"
+                  : "bi bi-check-circle-fill"
+              }
+            />
+
+            {error
+              ? "Database Error"
+              : loading
+              ? "Connecting..."
+              : "Supabase Connected"}
+
+          </span>
+
+          {lastUpdated && (
+
+            <small>
+
+              Last updated:{" "}
+
+              {lastUpdated.toLocaleTimeString("en-IN", {
+                timeZone: "Asia/Kolkata",
+              })}
+
+            </small>
+
+          )}
+
+        </div>
+
+
+        {/* Error Message */}
+
+        {error && (
+
+          <div
+            className="alert alert-danger"
+            role="alert"
+          >
+
+            <i className="bi bi-exclamation-circle" />
+
+            {" "}{error}
+
+          </div>
+
+        )}
+
+
+        {/* Live Database Statistics */}
+
+        <div className="mr-admin-stats mr-db-stats">
+
+          {dashboardStats.map(
+            ([icon, number, label, color, path]) => (
+
+              <Link
+                to={`/admin/modules/${path}`}
+                className="mr-admin-stat mr-db-stat-link"
+                key={label}
+              >
+
+                <div
+                  className={`mr-admin-stat-icon mr-db-icon-${color}`}
+                >
+
+                  <i className={`bi bi-${icon}`} />
+
                 </div>
 
+                <div>
+
+                  <h2>
+
+                    {loading
+                      ? "..."
+                      : number ?? "—"}
+
+                  </h2>
+
+                  <p>{label}</p>
+
+                </div>
+
+              </Link>
+
+            )
+          )}
+
+        </div>
+
+
+        {/* Task Completion Progress */}
+
+        {stats && !loading && (
+
+          <section className="mr-db-progress-card">
+
+            <div className="mr-db-progress-heading">
+
+              <h3>
+
+                <i className="bi bi-clipboard-check" />
+
+                Task Completion Progress
+
+              </h3>
+
+              <strong>
+
+                {stats.total_tasks
+                  ? `${taskProgress}%`
+                  : "No tasks"}
+
+              </strong>
+
+            </div>
+
+            <div
+              className="mr-db-progress"
+              role="progressbar"
+              aria-label="Task completion"
+              aria-valuenow={taskProgress}
+              aria-valuemin={0}
+              aria-valuemax={100}
+            >
+
+              <div
+                style={{
+                  width: `${taskProgress}%`,
+                }}
+              />
+
+            </div>
+
+            <p>
+
+              {stats.completed_tasks} of{" "}
+
+              {stats.total_tasks} tasks completed.
+
+            </p>
+
+          </section>
+
+        )}
+
+
+        {/* Existing Module Statistics */}
+
+        <div className="mr-admin-stats">
+
+          {[
+
+            ["grid", modules.length, "Total Modules"],
+
+            [
+              "people",
+              modules.filter(
+                (m) => m.category === "Recruitment"
+              ).length,
+              "Dashboard & Recruitment",
+            ],
+
+            [
+              "mortarboard",
+              modules.filter(
+                (m) =>
+                  m.category === "Intern Management"
+              ).length,
+              "Intern Management",
+            ],
+
+          ].map(([icon, number, label]) => (
+
+            <div
+              className="mr-admin-stat"
+              key={label}
+            >
+
+              <div className="mr-admin-stat-icon">
+
+                <i className={`bi bi-${icon}`} />
+
               </div>
 
+              <div>
 
-              {/* Module Title */}
+                <h2>{number}</h2>
 
-              <h3>{module.title}</h3>
-
-
-              {/* Module Description */}
-
-              <p>{module.description}</p>
-
-
-              {/* Explore Module */}
-
-              <div className="mr-admin-explore">
-
-                <span>Explore Module</span>
-
-                <i className="bi bi-arrow-right" />
+                <p>{label}</p>
 
               </div>
 
-            </Link>
+            </div>
 
           ))}
 
         </div>
 
+
+        {/* Search and Filters */}
+
+        <div className="mr-admin-toolbar">
+
+          <div className="mr-admin-tabs">
+
+            {[
+
+              "All Modules",
+              "Recruitment",
+              "Intern Management",
+
+            ].map((item) => (
+
+              <button
+                type="button"
+                key={item}
+                className={
+                  category === item
+                    ? "mr-tab-active"
+                    : ""
+                }
+                onClick={() => setCategory(item)}
+              >
+
+                {item}
+
+              </button>
+
+            ))}
+
+          </div>
+
+          <div className="mr-admin-search">
+
+            <i className="bi bi-search" />
+
+            <input
+              type="search"
+              aria-label="Search modules"
+              placeholder="Search modules..."
+              value={search}
+              onChange={(e) =>
+                setSearch(e.target.value)
+              }
+            />
+
+          </div>
+
+        </div>
+
+
+        {/* All 12 Module Cards */}
+
+        <div className="mr-admin-grid">
+
+          {filteredModules.map((module) => {
+
+            const number = String(
+              modules.indexOf(module) + 1
+            ).padStart(2, "0");
+
+            return (
+
+              <article
+                className="mr-admin-card"
+                key={module.path}
+              >
+
+                <div className="mr-admin-card-top">
+
+                  <div className="mr-admin-stat-icon">
+
+                    <i className={`bi bi-${module.icon}`} />
+
+                  </div>
+
+                  <span>{number}</span>
+
+                </div>
+
+                <small>{module.category}</small>
+
+                <h3>{module.title}</h3>
+
+                <p>{module.description}</p>
+
+                <ul>
+
+                  {module.features.map((feature) => (
+
+                    <li key={feature}>
+
+                      <i className="bi bi-check2-circle" />
+
+                      {feature}
+
+                    </li>
+
+                  ))}
+
+                </ul>
+
+                <Link
+                  to={`/admin/modules/${module.path}`}
+                  className="mr-admin-detail-btn"
+                >
+
+                  View Details
+
+                  <i className="bi bi-arrow-right" />
+
+                </Link>
+
+              </article>
+
+            );
+
+          })}
+
+        </div>
+
+
+        {/* Empty Search Result */}
+
+        {filteredModules.length === 0 && (
+
+          <div className="mr-admin-empty">
+
+            <i className="bi bi-search" />
+
+            <h3>No Modules Found</h3>
+
+            <p>
+              Try searching for another module.
+            </p>
+
+          </div>
+
+        )}
+
       </div>
 
     </div>
+
   );
 }

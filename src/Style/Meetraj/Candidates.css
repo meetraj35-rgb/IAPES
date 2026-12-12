@@ -510,3 +510,73 @@
   background: #192830;
   color: #ffffff;
 }
+/* Candidate Database Integration */
+
+.mc-stats {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 210px), 1fr)
+  );
+  gap: 18px;
+}
+
+.mc-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.mc-table {
+  min-width: 1250px;
+}
+
+.mc-table td {
+  vertical-align: middle;
+}
+
+.mc-table td select {
+  min-width: 130px;
+}
+
+.mc-status.shortlisted {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.mc-status.interviewed {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.mc-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.mc-page button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .mc-filters {
+    width: 100%;
+  }
+
+  .mc-filters input,
+  .mc-filters select {
+    width: 100%;
+  }
+
+  .mc-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .mc-stats {
+    grid-template-columns: 1fr;
+  }
+}

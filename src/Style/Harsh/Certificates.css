@@ -1,0 +1,466 @@
+
+/* =====================================
+   IAPES CERTIFICATES MODULE
+===================================== */
+
+.iap-cert-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 25px;
+  border-radius: 16px;
+  transition: 0.3s ease;
+  overflow-wrap: anywhere;
+}
+
+.iap-cert-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.iap-cert-card h2 {
+  font-size: 21px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.iap-cert-card p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Certificate Status */
+
+.iap-cert-status {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.iap-cert-status.issued {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.iap-cert-status.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.iap-cert-status.revoked {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.iap-cert-demo {
+  color: #dc2626;
+  font-weight: 600;
+  font-size: 12px !important;
+}
+
+/* Certificate Action Buttons */
+
+.iap-cert-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 15px;
+}
+
+.iap-cert-preview-btn,
+.iap-cert-download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+  min-height: 44px;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.iap-cert-preview-btn {
+  background: transparent;
+  border: 1px solid #204db2;
+  color: #204db2;
+}
+
+.iap-cert-preview-btn:hover:not(:disabled) {
+  background: #eff6ff;
+}
+
+.iap-cert-download-btn {
+  background: #204db2;
+  border: 1px solid #204db2;
+  color: #ffffff;
+}
+
+.iap-cert-download-btn:hover:not(:disabled) {
+  background: #172554;
+  border-color: #172554;
+}
+
+.iap-cert-preview-btn:disabled,
+.iap-cert-download-btn:disabled {
+  background: #e2e8f0;
+  border-color: #cbd5e1;
+  color: #94a3b8;
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+/* =====================================
+   CERTIFICATE PREVIEW MODAL
+===================================== */
+
+.iap-cert-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(1050px, 95vw);
+  max-width: 95vw;
+  max-height: 92vh;
+  margin: auto;
+  padding: 0;
+  border: none;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #172554;
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+.iap-cert-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.iap-cert-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(5px);
+}
+
+/* Modal Header */
+
+.iap-cert-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 18px 24px;
+  background: #204db2;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.iap-cert-modal-header h2 {
+  margin: 0;
+  font-size: 20px;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.iap-cert-close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.iap-cert-close:hover {
+  background: #dc2626;
+}
+
+/* Modal Body */
+
+.iap-cert-modal-body {
+  flex: 1;
+  min-height: 0;
+  padding: 25px;
+  overflow-y: auto;
+  background: #f1f5f9;
+  scrollbar-width: thin;
+}
+
+/* =====================================
+   PREMIUM CERTIFICATE DESIGN
+===================================== */
+
+.iap-cert-paper {
+  position: relative;
+  width: 100%;
+  min-height: 500px;
+  padding: 35px 30px;
+  background: #fffdf5;
+  border: 9px double #b89548;
+  color: #172554;
+  text-align: center;
+  font-family: Georgia, serif;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+
+.iap-cert-logo {
+  display: block;
+  width: auto;
+  max-width: 180px;
+  max-height: 70px;
+  object-fit: contain;
+  margin: 0 auto 15px;
+}
+
+.iap-cert-award {
+  display: block;
+  color: #b89548;
+  font-size: 65px;
+  margin-bottom: 15px;
+}
+
+.iap-cert-paper h1 {
+  font-size: 38px;
+  color: #172554;
+  font-weight: 700;
+  margin: 12px 0;
+}
+
+.iap-cert-paper h2 {
+  font-size: 25px;
+  color: #a17b32;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin: 15px 0;
+}
+
+.iap-cert-paper h3 {
+  font-size: 23px;
+  color: #172554;
+  margin: 20px 0;
+}
+
+.iap-cert-paper p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #475569;
+  margin: 12px 0;
+}
+
+/* Golden Divider */
+
+.iap-cert-line {
+  width: 70%;
+  height: 2px;
+  margin: 22px auto;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #b89548,
+    transparent
+  );
+}
+
+/* Intern Name */
+
+.iap-cert-paper .iap-cert-name {
+  color: #a17b32;
+  font-size: 42px;
+  font-style: italic;
+  margin: 22px 0;
+}
+
+.iap-cert-message {
+  max-width: 680px;
+  margin: 18px auto !important;
+}
+
+/* Internship Details */
+
+.iap-cert-details {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  padding: 10px 0;
+}
+
+.iap-cert-details p {
+  font-size: 14px;
+}
+
+/* Authorized Signatures */
+
+.iap-cert-signatures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 35px;
+  max-width: 600px;
+  margin: 35px auto 15px;
+}
+
+.iap-cert-signatures > div {
+  border-top: 2px solid #b89548;
+  padding-top: 12px;
+}
+
+.iap-cert-signatures strong {
+  display: block;
+  color: #172554;
+  font-size: 16px;
+}
+
+.iap-cert-signatures span {
+  display: block;
+  color: #64748b;
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+/* Document Reference */
+
+.iap-cert-paper .iap-cert-reference {
+  font-family: Arial, sans-serif;
+  color: #64748b;
+  font-size: 11px;
+  margin-top: 25px;
+  overflow-wrap: anywhere;
+}
+
+/* Demo Certificate Watermark */
+
+.iap-cert-watermark {
+  background: #fee2e2;
+  color: #b91c1c;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border-radius: 5px;
+  padding: 10px;
+  margin-bottom: 18px;
+}
+
+/* Modal Footer */
+
+.iap-cert-modal-footer {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  padding: 18px 24px;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.iap-cert-modal-footer button {
+  max-width: 220px;
+}
+
+/* =====================================
+   MOBILE RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 768px) {
+  .iap-cert-card {
+    padding: 18px;
+  }
+
+  .iap-cert-dialog {
+    width: 96vw;
+    max-width: 96vw;
+  }
+
+  .iap-cert-modal-body {
+    padding: 12px;
+  }
+
+  .iap-cert-modal-header {
+    padding: 14px;
+  }
+
+  .iap-cert-modal-header h2 {
+    font-size: 16px;
+  }
+
+  .iap-cert-paper {
+    padding: 25px 15px;
+    border-width: 6px;
+    min-height: auto;
+  }
+
+  .iap-cert-paper h1 {
+    font-size: 28px;
+  }
+
+  .iap-cert-paper h2 {
+    font-size: 19px;
+  }
+
+  .iap-cert-paper .iap-cert-name {
+    font-size: 32px;
+  }
+
+  .iap-cert-paper h3 {
+    font-size: 20px;
+  }
+
+  .iap-cert-paper p {
+    font-size: 14px;
+  }
+
+  .iap-cert-award {
+    font-size: 45px;
+  }
+
+  .iap-cert-details {
+    gap: 5px;
+  }
+
+  .iap-cert-signatures {
+    gap: 15px;
+  }
+
+  .iap-cert-signatures strong {
+    font-size: 13px;
+  }
+
+  .iap-cert-preview-btn,
+  .iap-cert-download-btn {
+    padding: 10px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .iap-cert-actions {
+    flex-wrap: wrap;
+  }
+
+  .iap-cert-actions button {
+    min-width: 110px;
+  }
+
+  .iap-cert-paper .iap-cert-name {
+    font-size: 26px;
+  }
+
+  .iap-cert-modal-footer {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .iap-cert-watermark {
+    font-size: 10px;
+  }
+}
