@@ -4,10 +4,12 @@ import {
   Routes,
   Route,
   Navigate,
-  useLocation
+  useLocation,
 } from "react-router-dom";
 
 import AdminWorkspace from "./AdminWorkspace";
+
+// Existing Admin Modules
 
 import EnterpriseDashboard from "./EnterpriseDashboard";
 import Candidates from "./Candidates";
@@ -22,18 +24,26 @@ import TasksEvaluationHub from "./TasksEvaluationHub";
 import CompletionCertificates from "./CompletionCertificates";
 import ManualCertificates from "./ManualCertificates";
 
+// New Contact Module
+
+import ContactEnquiries from "./ContactEnquiries";
+
+
 export default function AdminModuleRoutes() {
 
   const { pathname } = useLocation();
 
   useEffect(() => {
+
     window.scrollTo(0, 0);
+
   }, [pathname]);
 
   return (
+
     <Routes>
 
-      {/* Common Admin Sidebar */}
+      {/* Common Admin Workspace */}
 
       <Route element={<AdminWorkspace />}>
 
@@ -97,7 +107,16 @@ export default function AdminModuleRoutes() {
           element={<ManualCertificates />}
         />
 
+        {/* New Contact Enquiries Route */}
+
+        <Route
+          path="contact-enquiries"
+          element={<ContactEnquiries />}
+        />
+
       </Route>
+
+      {/* Invalid Route */}
 
       <Route
         path="*"
@@ -105,5 +124,7 @@ export default function AdminModuleRoutes() {
       />
 
     </Routes>
+
   );
+
 }

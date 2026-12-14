@@ -1,0 +1,1233 @@
+/* =========================================
+   IAPES - CONTACT ENQUIRIES
+   ORIGINAL GLASSMORPHISM THEME
+========================================= */
+
+
+/* =========================================
+   THEME VARIABLES
+========================================= */
+
+.ce-page,
+.ce-dialog {
+  --ce-card: rgba(28, 42, 51, 0.72);
+  --ce-raised: rgba(255, 255, 255, 0.08);
+
+  --ce-text: #f5f6f6;
+  --ce-muted: #d1d9dd;
+  --ce-primary: #e3c5aa;
+  --ce-hover: #f6dfca;
+
+  --ce-border: rgba(232, 240, 242, 0.22);
+
+  --ce-shadow:
+    0 10px 32px rgba(0, 0, 0, 0.22);
+
+  color: var(--ce-text);
+  color-scheme: dark;
+}
+
+.ce-page *,
+.ce-dialog * {
+  box-sizing: border-box;
+}
+
+
+/* =========================================
+   MAIN PAGE
+========================================= */
+
+.ce-page {
+  width: 100%;
+  min-width: 0;
+
+  padding: 24px 16px 50px;
+
+  background: transparent;
+}
+
+.ce-container {
+  width: 100%;
+  max-width: 1500px;
+  min-width: 0;
+
+  margin: auto;
+}
+
+
+/* =========================================
+   BACK BUTTON
+========================================= */
+
+.ce-back {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 10px;
+  margin-bottom: 22px;
+
+  color: var(--ce-primary);
+
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ce-back:hover {
+  color: var(--ce-hover);
+}
+
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.ce-hero {
+  display: flex;
+  align-items: center;
+
+  gap: 24px;
+
+  padding: 28px;
+  margin-bottom: 25px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(100, 113, 116, 0.36),
+    rgba(26, 39, 49, 0.78)
+  );
+
+  border: 1px solid var(--ce-border);
+  border-radius: 22px;
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  box-shadow: var(--ce-shadow);
+}
+
+.ce-hero-icon {
+  width: 80px;
+  height: 80px;
+
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  background: rgba(227, 197, 170, 0.12);
+  color: var(--ce-primary);
+
+  border: 1px solid var(--ce-border);
+  border-radius: 18px;
+
+  font-size: 34px;
+}
+
+.ce-hero-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.ce-hero-content > span {
+  color: var(--ce-primary);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 1.5px;
+}
+
+.ce-hero-content h1 {
+  color: var(--ce-text);
+
+  font-size: clamp(25px, 3vw, 36px);
+  font-weight: 750;
+
+  margin: 8px 0;
+}
+
+.ce-hero-content p {
+  color: var(--ce-muted);
+
+  font-size: 14px;
+  line-height: 1.7;
+
+  margin: 0;
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.ce-btn,
+.ce-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  min-height: 44px;
+  padding: 11px 17px;
+
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.ce-btn {
+  background: var(--ce-primary);
+  color: #202c33;
+
+  border: 1px solid var(--ce-primary);
+}
+
+.ce-btn:hover:not(:disabled) {
+  background: var(--ce-hover);
+  color: #202c33;
+}
+
+.ce-outline {
+  background: var(--ce-raised);
+  color: var(--ce-primary);
+
+  border: 1px solid var(--ce-border);
+}
+
+.ce-outline:hover:not(:disabled) {
+  background: rgba(227, 197, 170, 0.18);
+  color: var(--ce-primary);
+}
+
+.ce-btn:disabled,
+.ce-outline:disabled,
+.ce-icon-btn:disabled {
+  opacity: 0.5;
+
+  cursor: not-allowed;
+}
+
+
+/* =========================================
+   STATISTICS GRID
+========================================= */
+
+.ce-stats {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 16px;
+
+  margin-bottom: 25px;
+}
+
+.ce-stat {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  min-width: 0;
+  padding: 20px;
+
+  background: var(--ce-card);
+
+  border: 1px solid var(--ce-border);
+  border-radius: 18px;
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  box-shadow: var(--ce-shadow);
+
+  transition: 0.25s ease;
+}
+
+.ce-stat:hover {
+  transform: translateY(-4px);
+
+  border-color: var(--ce-primary);
+}
+
+.ce-stat-icon {
+  display: grid;
+  place-items: center;
+
+  width: 52px;
+  height: 52px;
+
+  flex-shrink: 0;
+
+  border-radius: 13px;
+
+  font-size: 24px;
+}
+
+
+/* Statistics Icon Colours */
+
+.ce-cream {
+  background: rgba(227, 197, 170, 0.15);
+  color: #e3c5aa;
+}
+
+.ce-yellow {
+  background: rgba(250, 204, 21, 0.15);
+  color: #fde68a;
+}
+
+.ce-blue {
+  background: rgba(96, 165, 250, 0.15);
+  color: #93c5fd;
+}
+
+.ce-green {
+  background: rgba(34, 197, 94, 0.15);
+  color: #86efac;
+}
+
+.ce-stat p {
+  color: var(--ce-muted);
+
+  font-size: 13px;
+
+  margin: 0 0 5px;
+}
+
+.ce-stat h2 {
+  color: var(--ce-text);
+
+  font-size: 28px;
+  font-weight: 750;
+
+  margin: 0;
+}
+
+
+/* =========================================
+   MAIN GLASS PANEL
+========================================= */
+
+.ce-panel {
+  min-width: 0;
+
+  padding: 24px;
+
+  background: var(--ce-card);
+
+  border: 1px solid var(--ce-border);
+  border-radius: 20px;
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  box-shadow: var(--ce-shadow);
+}
+
+
+/* =========================================
+   SEARCH AND FILTER TOOLBAR
+========================================= */
+
+.ce-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 16px;
+
+  margin-bottom: 20px;
+}
+
+.ce-toolbar h2 {
+  color: var(--ce-text);
+
+  font-size: 22px;
+  font-weight: 700;
+
+  margin: 0;
+}
+
+.ce-controls {
+  display: flex;
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  min-width: 0;
+}
+
+
+/* Search Box */
+
+.ce-search {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  min-width: 0;
+  min-height: 44px;
+
+  padding: 0 13px;
+
+  background: var(--ce-raised);
+
+  border: 1px solid var(--ce-border);
+  border-radius: 10px;
+}
+
+.ce-search i {
+  color: var(--ce-primary);
+}
+
+.ce-page .ce-search input {
+  width: 100%;
+  min-width: 0;
+
+  padding: 10px 0;
+
+  background: transparent !important;
+  color: var(--ce-text);
+
+  border: none !important;
+  box-shadow: none !important;
+
+  outline: none;
+
+  font-size: 14px;
+}
+
+.ce-search input::placeholder {
+  color: var(--ce-muted);
+}
+
+.ce-search:focus-within {
+  border-color: var(--ce-primary);
+}
+
+
+/* Status Filter */
+
+.ce-filter {
+  min-height: 44px;
+
+  padding: 10px 14px;
+
+  background: #263742;
+  color: var(--ce-text);
+
+  border: 1px solid var(--ce-border);
+  border-radius: 10px;
+
+  font-size: 14px;
+
+  cursor: pointer;
+}
+
+.ce-filter option {
+  background: #263742;
+  color: #ffffff;
+}
+
+.ce-count {
+  color: var(--ce-muted);
+
+  font-size: 13px;
+
+  margin-bottom: 16px;
+}
+
+
+/* =========================================
+   ENQUIRIES TABLE
+========================================= */
+
+.ce-table-wrap {
+  width: 100%;
+  min-width: 0;
+
+  overflow-x: auto;
+
+  border: 1px solid var(--ce-border);
+  border-radius: 12px;
+
+  scrollbar-width: thin;
+
+  scrollbar-color:
+    #64747d #263742;
+}
+
+.ce-table {
+  width: 100%;
+  min-width: 1050px;
+
+  border-collapse: collapse;
+
+  font-size: 14px;
+}
+
+.ce-table thead {
+  background: rgba(227, 197, 170, 0.10);
+}
+
+.ce-table th {
+  padding: 15px;
+
+  color: var(--ce-primary);
+
+  font-size: 13px;
+  text-align: left;
+
+  white-space: nowrap;
+
+  border-bottom: 1px solid var(--ce-border);
+}
+
+.ce-table td {
+  padding: 15px;
+
+  color: var(--ce-text);
+
+  vertical-align: middle;
+
+  border-bottom: 1px solid var(--ce-border);
+}
+
+.ce-table td:nth-child(3),
+.ce-table td:nth-child(4),
+.ce-table td:nth-child(6) {
+  white-space: nowrap;
+}
+
+.ce-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.ce-table tbody tr:hover {
+  background: rgba(227, 197, 170, 0.07);
+}
+
+.ce-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+
+/* =========================================
+   SENDER AVATAR
+========================================= */
+
+.ce-person {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  min-width: 150px;
+}
+
+.ce-avatar {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  background: rgba(227, 197, 170, 0.14);
+  color: var(--ce-primary);
+
+  border: 1px solid
+    rgba(227, 197, 170, 0.30);
+
+  border-radius: 12px;
+
+  font-size: 18px;
+  font-weight: 750;
+}
+
+
+/* =========================================
+   STATUS BADGES
+========================================= */
+
+.ce-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 7px 12px;
+
+  border-radius: 25px;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+.ce-status-new {
+  background: rgba(250, 204, 21, 0.12);
+  color: #fde68a;
+
+  border: 1px solid
+    rgba(250, 204, 21, 0.30);
+}
+
+.ce-status-read {
+  background: rgba(96, 165, 250, 0.12);
+  color: #93c5fd;
+
+  border: 1px solid
+    rgba(96, 165, 250, 0.30);
+}
+
+.ce-status-replied {
+  background: rgba(34, 197, 94, 0.12);
+  color: #86efac;
+
+  border: 1px solid
+    rgba(34, 197, 94, 0.30);
+}
+
+
+/* =========================================
+   TABLE ACTION BUTTONS
+========================================= */
+
+.ce-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+}
+
+.ce-icon-btn {
+  display: inline-grid;
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+
+  padding: 0;
+
+  flex-shrink: 0;
+
+  background: rgba(227, 197, 170, 0.12);
+  color: var(--ce-primary);
+
+  border: 1px solid
+    rgba(227, 197, 170, 0.30);
+
+  border-radius: 10px;
+
+  cursor: pointer;
+  pointer-events: auto;
+
+  transition: 0.2s ease;
+}
+
+.ce-icon-btn i {
+  pointer-events: none;
+}
+
+.ce-icon-btn:hover:not(:disabled) {
+  background: var(--ce-primary);
+  color: #202c33;
+}
+
+
+/* =========================================
+   ENQUIRY POPUP
+========================================= */
+
+.ce-dialog {
+  position: fixed;
+  inset: 0;
+
+  margin: auto;
+
+  width: min(800px, calc(100% - 30px));
+
+  max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 40px);
+
+  padding: 0;
+
+  overflow: auto;
+
+  background: #263742;
+
+  border: 1px solid
+    rgba(227, 197, 170, 0.35);
+
+  border-radius: 22px;
+
+  box-shadow:
+    0 25px 80px rgba(0, 0, 0, 0.60);
+
+  scrollbar-width: thin;
+
+  scrollbar-color:
+    #64747d #263742;
+}
+
+.ce-dialog::backdrop {
+  background: rgba(8, 17, 25, 0.80);
+
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}
+
+.ce-dialog[open] {
+  animation: ce-popup 0.25s ease-out;
+}
+
+@keyframes ce-popup {
+
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+}
+
+
+/* =========================================
+   POPUP HEADER
+========================================= */
+
+.ce-dialog-header {
+  position: sticky;
+  top: 0;
+
+  z-index: 2;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 15px;
+
+  padding: 22px 25px;
+
+  background: #263742;
+
+  border-bottom: 1px solid var(--ce-border);
+}
+
+.ce-dialog-header h2 {
+  color: var(--ce-text);
+
+  font-size: 24px;
+  font-weight: 750;
+
+  margin: 0 0 6px;
+}
+
+.ce-dialog-header p {
+  color: var(--ce-muted);
+
+  font-size: 13px;
+
+  margin: 0;
+}
+
+
+/* =========================================
+   POPUP BODY
+========================================= */
+
+.ce-dialog-body {
+  padding: 25px;
+}
+
+
+/* =========================================
+   SENDER PROFILE
+========================================= */
+
+.ce-profile {
+  display: flex;
+  align-items: center;
+
+  gap: 18px;
+
+  padding: 20px;
+  margin-bottom: 25px;
+
+  background: var(--ce-raised);
+
+  border: 1px solid var(--ce-border);
+  border-radius: 16px;
+}
+
+.ce-profile-avatar {
+  display: grid;
+  place-items: center;
+
+  width: 70px;
+  height: 70px;
+
+  flex-shrink: 0;
+
+  background: rgba(227, 197, 170, 0.14);
+  color: var(--ce-primary);
+
+  border: 1px solid
+    rgba(227, 197, 170, 0.30);
+
+  border-radius: 18px;
+
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.ce-profile > div:last-child {
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+.ce-profile h3 {
+  color: var(--ce-text);
+
+  font-size: 22px;
+
+  margin: 0 0 6px;
+}
+
+.ce-profile p {
+  color: var(--ce-muted);
+
+  font-size: 14px;
+
+  margin: 0 0 8px;
+}
+
+
+/* =========================================
+   FORM FIELDS
+========================================= */
+
+.ce-form-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+.ce-field {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.ce-field span {
+  color: var(--ce-muted);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ce-dialog .ce-field input,
+.ce-dialog .ce-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+
+  padding: 11px 13px;
+
+  background: var(--ce-raised);
+  color: var(--ce-text);
+
+  border: 1px solid var(--ce-border);
+  border-radius: 10px;
+
+  font-size: 14px;
+
+  outline: none;
+}
+
+.ce-field input[readonly] {
+  cursor: default;
+}
+
+.ce-dialog .ce-field select {
+  background: #35444c;
+
+  cursor: pointer;
+}
+
+.ce-field select option {
+  background: #263742;
+  color: #ffffff;
+}
+
+.ce-field input:focus,
+.ce-field select:focus {
+  border-color: var(--ce-primary);
+}
+
+
+/* =========================================
+   ENQUIRY MESSAGE BOX
+========================================= */
+
+.ce-message-box {
+  padding: 20px;
+  margin-top: 25px;
+
+  background: var(--ce-raised);
+
+  border: 1px solid var(--ce-border);
+  border-radius: 14px;
+}
+
+.ce-message-box h3 {
+  color: var(--ce-primary);
+
+  font-size: 17px;
+
+  margin: 0 0 14px;
+}
+
+.ce-message-box p {
+  color: var(--ce-text);
+
+  font-size: 15px;
+  line-height: 1.8;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+
+  margin: 0;
+}
+
+
+/* =========================================
+   STATUS MANAGEMENT
+========================================= */
+
+.ce-status-section {
+  padding: 20px;
+  margin-top: 20px;
+
+  background: rgba(227, 197, 170, 0.06);
+
+  border: 1px solid
+    rgba(227, 197, 170, 0.25);
+
+  border-radius: 14px;
+}
+
+
+/* =========================================
+   POPUP FOOTER
+========================================= */
+
+.ce-dialog-footer {
+  position: sticky;
+  bottom: 0;
+
+  z-index: 2;
+
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 20px 25px;
+
+  background: #263742;
+
+  border-top: 1px solid var(--ce-border);
+}
+
+
+/* =========================================
+   SUCCESS AND ERROR MESSAGES
+========================================= */
+
+.ce-success,
+.ce-error {
+  padding: 14px 16px;
+  margin: 15px 0;
+
+  border-radius: 11px;
+
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.ce-success {
+  background: rgba(34, 197, 94, 0.12);
+  color: #86efac;
+
+  border: 1px solid
+    rgba(34, 197, 94, 0.30);
+}
+
+.ce-error {
+  background: rgba(239, 68, 68, 0.12);
+  color: #fca5a5;
+
+  border: 1px solid
+    rgba(239, 68, 68, 0.30);
+}
+
+
+/* =========================================
+   EMPTY AND LOADING STATES
+========================================= */
+
+.ce-empty {
+  padding: 45px 20px;
+
+  text-align: center;
+}
+
+.ce-empty > i {
+  display: inline-block;
+
+  color: var(--ce-primary);
+
+  font-size: 42px;
+
+  margin-bottom: 15px;
+}
+
+.ce-empty h2,
+.ce-empty h3 {
+  color: var(--ce-text);
+
+  font-size: 20px;
+
+  margin: 0 0 10px;
+}
+
+.ce-empty p {
+  color: var(--ce-muted);
+
+  font-size: 14px;
+
+  margin-bottom: 15px;
+}
+
+.ce-spin {
+  animation: ce-rotate 1s linear infinite;
+}
+
+@keyframes ce-rotate {
+
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+
+}
+
+
+/* =========================================
+   KEYBOARD FOCUS
+========================================= */
+
+.ce-page button:focus-visible,
+.ce-page a:focus-visible,
+.ce-page select:focus-visible,
+.ce-dialog button:focus-visible,
+.ce-dialog select:focus-visible,
+.ce-dialog input:focus-visible {
+  outline: 2px solid var(--ce-primary);
+  outline-offset: 3px;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1300px) {
+
+  .ce-stats {
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+  }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+  .ce-page {
+    padding: 18px 10px 35px;
+  }
+
+  .ce-hero {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 16px;
+
+    padding: 20px;
+  }
+
+  .ce-hero-icon {
+    width: 60px;
+    height: 60px;
+
+    font-size: 26px;
+  }
+
+  .ce-hero .ce-btn {
+    width: 100%;
+  }
+
+  .ce-stats {
+    gap: 12px;
+  }
+
+  .ce-stat {
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding: 15px;
+  }
+
+  .ce-stat-icon {
+    width: 44px;
+    height: 44px;
+
+    font-size: 20px;
+  }
+
+  .ce-stat p {
+    font-size: 12px;
+  }
+
+  .ce-panel {
+    padding: 15px;
+  }
+
+  .ce-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ce-controls {
+    flex-direction: column;
+    align-items: stretch;
+
+    width: 100%;
+  }
+
+  .ce-search,
+  .ce-filter {
+    width: 100%;
+  }
+
+  .ce-dialog {
+    width: calc(100% - 20px);
+
+    max-height: calc(100dvh - 24px);
+
+    border-radius: 17px;
+  }
+
+  .ce-dialog-header,
+  .ce-dialog-body {
+    padding: 17px;
+  }
+
+  .ce-dialog-header h2 {
+    font-size: 20px;
+  }
+
+  .ce-form-grid {
+
+    grid-template-columns: 1fr;
+
+  }
+
+  .ce-profile {
+    padding: 15px;
+  }
+
+  .ce-profile-avatar {
+    width: 55px;
+    height: 55px;
+
+    font-size: 25px;
+  }
+
+  .ce-profile h3 {
+    font-size: 18px;
+  }
+
+  .ce-dialog-footer {
+    padding: 15px;
+  }
+
+  .ce-dialog-footer button {
+    flex: 1;
+
+    font-size: 12px;
+    padding: 10px;
+  }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ce-page *,
+  .ce-dialog,
+  .ce-dialog * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .ce-stat:hover {
+    transform: none;
+  }
+
+}
