@@ -1,3 +1,4 @@
+
 import React, {
   useState,
   useEffect,
@@ -11,9 +12,7 @@ import supabase from "../../config/supabase";
 import "../../Style/Meetraj/AdminModules.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 
-// ==========================================
-// ALL 13 ADMIN MODULES
-// ==========================================
+// All 12 Admin Modules
 
 const modules = [
   {
@@ -57,7 +56,7 @@ const modules = [
   },
   {
     title: "Offer Letters",
-    icon: "envelope-open",
+    icon: "envelope-paper",
     category: "Recruitment",
     description:
       "Manage internship offer letters and acceptance.",
@@ -83,7 +82,7 @@ const modules = [
   },
   {
     title: "Interns Directory",
-    icon: "person-badge",
+    icon: "person-vcard",
     category: "Intern Management",
     description:
       "Access and manage complete intern profiles.",
@@ -172,29 +171,7 @@ const modules = [
     ],
     path: "manual-certificates",
   },
-
-  // =====================================
-  // NEW CONTACT ENQUIRIES MODULE
-  // =====================================
-
-  {
-    title: "Contact Enquiries",
-    icon: "envelope-fill",
-    category: "Recruitment",
-    description:
-      "Manage contact messages and internship enquiries received from the website.",
-    features: [
-      "View contact messages",
-      "Reply to enquiries",
-      "Manage enquiry status",
-    ],
-    path: "contact-enquiries",
-  },
 ];
-
-// ==========================================
-// ADMIN DASHBOARD COMPONENT
-// ==========================================
 
 export default function Admin() {
 
@@ -219,11 +196,13 @@ export default function Admin() {
   const [lastUpdated, setLastUpdated] =
     useState(null);
 
-  // ========================================
+
+  // ====================================
   // FETCH ADMIN DASHBOARD
-  // ========================================
+  // ====================================
 
   const fetchDashboard = useCallback(async () => {
+
     setLoading(true);
     setError("");
 
@@ -235,9 +214,7 @@ export default function Admin() {
         await supabase.auth.getUser();
 
       if (authError || !authData.user) {
-        throw new Error(
-          "Administrator login required."
-        );
+        throw new Error("Administrator login required.");
       }
 
       // Get Administrator Profile
@@ -253,15 +230,11 @@ export default function Admin() {
         throw profileError;
       }
 
-      // Check Administrator Permission
-
       if (
         profile.role !== "admin" ||
         profile.status !== "active"
       ) {
-        throw new Error(
-          "Unauthorized administrator access."
-        );
+        throw new Error("Unauthorized administrator access.");
       }
 
       setAdminName(
@@ -302,17 +275,22 @@ export default function Admin() {
 
   }, []);
 
+
   // Load Dashboard on Page Open
 
   useEffect(() => {
+
     fetchDashboard();
+
   }, [fetchDashboard]);
 
-  // ========================================
+
+  // ====================================
   // DATABASE STATISTICS CARDS
-  // ========================================
+  // ====================================
 
   const dashboardStats = [
+
     [
       "people-fill",
       stats?.total_interns,
@@ -320,6 +298,7 @@ export default function Admin() {
       "blue",
       "interns-directory",
     ],
+
     [
       "person-check-fill",
       stats?.active_interns,
@@ -327,6 +306,7 @@ export default function Admin() {
       "green",
       "interns-directory",
     ],
+
     [
       "hourglass-split",
       stats?.pending_interns,
@@ -334,6 +314,7 @@ export default function Admin() {
       "orange",
       "interns-directory",
     ],
+
     [
       "person-x-fill",
       stats?.inactive_interns,
@@ -341,6 +322,7 @@ export default function Admin() {
       "red",
       "interns-directory",
     ],
+
     [
       "clipboard",
       stats?.total_tasks,
@@ -348,6 +330,7 @@ export default function Admin() {
       "blue",
       "tasks-evaluation-hub",
     ],
+
     [
       "clipboard-check",
       stats?.completed_tasks,
@@ -355,6 +338,7 @@ export default function Admin() {
       "green",
       "tasks-evaluation-hub",
     ],
+
     [
       "calendar-check",
       stats?.present_today,
@@ -362,6 +346,7 @@ export default function Admin() {
       "green",
       "attendance-hub",
     ],
+
     [
       "diagram-3",
       stats?.total_projects,
@@ -369,6 +354,7 @@ export default function Admin() {
       "purple",
       "project-teams",
     ],
+
     [
       "award",
       stats?.issued_certificates,
@@ -376,66 +362,92 @@ export default function Admin() {
       "blue",
       "completion-certificates",
     ],
+
   ];
 
-  // ========================================
-  // CALCULATE TASK PROGRESS
-  // ========================================
+
+  // Calculate Task Progress
 
   const taskProgress =
     stats?.total_tasks > 0
       ? Math.round(
           (stats.completed_tasks /
-            stats.total_tasks) *
-            100
+            stats.total_tasks) * 100
         )
       : 0;
 
-  // ========================================
+
+  // ====================================
   // SEARCH AND CATEGORY FILTER
-  // ========================================
+  // ====================================
 
-  const filteredModules = modules.filter(
-    (module) => {
+  const filteredModules = modules.filter((module) => {
 
-      const matchCategory =
-        category === "All Modules" ||
-        module.category === category;
+    const matchCategory =
+      category === "All Modules" ||
+      module.category === category;
 
-      const matchSearch = module.title
-        .toLowerCase()
-        .includes(search.trim().toLowerCase());
+    const matchSearch = module.title
+      .toLowerCase()
+      .includes(search.trim().toLowerCase());
 
-      return matchCategory && matchSearch;
+    return matchCategory && matchSearch;
 
+  });
+useEffect(() => {
+  const checkAdminSession = async () => {
+    const { data, error } = await supabase.auth.getUser();
+
+    console.log("Admin User ID:", data?.user?.id);
+    console.log("Admin Email:", data?.user?.email);
+    console.log("Auth Error:", error?.message);
+
+    if (data?.user) {
+      const { data: profile, error: profileError } =
+        await supabase
+          .from("profiles")
+          .select("id, role, status")
+          .eq("id", data.user.id)
+          .single();
+
+      console.log("Admin Profile:", profile);
+      console.log("Profile Error:", profileError?.message);
     }
-  );
+  };
+
+  checkAdminSession();
+}, []);
 
   return (
+
     <div className="mr-admin-page">
 
       <div className="mr-admin-container">
 
-        {/* ==================================
-            HERO SECTION
-        ================================== */}
+        {/* Hero Section */}
 
         <section className="mr-admin-hero">
 
           <div>
 
             <span className="mr-admin-label">
+
               <i className="bi bi-shield-check" />
 
               ADMINISTRATION PORTAL
+
             </span>
 
             <h1>
+
               Admin <span>Dashboard</span>
+
             </h1>
 
             <h4 className="mr-admin-welcome">
+
               Welcome back, {adminName}!
+
             </h4>
 
             <p>
@@ -447,14 +459,15 @@ export default function Admin() {
           </div>
 
           <div className="mr-admin-hero-icon">
+
             <i className="bi bi-shield-lock" />
+
           </div>
 
         </section>
 
-        {/* ==================================
-            DATABASE OVERVIEW HEADING
-        ================================== */}
+
+        {/* Database Overview Heading */}
 
         <div className="mr-db-heading">
 
@@ -474,6 +487,7 @@ export default function Admin() {
             onClick={fetchDashboard}
             disabled={loading}
           >
+
             <i className="bi bi-arrow-clockwise" />
 
             {loading ? "Loading..." : "Refresh Data"}
@@ -482,9 +496,8 @@ export default function Admin() {
 
         </div>
 
-        {/* ==================================
-            DATABASE CONNECTION STATUS
-        ================================== */}
+
+        {/* Connection Status */}
 
         <div className="mr-db-connection">
 
@@ -522,12 +535,9 @@ export default function Admin() {
 
               Last updated:{" "}
 
-              {lastUpdated.toLocaleTimeString(
-                "en-IN",
-                {
-                  timeZone: "Asia/Kolkata",
-                }
-              )}
+              {lastUpdated.toLocaleTimeString("en-IN", {
+                timeZone: "Asia/Kolkata",
+              })}
 
             </small>
 
@@ -535,9 +545,8 @@ export default function Admin() {
 
         </div>
 
-        {/* ==================================
-            ERROR MESSAGE
-        ================================== */}
+
+        {/* Error Message */}
 
         {error && (
 
@@ -554,9 +563,8 @@ export default function Admin() {
 
         )}
 
-        {/* ==================================
-            LIVE DATABASE STATISTICS
-        ================================== */}
+
+        {/* Live Database Statistics */}
 
         <div className="mr-admin-stats mr-db-stats">
 
@@ -598,9 +606,8 @@ export default function Admin() {
 
         </div>
 
-        {/* ==================================
-            TASK COMPLETION PROGRESS
-        ================================== */}
+
+        {/* Task Completion Progress */}
 
         {stats && !loading && (
 
@@ -609,9 +616,11 @@ export default function Admin() {
             <div className="mr-db-progress-heading">
 
               <h3>
+
                 <i className="bi bi-clipboard-check" />
 
                 Task Completion Progress
+
               </h3>
 
               <strong>
@@ -642,34 +651,34 @@ export default function Admin() {
             </div>
 
             <p>
+
               {stats.completed_tasks} of{" "}
+
               {stats.total_tasks} tasks completed.
+
             </p>
 
           </section>
 
         )}
 
-        {/* ==================================
-            ADMIN MODULE STATISTICS
-        ================================== */}
+
+        {/* Existing Module Statistics */}
 
         <div className="mr-admin-stats">
 
           {[
-            [
-              "grid",
-              modules.length,
-              "Total Modules",
-            ],
+
+            ["grid", modules.length, "Total Modules"],
+
             [
               "people",
               modules.filter(
-                (m) =>
-                  m.category === "Recruitment"
+                (m) => m.category === "Recruitment"
               ).length,
               "Dashboard & Recruitment",
             ],
+
             [
               "mortarboard",
               modules.filter(
@@ -678,6 +687,7 @@ export default function Admin() {
               ).length,
               "Intern Management",
             ],
+
           ].map(([icon, number, label]) => (
 
             <div
@@ -705,20 +715,19 @@ export default function Admin() {
 
         </div>
 
-        {/* ==================================
-            SEARCH AND FILTERS
-        ================================== */}
+
+        {/* Search and Filters */}
 
         <div className="mr-admin-toolbar">
-
-          {/* Category Filters */}
 
           <div className="mr-admin-tabs">
 
             {[
+
               "All Modules",
               "Recruitment",
               "Intern Management",
+
             ].map((item) => (
 
               <button
@@ -740,8 +749,6 @@ export default function Admin() {
 
           </div>
 
-          {/* Search Box */}
-
           <div className="mr-admin-search">
 
             <i className="bi bi-search" />
@@ -760,9 +767,8 @@ export default function Admin() {
 
         </div>
 
-        {/* ==================================
-            ALL 13 ADMIN MODULE CARDS
-        ================================== */}
+
+        {/* All 12 Module Cards */}
 
         <div className="mr-admin-grid">
 
@@ -779,8 +785,6 @@ export default function Admin() {
                 key={module.path}
               >
 
-                {/* Card Icon and Number */}
-
                 <div className="mr-admin-card-top">
 
                   <div className="mr-admin-stat-icon">
@@ -793,19 +797,11 @@ export default function Admin() {
 
                 </div>
 
-                {/* Module Category */}
-
                 <small>{module.category}</small>
-
-                {/* Module Title */}
 
                 <h3>{module.title}</h3>
 
-                {/* Module Description */}
-
                 <p>{module.description}</p>
-
-                {/* Module Features */}
 
                 <ul>
 
@@ -822,8 +818,6 @@ export default function Admin() {
                   ))}
 
                 </ul>
-
-                {/* View Details Button */}
 
                 <Link
                   to={`/admin/modules/${module.path}`}
@@ -844,9 +838,8 @@ export default function Admin() {
 
         </div>
 
-        {/* ==================================
-            EMPTY SEARCH RESULT
-        ================================== */}
+
+        {/* Empty Search Result */}
 
         {filteredModules.length === 0 && (
 
@@ -867,5 +860,6 @@ export default function Admin() {
       </div>
 
     </div>
+
   );
 }

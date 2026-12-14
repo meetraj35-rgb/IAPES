@@ -132,37 +132,3 @@
     grid-template-columns: 1fr;
   }
 }
-/* =========================================
-   CONTACT DATABASE MESSAGES
-========================================= */
-
-.nisar-contact .nc-success {
-  padding: 14px 16px;
-
-  background: rgba(34, 197, 94, 0.12);
-  color: #86efac;
-
-  border: 1px solid rgba(34, 197, 94, 0.30);
-  border-radius: 10px;
-
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.nisar-contact .nc-error {
-  padding: 14px 16px;
-
-  background: rgba(239, 68, 68, 0.12);
-  color: #fca5a5;
-
-  border: 1px solid rgba(239, 68, 68, 0.30);
-  border-radius: 10px;
-
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.nisar-contact .nc-form button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}

@@ -440,10 +440,13 @@
     margin-top: 25px;
   }
 
-  /* Hide About image on mobile */
-
   .iap-about-image {
-    display: none;
+    display: block;
+    padding: 8px;
+  }
+
+  .iap-about-image-frame img {
+    height: clamp(220px, 62vw, 340px);
   }
 
   .iap-about-lifecycle {

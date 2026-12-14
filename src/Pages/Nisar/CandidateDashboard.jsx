@@ -1,356 +1,154 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
-
-import supabase from "../../config/supabase";
-
+import CandidateSidebar from "../../Components/CandidateSidebar";
 import "../../Style/Nisar/CandidateDashboard.css";
 
-export default function CandidateDashboard() {
-  const [applications, setApplications] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [loggedIn, setLoggedIn] = useState(false);
-  const [error, setError] = useState("");
-  const [refresh, setRefresh] = useState(0);
+const recentApplications = [
+  { id: "CAND-101", name: "Rahul Sharma", department: "Web Development", date: "01 Dec 2026", status: "Shortlisted" },
+  { id: "CAND-102", name: "Neha Verma", department: "Software Development", date: "02 Dec 2026", status: "Interview Scheduled" },
+  { id: "CAND-103", name: "Amit Singh", department: "Digital Marketing", date: "03 Dec 2026", status: "Applied" },
+  { id: "CAND-104", name: "Sneha Reddy", department: "Web Development", date: "04 Dec 2026", status: "Document Verification" },
+  { id: "CAND-105", name: "Rohan Patel", department: "Software Development", date: "05 Dec 2026", status: "Applied" },
+];
 
-  // ======================================
-  // AUTH SESSION
-  // ======================================
+export default function CandidateDashboard() {
+  const totalApplications = 5;
+  const scheduledInterviews = 2;
+  const shortlistedCandidates = 1;
+  const offerLetters = 0;
 
   useEffect(() => {
-    const { data } = supabase.auth.onAuthStateChange(
-      (event) => {
-        if (
-          event === "SIGNED_IN" ||
-          event === "SIGNED_OUT" ||
-          event === "USER_UPDATED"
-        ) {
-          setApplications([]);
-          setLoading(true);
-          setRefresh((value) => value + 1);
-        }
-      }
-    );
-
-    return () => {
-      data.subscription.unsubscribe();
-    };
+    window.scrollTo(0, 0);
   }, []);
 
-  // ======================================
-  // FETCH CANDIDATE APPLICATIONS
-  // ======================================
-
-  useEffect(() => {
-    let cancelled = false;
-
-    async function fetchApplications() {
-      setLoading(true);
-      setError("");
-
-      try {
-        const {
-          data: authData,
-          error: authError,
-        } = await supabase.auth.getUser();
-
-        if (cancelled) return;
-
-        if (!authData?.user) {
-          setLoggedIn(false);
-          setApplications([]);
-          return;
-        }
-
-        if (authError) throw authError;
-
-        setLoggedIn(true);
-
-        const { data, error } = await supabase.rpc(
-          "get_my_candidate_applications"
-        );
-
-        if (error) throw error;
-
-        if (!cancelled) {
-          setApplications(data || []);
-        }
-      } catch (err) {
-        if (!cancelled) {
-          setApplications([]);
-          setError(
-            err.message || "Unable to load applications."
-          );
-        }
-      } finally {
-        if (!cancelled) {
-          setLoading(false);
-        }
-      }
-    }
-
-    fetchApplications();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [refresh]);
-
-  // ======================================
-  // FORMAT APPLICATION DATE
-  // ======================================
-
-  function formatDate(value) {
-    if (!value) return "Not specified";
-
-    return new Date(value).toLocaleDateString(
-      "en-IN",
-      {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-        timeZone: "Asia/Kolkata",
-      }
-    );
-  }
-
-  const latest = applications[0];
-
-  const stats = [
-    {
-      icon: "file-earmark-text",
-      title: "Applications",
-      value: applications.length,
-    },
-    {
-      icon: "clipboard-check",
-      title: "Latest Status",
-      value: latest?.status || "—",
-    },
-    {
-      icon: "laptop",
-      title: "Internship Domain",
-      value: latest?.domain || "—",
-    },
-    {
-      icon: "calendar-event",
-      title: "Preferred Start Date",
-      value: formatDate(latest?.preferred_start_date),
-    },
-  ];
-
   return (
-    <div className="ncd-page">
+    <section className="cd-page" aria-labelledby="cd-title">
+      <nav className="cd-breadcrumb" aria-label="Breadcrumb">
+        <Link to="/">Home</Link>
+        <i className="bi bi-chevron-right" aria-hidden="true" />
+        <Link to="/candidate-module">Candidate Module</Link>
+        <i className="bi bi-chevron-right" aria-hidden="true" />
+        <span id="cd-title">Candidate Dashboard</span>
+      </nav>
 
-      {/* Hero Section */}
+      <div className="cd-layout">
+        <aside className="cd-sidebar-wrap">
+          <CandidateSidebar />
+        </aside>
 
-      <section className="ncd-hero">
-
-        <div>
-          <span>CANDIDATE PORTAL</span>
-
-          <h1>Candidate Dashboard</h1>
-
-          <p>
-            Track your internship applications
-            and recruitment progress.
-          </p>
-        </div>
-
-        <i className="bi bi-person-vcard" />
-
-      </section>
-
-      {/* Loading */}
-
-      {loading ? (
-        <div className="ncd-empty">
-          <i className="bi bi-arrow-repeat" />
-          <h3>Loading Dashboard...</h3>
-        </div>
-      ) : !loggedIn ? (
-
-        <div className="ncd-empty">
-
-          <i className="bi bi-shield-lock" />
-
-          <h3>Verified Login Required</h3>
-
-          <p>
-            Sign in using the verified email address
-            associated with your application.
-          </p>
-
-          <Link
-            to="/intern-login"
-            className="ncd-button"
-          >
-            Login
-          </Link>
-
-        </div>
-
-      ) : error ? (
-
-        <div className="ncd-error" role="alert">
-
-          <p>{error}</p>
-
-          <button
-            className="ncd-button"
-            onClick={() =>
-              setRefresh((value) => value + 1)
-            }
-          >
-            Try Again
-          </button>
-
-        </div>
-
-      ) : (
-
-        <>
-
-          {/* Statistics */}
-
-          <div className="ncd-stats">
-
-            {stats.map((item) => (
-
-              <article
-                className="ncd-stat-card"
-                key={item.title}
-              >
-
-                <div className="ncd-icon">
-
-                  <i className={`bi bi-${item.icon}`} />
-
-                </div>
-
-                <p>{item.title}</p>
-
-                <h3>{item.value}</h3>
-
-              </article>
-
-            ))}
-
+        <main className="cd-content">
+          <div className="cd-header">
+            <h1>Candidate Dashboard</h1>
+            <p>
+              Welcome back, Rahul Sharma. Here is a quick summary of your
+              internship application.
+            </p>
           </div>
 
-          {/* Applications Panel */}
-
-          <section className="ncd-panel">
-
-            <div className="ncd-toolbar">
-
-              <div>
-
-                <h2>My Applications</h2>
-
-                <p>
-                  Your latest internship application records.
-                </p>
-
+          <div className="cd-stats">
+            <div className="cd-stat-card">
+              <div className="cd-stat-icon">
+                <i className="bi bi-file-earmark-person" aria-hidden="true" />
               </div>
+              <span className="cd-stat-number">{totalApplications}</span>
+              <span className="cd-stat-label">Total Applications</span>
+            </div>
+            <div className="cd-stat-card">
+              <div className="cd-stat-icon">
+                <i className="bi bi-clock" aria-hidden="true" />
+              </div>
+              <span className="cd-stat-number">{scheduledInterviews}</span>
+              <span className="cd-stat-label">Scheduled Interviews</span>
+            </div>
+            <div className="cd-stat-card">
+              <div className="cd-stat-icon">
+                <i className="bi bi-star-fill" aria-hidden="true" />
+              </div>
+              <span className="cd-stat-number">{shortlistedCandidates}</span>
+              <span className="cd-stat-label">Shortlisted Candidates</span>
+            </div>
+            <div className="cd-stat-card">
+              <div className="cd-stat-icon">
+                <i className="bi bi-envelope" aria-hidden="true" />
+              </div>
+              <span className="cd-stat-number">{offerLetters}</span>
+              <span className="cd-stat-label">Offer Letters</span>
+            </div>
+          </div>
 
-              <button
-                type="button"
-                className="ncd-button"
-                onClick={() =>
-                  setRefresh((value) => value + 1)
-                }
-              >
-                <i className="bi bi-arrow-clockwise" />
-                Refresh
-              </button>
-
+          <div className="cd-progress-section">
+            <h2>Recruitment Progress</h2>
+            <div className="cd-progress-item">
+              <span className="cd-progress-label">Application Submitted</span>
+              <span className="cd-progress-value">100%</span>
+            </div>
+            <div className="cd-progress-bar">
+              <div className="cd-progress-fill" style={{ width: "100%" }}></div>
             </div>
 
-            {applications.length === 0 ? (
+            <div className="cd-progress-item">
+              <span className="cd-progress-label">Document Verification</span>
+              <span className="cd-progress-value">80%</span>
+            </div>
+            <div className="cd-progress-bar">
+              <div className="cd-progress-fill" style={{ width: "80%" }}></div>
+            </div>
 
-              <div className="ncd-empty">
+            <div className="cd-progress-item">
+              <span className="cd-progress-label">Interview Scheduled</span>
+              <span className="cd-progress-value">60%</span>
+            </div>
+            <div className="cd-progress-bar">
+              <div className="cd-progress-fill" style={{ width: "60%" }}></div>
+            </div>
 
-                <i className="bi bi-folder2-open" />
+            <div className="cd-progress-item">
+              <span className="cd-progress-label">Offer Letter Issued</span>
+              <span className="cd-progress-value">0%</span>
+            </div>
+            <div className="cd-progress-bar">
+              <div className="cd-progress-fill" style={{ width: "0%" }}></div>
+            </div>
+          </div>
 
-                <h3>No Applications Found</h3>
+          <div className="cd-table-section">
+            <h2>Recent Applications</h2>
+            <table className="table table-bordered cd-table">
+              <thead>
+                <tr>
+                  <th>Candidate ID</th>
+                  <th>Candidate Name</th>
+                  <th>Department</th>
+                  <th>Application Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {recentApplications.map((app) => (
+                  <tr key={app.id}>
+                    <td>{app.id}</td>
+                    <td>{app.name}</td>
+                    <td>{app.department}</td>
+                    <td>{app.date}</td>
+                    <td>
+                      <span className="cd-status-badge">{app.status}</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
-                <p>
-                  Submit an application using your
-                  verified email address.
-                </p>
-
-                <Link
-                  to="/apply-now"
-                  className="ncd-button"
-                >
-                  Apply Now
-                </Link>
-
-              </div>
-
-            ) : (
-
-              <div className="ncd-table-wrap">
-
-                <table className="ncd-table">
-
-                  <thead>
-                    <tr>
-                      <th>Reference</th>
-                      <th>Name</th>
-                      <th>College</th>
-                      <th>Domain</th>
-                      <th>Applied Date</th>
-                      <th>Status</th>
-                    </tr>
-                  </thead>
-
-                  <tbody>
-
-                    {applications.map((item, index) => (
-
-                      <tr
-                        key={`${item.reference}-${index}`}
-                      >
-
-                        <td>{item.reference}</td>
-
-                        <td>{item.name}</td>
-
-                        <td>{item.college}</td>
-
-                        <td>{item.domain}</td>
-
-                        <td>
-                          {formatDate(item.created_at)}
-                        </td>
-
-                        <td>
-
-                          <span className="ncd-status">
-                            {item.status}
-                          </span>
-
-                        </td>
-
-                      </tr>
-
-                    ))}
-
-                  </tbody>
-
-                </table>
-
-              </div>
-
-            )}
-
-          </section>
-
-        </>
-
-      )}
-
-    </div>
+          <Link
+            to="/candidate-module"
+            className="cd-back"
+            aria-label="Back to All Modules"
+          >
+            <i className="bi bi-arrow-left" aria-hidden="true" />
+            Back to All Modules
+          </Link>
+        </main>
+      </div>
+    </section>
   );
 }
