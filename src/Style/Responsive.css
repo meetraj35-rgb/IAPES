@@ -16,7 +16,7 @@
   }
 
   body {
-    background-color: #172630;
+    background-color: #081329;
     background-attachment: scroll;
     background-position: center top;
     background-size: cover;
@@ -996,7 +996,7 @@
   .intern-login-page .intern-login-image {
   
 
-    background-color: #172630 !important;
+    background-color: #081329 !important;
 
     padding: 30px 22px;
 
@@ -1030,7 +1030,7 @@
 
   .mr-home .mr-home-hero {
     
-    background-color: #172630 !important;
+    background-color: #081329 !important;
 
     min-height: auto !important;
     height: auto !important;

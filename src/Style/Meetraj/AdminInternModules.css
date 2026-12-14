@@ -6,7 +6,7 @@
   --mr-muted: var(--iap-muted);
   --mr-accent: var(--iap-mauve);
   --mr-primary: var(--iap-mauve);
-  --mr-glow: rgba(37, 40, 45, 0.05);
+  --mr-glow: rgba(59, 130, 246, 0.10);
   --mr-raised: var(--iap-raised);
 }
 

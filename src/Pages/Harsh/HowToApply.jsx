@@ -7,41 +7,41 @@ const steps = [
   {
     id: "01",
     title: "Submit Application",
-    description: "Fill in your basic details, college information and the internship area you are interested in."
+    description: "Submit your personal, educational and contact details using the official internship application process."
   },
   {
     id: "02",
     title: "Application Review",
-    description: "The team checks your details and confirms whether you can move to the next step."
+    description: "The recruitment team reviews your application and eligibility."
   },
   {
     id: "03",
     title: "Interview Scheduling",
-    description: "If you are shortlisted, you will receive your interview date and time."
+    description: "Eligible candidates may be assigned to an interview batch with a scheduled date and time."
   },
   {
     id: "04",
     title: "Candidate Selection",
-    description: "The team reviews interviews and lets candidates know the result."
+    description: "Candidates are shortlisted based on the organization's selection process."
   },
   {
     id: "05",
     title: "Receive Offer Letter",
-    description: "Selected candidates receive an offer letter with their role, dates and joining details."
+    description: "Selected candidates may receive an official internship offer containing their role, duration and joining details."
   },
   {
     id: "06",
     title: "Join Internship",
-    description: "Accept the offer and join your group to begin learning and working on projects."
+    description: "Accept the internship offer and join your assigned batch to begin your learning journey."
   }
 ];
 
 const documents = [
-  "Personal and contact details",
-  "College and course details",
-  "Your latest resume",
-  "Preferred internship area",
-  "When you are available"
+  "Personal and Contact Details",
+  "College and Course Details",
+  "Updated Resume",
+  "Preferred Internship Domain",
+  "Internship Availability"
 ];
 
 export default function HowToApply() {
@@ -50,29 +50,30 @@ export default function HowToApply() {
 
       {/* Hero */}
       <section className="hsh-wrap hsh-center-hero">
-        <div className="hsh-apply-hero-copy">
-          <span className="hsh-eyebrow">START YOUR JOURNEY</span>
-          <h1>How to <span>Apply</span></h1>
-          <p>
-            See what happens after you apply, what to keep ready, and how to get started.
-          </p>
-          <div className="hsh-actions">
-            <a href="#application-steps" className="hsh-btn">
-              View Application Steps
-            </a>
-            <Link to="/contact" className="hsh-btn hsh-btn-outline">
-              Contact Us
-            </Link>
-          </div>
-        </div>
+        <span className="hsh-eyebrow">
+          START YOUR JOURNEY
+        </span>
 
-        <figure className="hsh-apply-hero-photo">
-          <img
-            src={`${process.env.PUBLIC_URL}/images/2.png`}
-            alt="Interns learning together during a project presentation"
-          />
-          <figcaption>One clear step at a time, from applying to joining your internship.</figcaption>
-        </figure>
+        <h1>How to <span>Apply</span></h1>
+
+        <p>
+          Follow the internship recruitment process,
+          from submitting your application to joining
+          your assigned internship batch.
+        </p>
+
+        <div className="hsh-actions">
+          <a href="#application-steps" className="hsh-btn">
+            View Application Steps
+          </a>
+
+          <Link
+            to="/contact"
+            className="hsh-btn hsh-btn-outline"
+          >
+            Contact Us
+          </Link>
+        </div>
       </section>
 
       {/* Application Process */}
@@ -83,9 +84,11 @@ export default function HowToApply() {
       >
         <div>
           <div className="hsh-heading hsh-heading-left">
-            <span className="hsh-eyebrow">WHAT HAPPENS AFTER YOU APPLY</span>
+            <span className="hsh-eyebrow">
+              RECRUITMENT PROCESS
+            </span>
 
-            <h2>What happens next</h2>
+            <h2>Six steps to get started</h2>
           </div>
 
           <ol className="hsh-timeline">
@@ -115,7 +118,7 @@ export default function HowToApply() {
           <h2>Documents Checklist</h2>
 
           <p>
-            Keep these details nearby. You can ask the team if you are unsure about anything.
+            Keep these suggested details ready before applying.
           </p>
 
           <ul>
@@ -125,7 +128,8 @@ export default function HowToApply() {
           </ul>
 
           <p className="hsh-apply-note">
-            The team will confirm the required documents and important dates with you.
+            Confirm eligibility, required documents and
+            application deadlines with the organization.
           </p>
 
           <Link to="/contact" className="hsh-btn">

@@ -44,7 +44,7 @@
 
 .iap-menu-toggle:hover {
   background: rgb(255 255 255 / 10%);
-  color: #e6c3a8;
+  color: #3b82f6;
 }
 
 
@@ -86,7 +86,7 @@
 }
 
 .iap-nav-link:hover {
-  color: #e6c3a8;
+  color: #3b82f6;
   background: rgb(255 255 255 / 8%);
 }
 
@@ -122,7 +122,7 @@
 
 .iap-login-button:hover {
   background: rgb(255 255 255 / 10%);
-  border-color: #e6c3a8;
+  border-color: #3b82f6;
 }
 
 
@@ -155,7 +155,7 @@
 
 .iap-login-dropdown a:hover {
   background: rgb(255 255 255 / 10%);
-  color: #e6c3a8;
+  color: #3b82f6;
 }
 
 
@@ -241,7 +241,7 @@
 }
 
 .iap-sidebar-close:hover {
-  color: #e6c3a8;
+  color: #3b82f6;
 }
 
 
@@ -252,7 +252,7 @@
 }
 
 .iap-sidebar-label {
-  color: #e6c3a8;
+  color: #3b82f6;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 2px;
@@ -285,7 +285,7 @@
 }
 
 .iap-sidebar-button i {
-  color: #e6c3a8;
+  color: #3b82f6;
 }
 
 .iap-sidebar-button:hover {
@@ -313,7 +313,7 @@
 }
 
 .iap-sidebar-submenu a i {
-  color: #e6c3a8;
+  color: #3b82f6;
 }
 
 .iap-sidebar-submenu a:hover,
@@ -329,7 +329,7 @@
 .iap-new-header button:focus-visible,
 .iap-nav-sidebar a:focus-visible,
 .iap-nav-sidebar button:focus-visible {
-  outline: 2px solid #e6c3a8;
+  outline: 2px solid #3b82f6;
   outline-offset: 3px;
 }
 
@@ -675,12 +675,12 @@ body {
 }
 
 .iap-profile-icon:hover {
-  color: #e6c3a8;
+  color: #3b82f6;
   transform: scale(1.08);
 }
 
 .iap-profile-icon:focus-visible {
-  outline: 2px solid #e6c3a8;
+  outline: 2px solid #3b82f6;
   outline-offset: 4px;
 }
 
@@ -698,7 +698,7 @@ body {
 
   padding: 12px;
 
-  background: #192830;
+  background: #0d1931;
 
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 15px;
@@ -726,7 +726,7 @@ body {
 
 .iap-profile-details > i {
   font-size: 55px;
-  color: #e6c3a8;
+  color: #3b82f6;
   line-height: 1;
 }
 
@@ -915,7 +915,7 @@ body {
 }
 
 .iap-profile-icon:focus-visible {
-  outline: 2px solid #e6c3a8;
+  outline: 2px solid #3b82f6;
   outline-offset: 4px;
 }
 
@@ -974,7 +974,7 @@ body {
 
   padding: 12px;
 
-  background: var(--iap-card, #192830);
+  background: var(--iap-card, #0d1931);
 
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 16px;

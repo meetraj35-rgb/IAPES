@@ -1,181 +1,276 @@
-/* ==========================
-   GALLERY PAGE
-========================== */
+/* ==========================================
+   IAPES GALLERY
+   ORIGINAL DARK GLASSMORPHISM THEME
+========================================== */
 
 .iapes-gallery {
+  --ig-primary: #3b82f6;
+  --ig-text: #f5f6f6;
+  --ig-muted: #d1d9dd;
+  --ig-card: rgba(17, 29, 54, 0.92);
+  --ig-border: rgba(232, 240, 242, 0.22);
+
+  width: 100%;
+  min-height: 80vh;
+  padding: 35px 24px 60px;
+
   background: transparent;
-  min-height: 100vh;
-  padding: 55px 20px;
-  color: var(--iap-text, #ffffff);
+  color: var(--ig-text);
+}
+
+.iapes-gallery * {
+  box-sizing: border-box;
 }
 
 .ig-container {
-  max-width: 1200px;
-  margin: 0 auto;
+  width: 100%;
+  max-width: 1500px;
+  margin: auto;
 }
 
-/* ==========================
+/* ==========================================
    GALLERY HEADING
-========================== */
+========================================== */
 
 .ig-heading {
-  text-align: center;
-  margin-bottom: 35px;
+  padding: 30px;
+  margin-bottom: 24px;
+
+  background: var(--ig-card);
+
+  border: 1px solid var(--ig-border);
+  border-radius: 22px;
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 .ig-badge {
   display: inline-block;
-  background: rgba(227, 197, 170, 0.15);
-  color: #e3c5aa;
 
-  border: 1px solid rgba(227, 197, 170, 0.35);
-  border-radius: 30px;
+  color: var(--ig-primary);
 
-  padding: 8px 18px;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
 
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
+  margin-bottom: 12px;
 }
 
 .ig-heading h1 {
-  font-size: clamp(28px, 4vw, 40px);
+  color: #ffffff !important;
+
+  font-size: clamp(28px, 4vw, 42px);
   font-weight: 800;
-  margin: 18px 0 12px;
-  color: #ffffff;
-  text-shadow: 0 3px 15px rgba(0, 0, 0, 0.5);
+
+  margin: 0 0 12px;
 }
 
 .ig-heading p {
-  color: #d1d9dd;
-  font-size: 16px;
+  color: var(--ig-muted) !important;
+
+  font-size: 15px;
   line-height: 1.7;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+
+  margin: 0;
 }
 
-/* ==========================
-   FILTER BUTTONS
-========================== */
+/* ==========================================
+   DATABASE TOOLBAR
+========================================== */
+
+.ig-database-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 15px;
+  padding: 20px 24px;
+  margin-bottom: 24px;
+
+  background: var(--ig-card);
+
+  border: 1px solid var(--ig-border);
+  border-radius: 18px;
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.ig-database-toolbar strong {
+  display: block;
+
+  color: var(--ig-text);
+  font-size: 23px;
+}
+
+.ig-database-toolbar small {
+  display: block;
+
+  color: var(--ig-muted);
+  font-size: 13px;
+
+  margin-top: 6px;
+}
+
+.ig-refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+  padding: 12px 18px;
+
+  background: var(--ig-primary);
+  color: #f8fafc;
+
+  border: 1px solid var(--ig-primary);
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.ig-refresh-btn:hover {
+  background: #f6dfca;
+}
+
+.ig-refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   CATEGORY FILTER BUTTONS
+========================================== */
 
 .ig-filters {
   display: flex;
-  justify-content: center;
+  align-items: center;
   flex-wrap: wrap;
+
   gap: 12px;
-  margin-bottom: 35px;
+  margin: 24px 0;
 }
 
-.ig-filters button {
-  padding: 11px 22px;
+.iapes-gallery .ig-filters button {
+  padding: 10px 22px;
 
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(17, 29, 54, 0.92);
+  color: #ffffff;
+
+  border: 1px solid var(--ig-border);
   border-radius: 30px;
 
-  background: rgba(255, 255, 255, 0.10);
-  color: #ffffff;
-
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.ig-filters button:hover {
-  background: rgba(227, 197, 170, 0.25);
-  border-color: #e3c5aa;
-  color: #ffffff;
-}
-
-.ig-filters button.active {
-  background: #e3c5aa;
-  border-color: #e3c5aa;
-  color: #202c33;
+  font-size: 14px;
   font-weight: 600;
 
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+
+  backdrop-filter: blur(16px);
+
+  transition: 0.25s ease;
 }
 
-/* ==========================
-   GALLERY GRID
-========================== */
+.iapes-gallery .ig-filters button.active,
+.iapes-gallery .ig-filters button:hover {
+  background: var(--ig-primary);
+  color: #f8fafc;
+
+  border-color: var(--ig-primary);
+}
+
+/* ==========================================
+   GALLERY GRID - FOUR COLUMNS
+========================================== */
 
 .ig-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 22px;
+  width: 100%;
 }
 
-/* ==========================
-   GLASS GALLERY CARD
-========================== */
+/* ==========================================
+   GALLERY CARDS
+========================================== */
 
-.ig-card {
-  display: block;
+.iapes-gallery .ig-card {
+  display: flex;
+  flex-direction: column;
+
   width: 100%;
-  text-align: left;
+  min-width: 0;
 
-  font: inherit;
-  color: #ffffff;
-
-  background: rgba(28, 42, 51, 0.45);
-
-  backdrop-filter: blur(var(--iap-blur, 18px));
-  -webkit-backdrop-filter: blur(var(--iap-blur, 18px));
-
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 20px;
-
-  overflow: hidden;
   padding: 0;
 
+  background: var(--ig-card);
+  color: var(--ig-text);
+
+  border: 1px solid var(--ig-border);
+  border-radius: 18px;
+
+  overflow: hidden;
+  text-align: left;
+
   cursor: pointer;
-  transition: all 0.3s ease;
 
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+
+  transition: 0.3s ease;
 }
 
-.ig-card:hover {
-  transform: translateY(-6px);
+.iapes-gallery .ig-card:hover {
+  transform: translateY(-5px);
 
-  background: rgba(28, 42, 51, 0.65);
-  border-color: #e3c5aa;
+  border-color: var(--ig-primary);
 
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
 }
 
-/* ==========================
-   GALLERY IMAGES
-========================== */
+/* ==========================================
+   IMAGE SIZE
+========================================== */
 
 .ig-image-box {
   position: relative;
+
   width: 100%;
-  height: 220px;
+  aspect-ratio: 4 / 3;
+
   overflow: hidden;
+
+  background: #1c2a33;
 }
 
-.ig-image-box img {
+.iapes-gallery .ig-image-box img {
+  display: block;
+
   width: 100%;
   height: 100%;
-  display: block;
 
   object-fit: cover;
   object-position: center;
 
-  transition: transform 0.5s ease;
+  transition: transform 0.4s ease;
 }
 
-.ig-card:hover img {
-  transform: scale(1.06);
+.ig-card:hover .ig-image-box img {
+  transform: scale(1.05);
 }
 
-/* ==========================
-   PHOTO HOVER OVERLAY
-========================== */
+/* ==========================================
+   IMAGE HOVER OVERLAY
+========================================== */
 
 .ig-overlay {
   position: absolute;
@@ -188,10 +283,11 @@
   background: rgba(0, 0, 0, 0.45);
   color: #ffffff;
 
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 700;
 
   opacity: 0;
+
   transition: opacity 0.3s ease;
 }
 
@@ -200,110 +296,110 @@
   opacity: 1;
 }
 
-/* ==========================
+/* ==========================================
    CARD CONTENT
-========================== */
+========================================== */
 
 .ig-card-content {
-  padding: 20px;
-  background: transparent;
-}
+  flex: 1;
+  width: 100%;
+  padding: 18px;
 
-/* Category Badge */
+  overflow-wrap: anywhere;
+}
 
 .ig-card-content span {
   display: inline-block;
 
-  background: rgba(227, 197, 170, 0.18);
-  color: #e3c5aa;
+  padding: 6px 12px;
+  margin-bottom: 12px;
 
-  border: 1px solid rgba(227, 197, 170, 0.25);
+  background: rgba(59, 130, 246, 0.15);
+  color: var(--ig-primary);
+
+  border: 1px solid rgba(59, 130, 246, 0.3);
   border-radius: 20px;
 
-  padding: 5px 12px;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
 }
-
-/* Card Title */
 
 .ig-card-content h3 {
+  color: #ffffff !important;
+
   font-size: 18px;
   font-weight: 700;
-  margin: 12px 0 6px;
-  color: #ffffff;
+  line-height: 1.5;
+
+  margin: 0 0 8px;
 }
 
-/* Card Description */
-
 .ig-card-content p {
-  font-size: 13px;
-  color: #d1d9dd;
+  color: var(--ig-muted) !important;
+
+  font-size: 12px;
   margin: 0;
 }
 
-/* Disclaimer */
-
-.ig-disclaimer {
-  text-align: center;
-  color: #d1d9dd;
-  font-size: 12px;
-  margin-top: 30px;
-}
-
-/* ==========================
-   FULL SCREEN IMAGE POPUP
-========================== */
+/* ==========================================
+   IMAGE PREVIEW MODAL
+========================================== */
 
 .ig-modal {
   position: fixed;
   inset: 0;
-
-  background: rgba(0, 0, 0, 0.85);
-
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-
   z-index: 99999;
 
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
 
-  padding: 30px;
+  padding: 24px;
+
+  background: rgba(5, 12, 18, 0.92);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .ig-modal-content {
+  width: fit-content;
+  max-width: 90vw;
+  max-height: 90vh;
+
+  padding: 16px;
+
+  background: #1c2a33;
+
+  border: 1px solid var(--ig-border);
+  border-radius: 18px;
+
+  overflow-y: auto;
   text-align: center;
-
-  background: rgba(255, 255, 255, 0.08);
-
-  border: 1px solid rgba(255, 255, 255, 0.20);
-  border-radius: 24px;
-
-  padding: 15px;
-
-  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.45);
 }
 
 .ig-modal-content img {
   display: block;
 
-  max-width: 85vw;
+  max-width: 100%;
   max-height: 75vh;
 
+  width: auto;
+  height: auto;
+
   object-fit: contain;
-  border-radius: 15px;
+
+  margin: auto;
+
+  border-radius: 12px;
 }
 
 .ig-modal-content h3 {
   color: #ffffff;
-  margin: 15px 0 5px;
-  font-size: 20px;
-  font-weight: 600;
-}
 
-/* Close Button */
+  font-size: 19px;
+  margin: 15px 0 5px;
+}
 
 .ig-close {
   position: absolute;
@@ -313,126 +409,145 @@
   width: 48px;
   height: 48px;
 
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  display: grid;
+  place-items: center;
 
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
+  background: #3b82f6;
+  color: #f8fafc;
 
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: none;
   border-radius: 50%;
 
-  backdrop-filter: blur(15px);
+  font-size: 30px;
+  line-height: 1;
 
-  font-size: 32px;
   cursor: pointer;
-
-  transition: all 0.25s ease;
+  z-index: 1;
 }
 
 .ig-close:hover {
-  background: #e3c5aa;
-  color: #202c33;
+  background: #f6dfca;
 }
 
-/* ==========================
-   KEYBOARD FOCUS
-========================== */
+/* ==========================================
+   EMPTY AND ERROR STATES
+========================================== */
 
-.ig-card:focus-visible,
-.ig-filters button:focus-visible,
-.ig-close:focus-visible {
-  outline: 2px solid #e3c5aa;
-  outline-offset: 4px;
+.ig-database-error {
+  padding: 18px;
+  margin: 20px 0;
+
+  background: rgba(239, 68, 68, 0.12);
+  color: #fca5a5;
+
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 12px;
 }
 
-/* ==========================
+.ig-database-empty {
+  padding: 50px 20px;
+
+  background: var(--ig-card);
+
+  border: 1px solid var(--ig-border);
+  border-radius: 18px;
+
+  text-align: center;
+}
+
+.ig-database-empty i {
+  color: var(--ig-primary);
+  font-size: 45px;
+}
+
+.ig-database-empty h3 {
+  color: var(--ig-text);
+  margin: 15px 0 10px;
+}
+
+.ig-database-empty p {
+  color: var(--ig-muted);
+}
+
+.ig-disclaimer {
+  color: var(--ig-muted);
+
+  font-size: 13px;
+  text-align: center;
+
+  margin: 30px 0 0;
+}
+
+/* ==========================================
    RESPONSIVE DESIGN
-========================== */
+========================================== */
 
-@media (max-width: 1050px) {
-
+@media (max-width: 1200px) {
   .ig-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
   }
-
 }
 
-@media (max-width: 768px) {
-
-  .iapes-gallery {
-    padding: 35px 18px;
-  }
-
+@media (max-width: 992px) {
   .ig-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-  }
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
 
-  .ig-image-box {
-    height: 200px;
+    gap: 16px;
   }
-
-  .ig-card-content {
-    padding: 16px;
-  }
-
-  .ig-filters {
-    gap: 8px;
-  }
-
-  .ig-filters button {
-    padding: 9px 16px;
-    font-size: 13px;
-  }
-
 }
 
-@media (max-width: 480px) {
-
+@media (max-width: 576px) {
   .iapes-gallery {
-    padding: 30px 15px;
+    padding: 15px 12px 35px;
+  }
+
+  .ig-heading {
+    padding: 22px;
   }
 
   .ig-grid {
     grid-template-columns: 1fr;
   }
 
-  .ig-image-box {
-    height: 250px;
+  .ig-filters {
+    gap: 8px;
+  }
+
+  .iapes-gallery .ig-filters button {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+
+  .ig-database-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ig-refresh-btn {
+    width: 100%;
   }
 
   .ig-modal {
-    padding: 15px;
+    padding: 12px;
   }
 
   .ig-modal-content {
     padding: 10px;
   }
-
-  .ig-modal-content img {
-    max-width: 80vw;
-    max-height: 70vh;
-  }
-
-  .ig-heading p {
-    font-size: 14px;
-  }
-
-  .ig-close {
-    top: 15px;
-    right: 15px;
-  }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ig-card,
-  .ig-card img,
-  .ig-overlay,
-  .ig-filters button,
-  .ig-close {
-    transition: none;
+  .iapes-gallery * {
+    transition: none !important;
+  }
+
+  .ig-card:hover {
+    transform: none;
+  }
+
+  .ig-card:hover .ig-image-box img {
+    transform: none;
   }
 }

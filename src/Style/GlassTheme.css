@@ -37,7 +37,7 @@
 }
 
 .mr-header .mr-login-menu {
-  background: #35444c;
+  background: #14243f;
   border-color: var(--iap-border);
   border-radius: 16px;
 }
@@ -151,8 +151,8 @@
 .mr-intern-sidebar {
   background: linear-gradient(
     155deg,
-    rgba(100, 113, 116, 0.36),
-    rgba(26, 39, 49, 0.78)
+    rgba(25, 43, 75, 0.78),
+    rgba(9, 19, 40, 0.94)
   );
 
   border: 1px solid var(--iap-border);
@@ -208,7 +208,7 @@
 }
 
 .app-main select option {
-  background: #263742;
+  background: #0b1730;
   color: var(--iap-text);
 }
 
@@ -329,9 +329,9 @@
 .nisar-gallery .ng-filters button.active,
 .nisar-gallery .ng-filters button[aria-pressed="true"],
 .nisar-gallery .ng-filters button:hover {
-  background: #e3c5aa !important;
-  color: #202c33 !important;
-  border-color: #e3c5aa;
+  background: #3b82f6 !important;
+  color: #f8fafc !important;
+  border-color: #3b82f6;
 }
 
 /* Gallery Cards */
@@ -360,7 +360,7 @@
 
   background: rgba(28, 42, 51, 0.65) !important;
 
-  border-color: #e3c5aa;
+  border-color: #3b82f6;
 
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.30);
 }
@@ -384,8 +384,8 @@
 
 .nisar-gallery .badge,
 .nisar-gallery .ng-badge {
-  background: #e3c5aa !important;
-  color: #202c33 !important;
+  background: #3b82f6 !important;
+  color: #f8fafc !important;
 
   border: none;
   border-radius: 20px;

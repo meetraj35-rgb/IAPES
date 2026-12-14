@@ -9,49 +9,49 @@ const questions = [
     id: 1,
     category: "General",
     question: "What is IAPES?",
-    answer: "IAPES keeps internship steps together in one place—from applying and learning to finishing and getting a certificate."
+    answer: "IAPES stands for Internship Administration & Performance Evaluation System. It manages internship activities from recruitment to certification."
   },
   {
     id: 2,
     category: "Application",
     question: "How can I apply for an internship?",
-    answer: "Open the How to Apply page for a simple guide, then contact the team for the official application link."
+    answer: "Visit the How to Apply page to understand the application process and contact the organization for the official application link."
   },
   {
     id: 3,
     category: "Application",
     question: "What happens after an interview?",
-    answer: "If you are selected, the team will share an offer letter with your role and joining details."
+    answer: "Selected candidates may receive an internship offer letter after completing the selection process."
   },
   {
     id: 4,
     category: "Internship",
     question: "How is attendance managed?",
-    answer: "Your attendance page shows the days you were present, away, late or working from home."
+    answer: "The Attendance Hub maintains attendance records including Present, Absent, Leave, Late and Work From Home."
   },
   {
     id: 5,
     category: "Internship",
     question: "What is a daily logbook?",
-    answer: "It is a daily note of what you worked on and what you learned."
+    answer: "A daily logbook records the work, learning and activities completed by an intern every day."
   },
   {
     id: 6,
     category: "Internship",
     question: "How are internship tasks evaluated?",
-    answer: "Your team shares tasks with you, and reviews your work with feedback."
+    answer: "Administrators assign tasks and review intern submissions through the Tasks & Evaluation Hub."
   },
   {
     id: 7,
     category: "Internship",
     question: "How are project teams created?",
-    answer: "The team groups interns together and assigns someone to guide the project."
+    answer: "Administrators create project teams, assign interns and allocate mentors according to project requirements."
   },
   {
     id: 8,
     category: "Certificates",
     question: "How can I receive my internship certificate?",
-    answer: "The organization gives a certificate after you finish the required internship work."
+    answer: "Internship completion certificates are issued by the organization after applicable completion requirements are met."
   }
 ];
 

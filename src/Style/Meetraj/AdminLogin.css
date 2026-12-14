@@ -1,7 +1,7 @@
 .admin-login-page {
   background: radial-gradient(
     ellipse at 50% 10%,
-    rgba(37, 40, 45, 0.05) 0%,
+    rgba(59, 130, 246, 0.10) 0%,
     transparent 55%
   ), var(--iap-bg);
 }
@@ -29,7 +29,7 @@
   place-items: center;
   border: 1px solid var(--iap-button);
   border-radius: 25px;
-  background: rgba(37, 40, 45, 0.05);
+  background: rgba(59, 130, 246, 0.10);
   color: var(--iap-button);
   font-size: 40px;
   box-shadow: 0 0 35px rgba(0, 0, 0, 0.08);

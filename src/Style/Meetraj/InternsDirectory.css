@@ -5,13 +5,13 @@
 
 .idg-page,
 .idg-dialog {
-  --idg-bg: #172630;
-  --idg-card: rgba(28, 42, 51, 0.72);
+  --idg-bg: #081329;
+  --idg-card: rgba(17, 29, 54, 0.92);
   --idg-raised: rgba(255, 255, 255, 0.08);
   --idg-border: rgba(232, 240, 242, 0.22);
   --idg-text: #f5f6f6;
   --idg-muted: #d1d9dd;
-  --idg-primary: #e3c5aa;
+  --idg-primary: #3b82f6;
   --idg-hover: #f6dfca;
   --idg-shadow: 0 10px 32px rgba(0, 0, 0, 0.22);
 
@@ -71,8 +71,8 @@
 
   background: linear-gradient(
     145deg,
-    rgba(100, 113, 116, 0.36),
-    rgba(26, 39, 49, 0.78)
+    rgba(25, 43, 75, 0.78),
+    rgba(9, 19, 40, 0.94)
   );
 
   border: 1px solid var(--idg-border);
@@ -92,7 +92,7 @@
   place-items: center;
   flex-shrink: 0;
 
-  background: rgba(227, 197, 170, 0.12);
+  background: rgba(59, 130, 246, 0.12);
   color: var(--idg-primary);
 
   border: 1px solid var(--idg-border);
@@ -150,13 +150,13 @@
 
 .idg-btn {
   background: var(--idg-primary);
-  color: #202c33;
+  color: #f8fafc;
   border: 1px solid var(--idg-primary);
 }
 
 .idg-btn:hover:not(:disabled) {
   background: var(--idg-hover);
-  color: #202c33;
+  color: #f8fafc;
 }
 
 .idg-cancel {
@@ -347,7 +347,7 @@
   min-height: 45px;
   padding: 10px 15px;
 
-  background: #263742;
+  background: #0b1730;
   color: var(--idg-text);
 
   border: 1px solid var(--idg-border);
@@ -357,7 +357,7 @@
 }
 
 .idg-filter option {
-  background: #263742;
+  background: #0b1730;
   color: #ffffff;
 }
 
@@ -380,7 +380,7 @@
   border-radius: 14px;
 
   scrollbar-width: thin;
-  scrollbar-color: #64747d #263742;
+  scrollbar-color: #a5b5cf #0b1730;
 }
 
 .idg-table {
@@ -391,7 +391,7 @@
 }
 
 .idg-table thead {
-  background: rgba(227, 197, 170, 0.10);
+  background: rgba(59, 130, 246, 0.10);
 }
 
 .idg-table th {
@@ -422,7 +422,7 @@
 }
 
 .idg-table tbody tr:hover {
-  background: rgba(227, 197, 170, 0.06);
+  background: rgba(59, 130, 246, 0.06);
 }
 
 .idg-table tbody tr:last-child td {
@@ -453,10 +453,10 @@
   place-items: center;
   flex-shrink: 0;
 
-  background: rgba(227, 197, 170, 0.13);
+  background: rgba(59, 130, 246, 0.13);
   color: var(--idg-primary);
 
-  border: 1px solid rgba(227, 197, 170, 0.35);
+  border: 1px solid rgba(59, 130, 246, 0.35);
   border-radius: 13px;
 
   font-size: 18px;
@@ -514,10 +514,10 @@
 
   padding: 0;
 
-  background: rgba(227, 197, 170, 0.13);
+  background: rgba(59, 130, 246, 0.13);
   color: var(--idg-primary);
 
-  border: 1px solid rgba(227, 197, 170, 0.35);
+  border: 1px solid rgba(59, 130, 246, 0.35);
   border-radius: 11px;
 
   font-size: 18px;
@@ -533,7 +533,7 @@
 
 .idg-view-btn:hover:not(:disabled) {
   background: var(--idg-primary);
-  color: #202c33;
+  color: #f8fafc;
 }
 
 /* =========================================
@@ -552,16 +552,16 @@
   padding: 0;
   overflow: auto;
 
-  background: #263742;
+  background: #0b1730;
   color: var(--idg-text);
 
-  border: 1px solid rgba(227, 197, 170, 0.35);
+  border: 1px solid rgba(59, 130, 246, 0.35);
   border-radius: 24px;
 
   box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6);
 
   scrollbar-width: thin;
-  scrollbar-color: #64747d #263742;
+  scrollbar-color: #a5b5cf #0b1730;
 }
 
 .idg-dialog[open] {
@@ -605,7 +605,7 @@
 
   padding: 24px 28px;
 
-  background: #263742;
+  background: #0b1730;
   border-bottom: 1px solid var(--idg-border);
 }
 
@@ -672,10 +672,10 @@
   place-items: center;
   flex-shrink: 0;
 
-  background: rgba(227, 197, 170, 0.16);
+  background: rgba(59, 130, 246, 0.16);
   color: var(--idg-primary);
 
-  border: 1px solid rgba(227, 197, 170, 0.35);
+  border: 1px solid rgba(59, 130, 246, 0.35);
   border-radius: 22px;
 
   font-size: 34px;
@@ -746,11 +746,11 @@
 
 .idg-field select {
   cursor: pointer;
-  background: #35444c;
+  background: #14243f;
 }
 
 .idg-field select option {
-  background: #263742;
+  background: #0b1730;
   color: #ffffff;
 }
 
@@ -767,9 +767,9 @@
   margin-top: 28px;
   padding: 22px;
 
-  background: rgba(227, 197, 170, 0.07);
+  background: rgba(59, 130, 246, 0.07);
 
-  border: 1px solid rgba(227, 197, 170, 0.30);
+  border: 1px solid rgba(59, 130, 246, 0.30);
   border-radius: 16px;
 }
 
@@ -796,7 +796,7 @@
 
   padding: 20px 28px;
 
-  background: #263742;
+  background: #0b1730;
 
   border-top: 1px solid var(--idg-border);
 }

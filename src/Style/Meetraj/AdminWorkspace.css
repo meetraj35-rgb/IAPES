@@ -486,7 +486,7 @@
   background: #FFFFFF;
   border: 5px double #354953;
   text-align: center;
-  color: #202c33;
+  color: #f8fafc;
 }
 
 .am-document > small {
@@ -606,7 +606,7 @@
 
 .adw-layout {
   --adw-card: rgb(0 0 0 / 72%);
-  --adw-accent: #e6c3a8;
+  --adw-accent: #3b82f6;
   --adw-text: #ffffff;
   --adw-muted: #cbd5e1;
   --adw-border: rgb(255 255 255 / 18%);
@@ -963,7 +963,7 @@
   width: 100%;
   padding: 18px 12px;
 
-  background: var(--iap-card, #192830);
+  background: var(--iap-card, #0d1931);
   backdrop-filter: blur(12px);
 
   border: 1px solid rgb(255 255 255 / 18%);
@@ -1000,7 +1000,7 @@
   background: rgb(255 255 255 / 10%);
   border-radius: 12px;
 
-  color: #e6c3a8;
+  color: #3b82f6;
   font-size: 25px;
   flex-shrink: 0;
 }
@@ -1027,7 +1027,7 @@
 }
 
 .adw-menu-label {
-  color: #e6c3a8;
+  color: #3b82f6;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.5px;
@@ -1057,7 +1057,7 @@
 
 .adw-sidebar-link i,
 .adw-back-link i {
-  color: #e6c3a8;
+  color: #3b82f6;
   font-size: 18px;
   flex-shrink: 0;
 }
@@ -1071,7 +1071,7 @@
 
 .adw-navigation .adw-back-link {
   border-color: rgb(255 255 255 / 18%);
-  color: #e6c3a8 !important;
+  color: #3b82f6 !important;
 }
 
 /* Hover and Active */
@@ -1085,7 +1085,7 @@
 .adw-navigation .adw-sidebar-link.active {
   background: rgb(255 255 255 / 15%);
   border-color: rgb(255 255 255 / 18%);
-  color: #e6c3a8 !important;
+  color: #3b82f6 !important;
 }
 
 /* Right Side Full Width */
@@ -1656,8 +1656,8 @@
 .idr-page .am-hero {
   background: linear-gradient(
     145deg,
-    rgba(100, 113, 116, 0.36),
-    rgba(26, 39, 49, 0.78)
+    rgba(25, 43, 75, 0.78),
+    rgba(9, 19, 40, 0.94)
   ) !important;
 
   border: 1px solid var(--iap-border);
@@ -1716,7 +1716,7 @@
 }
 
 .idr-filter option {
-  background: #263742;
+  background: #0b1730;
   color: #ffffff;
 }
 
@@ -1844,7 +1844,7 @@
 }
 
 .idr-table tbody tr:hover {
-  background: rgba(227, 197, 170, 0.08);
+  background: rgba(59, 130, 246, 0.08);
 }
 
 /* Intern Avatar */
@@ -1869,10 +1869,10 @@
   place-items: center;
   flex-shrink: 0;
 
-  background: rgba(227, 197, 170, 0.14);
+  background: rgba(59, 130, 246, 0.14);
   color: var(--iap-primary);
 
-  border: 1px solid rgba(227, 197, 170, 0.35);
+  border: 1px solid rgba(59, 130, 246, 0.35);
   border-radius: 12px;
 
   font-size: 18px;
@@ -1932,7 +1932,7 @@
 }
 
 .idr-page .am-field select option {
-  background: #263742;
+  background: #0b1730;
   color: #ffffff;
 }
 
@@ -1968,10 +1968,10 @@
   display: inline-grid;
   place-items: center;
 
-  background: rgba(227, 197, 170, 0.14);
+  background: rgba(59, 130, 246, 0.14);
   color: var(--iap-primary);
 
-  border: 1px solid rgba(227, 197, 170, 0.30);
+  border: 1px solid rgba(59, 130, 246, 0.30);
   border-radius: 10px;
 
   transition: 0.25s ease;

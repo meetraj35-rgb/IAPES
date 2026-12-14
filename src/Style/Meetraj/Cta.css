@@ -14,7 +14,7 @@
   text-align: center;
   background: radial-gradient(
     ellipse at 50% 0%,
-    rgba(37, 40, 45, 0.05),
+    rgba(59, 130, 246, 0.10),
     transparent 75%
   ), var(--iap-surface);
 }
@@ -124,7 +124,7 @@
 @media screen and (max-width: 768px) {
 
   .mr-cta-container {
-    background-color: #172630 !important;
+    background-color: #081329 !important;
     background-size: unset;
     backdrop-filter: none;
   }

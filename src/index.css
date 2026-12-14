@@ -1,37 +1,37 @@
 :root {
   color-scheme: dark;
 
-  --iap-bg: transparent;
-  --iap-card: rgba(28, 42, 51, 0.72);
-  --iap-surface: rgba(35, 48, 56, 0.76);
-  --iap-raised: rgba(224, 231, 233, 0.12);
+  --iap-bg: #081329;
+  --iap-card: rgba(17, 29, 54, 0.94);
+  --iap-surface: rgba(19, 32, 58, 0.96);
+  --iap-raised: rgba(38, 56, 91, 0.58);
 
-  --iap-text: #f5f6f6;
-  --iap-muted: #d1d9dd;
-  --iap-border: rgba(232, 240, 242, 0.22);
-  --iap-control-border: rgba(232, 240, 242, 0.46);
+  --iap-text: #f4f7ff;
+  --iap-muted: #a5b5cf;
+  --iap-border: rgba(132, 160, 210, 0.22);
+  --iap-control-border: rgba(96, 165, 250, 0.52);
 
-  --iap-primary: #e3c5aa;
-  --iap-primary-hover: #f6dfca;
-  --iap-navbar: rgba(34, 46, 53, 0.76);
+  --iap-primary: #3b82f6;
+  --iap-primary-hover: #60a5fa;
+  --iap-navbar: rgba(12, 21, 39, 0.96);
 
   --iap-mauve: var(--iap-primary);
-  --iap-rose: rgba(226, 198, 175, 0.22);
+  --iap-rose: rgba(59, 130, 246, 0.20);
   --iap-taupe: var(--iap-border);
 
-  --iap-button: #e3c5aa;
-  --iap-button-text: #202c33;
-  --iap-focus: #f6dfca;
+  --iap-button: #2563eb;
+  --iap-button-text: #ffffff;
+  --iap-focus: #fbbf24;
 
-  --iap-badge-bg: #f0d9b7;
-  --iap-badge-text: #49351f;
-  --iap-badge-border: #d7b68e;
+  --iap-badge-bg: rgba(250, 204, 21, 0.14);
+  --iap-badge-text: #fde68a;
+  --iap-badge-border: rgba(250, 204, 21, 0.34);
 
-  --iap-success: #8fe0b2;
-  --iap-danger: #ffb4b4;
-  --iap-warning: #f1d6a0;
+  --iap-success: #34d399;
+  --iap-danger: #fca5a5;
+  --iap-warning: #fbbf24;
 
-  --iap-shadow: 0 10px 32px rgba(7, 16, 23, 0.19);
+  --iap-shadow: 0 12px 30px rgba(2, 8, 23, 0.32);
   --iap-blur: px;
 }
 
@@ -49,7 +49,7 @@ html {
 
 body {
   margin: 0;
-  background-color: #263742;
+  background-color: #0b1730;
   background-size: cover;
   background-position: center;
   background-attachment: fixed;

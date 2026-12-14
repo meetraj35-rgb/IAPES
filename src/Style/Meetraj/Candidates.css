@@ -1,8 +1,8 @@
 /* Candidate Management Theme */
 
 .mc-page {
-  --mc-card: var(--iap-card, #192830);
-  --mc-accent: #e6c3a8;
+  --mc-card: var(--iap-card, #0d1931);
+  --mc-accent: #3b82f6;
   --mc-border: rgb(255 255 255 / 18%);
   --mc-text: #ffffff;
   --mc-muted: #cbd5e1;
@@ -218,7 +218,7 @@
 }
 
 .mc-page select option {
-  background: #172630;
+  background: #081329;
   color: #ffffff;
 }
 
@@ -255,7 +255,7 @@
 
 .mc-submit {
   background: var(--mc-accent);
-  color: #172630;
+  color: #081329;
   border: 1px solid var(--mc-accent);
 }
 
@@ -490,7 +490,7 @@
 .mc-hero,
 .mc-stat,
 .mc-panel {
-  background: var(--iap-card, #192830) !important;
+  background: var(--iap-card, #0d1931) !important;
   border: 1px solid rgba(255, 255, 255, 0.18);
   backdrop-filter: blur(10px);
 }
@@ -507,7 +507,7 @@
 /* Dropdown Options */
 
 .mc-page select option {
-  background: #192830;
+  background: #0d1931;
   color: #ffffff;
 }
 /* Candidate Database Integration */

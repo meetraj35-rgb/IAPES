@@ -1,7 +1,7 @@
 .intern-login-page .iap-auth-left {
   background: radial-gradient(
     ellipse at 10% 10%,
-    rgba(37, 40, 45, 0.05),
+    rgba(59, 130, 246, 0.10),
     transparent 75%
   ), var(--iap-surface);
 }
@@ -92,7 +92,7 @@
 
 .intern-login-page .intern-login-image h1 span {
   display: block;
-  color: #e5c3a8;
+  color: #3b82f6;
 }
 
 
@@ -130,14 +130,14 @@
 }
 
 .intern-login-page .iap-auth-features i {
-  color: #e5c3a8;
+  color: #3b82f6;
 }
 
 
 /* Right Side Login Form */
 
 .intern-login-page .iap-auth-right {
-  background: #172630;
+  background: #081329;
   position: relative;
   min-width: 0;
 }

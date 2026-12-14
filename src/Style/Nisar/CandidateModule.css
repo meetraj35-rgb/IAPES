@@ -6,9 +6,9 @@
   --cm-bg: transparent;
   --cm-card: rgba(28, 42, 51, 0.45);
   --cm-border: rgba(255, 255, 255, 0.22);
-  --cm-primary: #e3c5aa;
-  --cm-primary-dark: #d7b397;
-  --cm-icon-bg: rgba(227, 197, 170, 0.15);
+  --cm-primary: #3b82f6;
+  --cm-primary-dark: #2563eb;
+  --cm-icon-bg: rgba(59, 130, 246, 0.15);
   --cm-heading: #ffffff;
   --cm-muted: #d1d9dd;
   --cm-shadow: 0 8px 32px rgba(0, 0, 0, 0.20);
@@ -41,9 +41,9 @@
 .cm-heading span {
   display: inline-block;
   color: var(--cm-primary);
-  background: rgba(227, 197, 170, 0.12);
+  background: rgba(59, 130, 246, 0.12);
 
-  border: 1px solid rgba(227, 197, 170, 0.30);
+  border: 1px solid rgba(59, 130, 246, 0.30);
   border-radius: 30px;
 
   padding: 8px 18px;
@@ -149,7 +149,7 @@
 
 .cm-card:hover .cm-icon {
   background: var(--cm-primary);
-  color: #202c33;
+  color: #f8fafc;
 }
 
 /* ==========================
@@ -198,7 +198,7 @@
 }
 
 .cm-card:focus-visible {
-  outline: 2px solid #e3c5aa;
+  outline: 2px solid #3b82f6;
   outline-offset: 4px;
 }
 
