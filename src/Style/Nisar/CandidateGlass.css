@@ -14,12 +14,12 @@
 
   --cm-bg: transparent;
   --cm-card: rgba(28, 42, 51, 0.50);
-  --cm-border: rgba(232, 24, 24, 0.22);
+  --cm-border: rgba(255, 255, 255, 0.22);
 
-  --cm-primary: #e3c5aa;
-  --cm-primary-dark: #d7b397;
+  --cm-primary: #3b82f6;
+  --cm-primary-dark: #2563eb;
 
-  --cm-icon-bg: rgba(227, 197, 170, 0.15);
+  --cm-icon-bg: rgba(59, 130, 246, 0.15);
 
   --cm-heading: #ffffff;
   --cm-muted: #d1d9dd;
@@ -43,8 +43,8 @@
 .cs-sidebar {
   background: linear-gradient(
     155deg,
-    rgba(100, 113, 116, 0.36),
-    rgba(26, 39, 49, 0.78)
+    rgba(25, 43, 75, 0.78),
+    rgba(9, 19, 40, 0.94)
   );
 
   border: 1px solid var(--cm-border);
@@ -57,7 +57,7 @@
 }
 
 .cs-brand i {
-  color: #e3c5aa;
+  color: #3b82f6;
 }
 
 .cs-brand-text h2 {
@@ -80,17 +80,17 @@
 
 .cs-link:hover {
   background: rgba(255, 255, 255, 0.10);
-  color: #e3c5aa;
+  color: #3b82f6;
 }
 
 .cs-link.cs-active {
-  background: rgba(227, 197, 170, 0.20);
-  border-color: rgba(227, 197, 170, 0.30);
-  color: #e3c5aa;
+  background: rgba(59, 130, 246, 0.20);
+  border-color: rgba(59, 130, 246, 0.30);
+  color: #3b82f6;
 }
 
 .cs-link.cs-active i {
-  color: #e3c5aa;
+  color: #3b82f6;
 }
 
 .cs-back {
@@ -98,7 +98,7 @@
 }
 
 .cs-back:hover {
-  color: #e3c5aa;
+  color: #3b82f6;
 }
 
 /* ==========================
@@ -140,7 +140,7 @@
 .dv-card:hover,
 .is-card:hover,
 .sc-card:hover {
-  border-color: #e3c5aa;
+  border-color: #3b82f6;
 
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.30);
 }
@@ -173,10 +173,10 @@
 
 .cd-stat-icon,
 .dv-card-icon {
-  background: rgba(227, 197, 170, 0.15);
-  color: #e3c5aa;
+  background: rgba(59, 130, 246, 0.15);
+  color: #3b82f6;
 
-  border: 1px solid rgba(227, 197, 170, 0.20);
+  border: 1px solid rgba(59, 130, 246, 0.20);
 }
 
 /* ==========================
@@ -201,11 +201,11 @@
 .rh-search-input::placeholder,
 .af-form input::placeholder,
 .af-form textarea::placeholder {
-  color: #b8c4cc;
+  color: #a5b5cf;
 }
 
 .af-form select option {
-  background: #263742;
+  background: #0b1730;
   color: #ffffff;
 }
 
@@ -215,9 +215,9 @@
 .af-form select:focus,
 .af-form textarea:focus {
 
-  border-color: #e3c5aa;
+  border-color: #3b82f6;
 
-  box-shadow: 0 0 0 3px rgba(227, 197, 170, 0.12);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
 }
 
 .af-section {
@@ -240,8 +240,8 @@
 .ar-table th,
 .rh-table th {
 
-  background: rgba(227, 197, 170, 0.18);
-  color: #e3c5aa;
+  background: rgba(59, 130, 246, 0.18);
+  color: #3b82f6;
 
   border-color: var(--cm-border);
 }
@@ -265,7 +265,7 @@
 .cd-table tr:hover td,
 .ar-table tr:hover td,
 .rh-table tr:hover td {
-  background: rgba(227, 197, 170, 0.10);
+  background: rgba(59, 130, 246, 0.10);
 }
 
 /* ==========================
@@ -277,10 +277,10 @@
 .rh-status-badge,
 .is-status-scheduled {
 
-  background: rgba(227, 197, 170, 0.15);
-  color: #e3c5aa;
+  background: rgba(59, 130, 246, 0.15);
+  color: #3b82f6;
 
-  border: 1px solid rgba(227, 197, 170, 0.30);
+  border: 1px solid rgba(59, 130, 246, 0.30);
 }
 
 .dv-status-verified,
@@ -318,10 +318,10 @@
 .ol-print-btn,
 .sc-view-btn {
 
-  background: #e3c5aa;
-  color: #202c33;
+  background: #3b82f6;
+  color: #f8fafc;
 
-  border: 1px solid #e3c5aa;
+  border: 1px solid #3b82f6;
 
   border-radius: 10px;
   font-weight: 600;
@@ -343,9 +343,9 @@
 .ol-print-btn:hover,
 .sc-view-btn:hover {
 
-  background: #d7b397;
-  color: #202c33;
-  border-color: #d7b397;
+  background: #2563eb;
+  color: #f8fafc;
+  border-color: #2563eb;
 }
 
 /* Outline Buttons */
@@ -355,16 +355,16 @@
 .af-reset-btn {
 
   background: rgba(255, 255, 255, 0.08);
-  color: #e3c5aa;
+  color: #3b82f6;
 
-  border: 1px solid rgba(227, 197, 170, 0.35);
+  border: 1px solid rgba(59, 130, 246, 0.35);
 }
 
 .ar-view-btn:hover,
 .ar-close-btn:hover,
 .af-reset-btn:hover {
-  background: #e3c5aa;
-  color: #202c33;
+  background: #3b82f6;
+  color: #f8fafc;
 }
 
 /* ==========================
@@ -381,7 +381,7 @@
   background: linear-gradient(
     90deg,
     #c5a185,
-    #e3c5aa
+    #3b82f6
   );
 }
 
@@ -390,8 +390,8 @@
 ========================== */
 
 .is-card-date {
-  background: rgba(227, 197, 170, 0.20);
-  color: #e3c5aa;
+  background: rgba(59, 130, 246, 0.20);
+  color: #3b82f6;
 }
 
 /* ==========================
@@ -399,20 +399,20 @@
 ========================== */
 
 .ss-dot {
-  background: #263742;
-  border-color: #e3c5aa;
+  background: #0b1730;
+  border-color: #3b82f6;
 }
 
 .ss-dot i {
-  color: #e3c5aa;
+  color: #3b82f6;
 }
 
 .ss-done .ss-dot {
-  background: #e3c5aa;
+  background: #3b82f6;
 }
 
 .ss-done .ss-dot i {
-  color: #202c33;
+  color: #f8fafc;
 }
 
 .ss-pending .ss-content {
@@ -425,7 +425,7 @@
 
 .ol-letter {
   background: #ffffff;
-  color: #202c33;
+  color: #f8fafc;
 
   border: 1px solid #d1d9dd;
   border-radius: 12px;
@@ -447,6 +447,6 @@
 .af-submit-btn:focus-visible,
 .ol-print-btn:focus-visible {
 
-  outline: 2px solid #e3c5aa;
+  outline: 2px solid #3b82f6;
   outline-offset: 3px;
 }

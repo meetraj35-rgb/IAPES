@@ -2,16 +2,16 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 
-import "./index.css";
 import "bootstrap/dist/css/bootstrap.min.css";
+import "bootstrap-icons/font/bootstrap-icons.css";
 
+import "./index.css";
 import App from "./App";
 
-import "./Style/Navy.css";
-import "./Style/Nisar/CandidateLayout.css";
+import "./Style/Nisar/CandidateGlass.css";
 import "./Style/Responsive.css";
-import "./Style/FullPageModules.css";
-import "./Style/GoldBorders.css";
+import "./Style/ColorfulTheme.css";
+
 import reportWebVitals from "./reportWebVitals";
 
 localStorage.removeItem("iapes-theme");
