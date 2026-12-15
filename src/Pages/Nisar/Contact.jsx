@@ -152,7 +152,7 @@ export default function Contact() {
               <br />
 
               <a href="tel:+918128840055">
-                +91 81288 40055
+                +91 81288 4005
               </a>
 
             </dd>
