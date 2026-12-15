@@ -5,9 +5,7 @@ import "../Style/Nisar/Footer.css";
 export default function Footer() {
   return (
     <footer className="iap-footer">
-
       <div className="iap-footer-grid">
-
         <div>
           <Link
             to="/"
@@ -52,13 +50,11 @@ export default function Footer() {
           <Link to="/contact">Contact us</Link>
           <Link to="/intern-login">Intern login</Link>
         </div>
-
       </div>
 
       <div className="iap-footer-bottom">
         © 2026 IAPES. All Rights Reserved.
       </div>
-
     </footer>
   );
 }
