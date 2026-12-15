@@ -53,7 +53,7 @@ export default function Footer() {
       </div>
 
       <div className="iap-footer-bottom">
-        © 2026 . All Rights Reserved.
+        © 2026 Techstrota. All Rights Reserved.
       </div>
     </footer>
   );

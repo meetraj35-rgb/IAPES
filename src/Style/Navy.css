@@ -333,3 +333,18 @@
 .iap-auth-page a:not([class*="btn"]) {
   color: #60a5fa;
 }
+.alert-success {
+  background-color: #101F38 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #D4AF37 !important;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.20);
+  border-radius: 10px;
+}
+
+.alert-success * {
+  color: #FFFFFF !important;
+}
+
+.alert-success::before {
+  color: #FFFFFF !important;
+}
