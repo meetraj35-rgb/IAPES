@@ -1,5 +1,6 @@
 .iap-footer {
-  background: #163C8C;
+  background: #07192e;
+  font-family: var(--ip-font);
   color: #fff;
   padding: 40px 24px 0;
 }
@@ -40,14 +41,15 @@
 
 .iap-footer h4 {
   margin: 0 0 12px;
-  font-size: 15px;
+  font-size: 16px;
+  font-weight: 750;
 }
 
 .iap-footer p,
 .iap-footer a {
-  color: #E1EBFF;
-  font-size: 14px;
-  line-height: 1.65;
+  color: #A6B6D1;
+  font-size: clamp(14px, 1.03vw, 15px);
+  line-height: 1.5;
 }
 
 .iap-footer a {
@@ -65,10 +67,10 @@
 .iap-footer-bottom {
   max-width: 1152px;
   margin: 26px auto 0;
-  border-top: 1px solid #ffffff35;
+  border-top: 1px solid rgba(166, 182, 209, 0.32);
   padding: 16px 0;
-  color: #E1EBFF;
-  font-size: 12px;
+  color: #A6B6D1;
+  font-size: 13px;
   text-align: center;
 }
 
@@ -83,3 +85,5 @@
     grid-template-columns: 1fr;
   }
 }
+.iap-footer .iap-footer-brand { width: fit-content; }
+.iap-footer .iap-footer-grid a:hover { color: #85caff; }

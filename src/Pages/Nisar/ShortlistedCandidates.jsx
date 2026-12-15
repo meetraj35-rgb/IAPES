@@ -1,7 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import { Link } from "react-router-dom";
 
-import CandidateSidebar from "../../Components/CandidateSidebar";
 
 import supabase from "../../config/supabase";
 
@@ -205,12 +204,6 @@ export default function ShortlistedCandidates() {
     <div className="nsc-page">
 
       <div className="nsc-layout">
-
-        {/* Candidate Sidebar */}
-
-        <aside className="nsc-sidebar">
-          <CandidateSidebar />
-        </aside>
 
         <main className="nsc-content">
 

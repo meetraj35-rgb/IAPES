@@ -6,6 +6,8 @@ import {
   Route,
   Routes,
   useInRouterContext,
+  useLocation,
+  useNavigationType,
 } from "react-router-dom";
 
 import "./App.css";
@@ -114,6 +116,16 @@ function NotFound() {
 // Website Routes
 
 function ProjectRoutes() {
+  const { pathname, hash } = useLocation();
+  const navigation = useNavigationType();
+
+  // New pages start at the top. Leave Back, Forward and anchor links alone.
+  React.useLayoutEffect(() => {
+    if (navigation === "PUSH" && !hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+  }, [pathname, hash, navigation]);
+
   return (
     <div className="app-layout">
 

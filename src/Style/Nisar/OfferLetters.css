@@ -1,13 +1,13 @@
 /* ==========================================
    IAPES - OFFER LETTERS
-   ORIGINAL GLASSMORPHISM THEME
+   SOLID NAVY
 ========================================== */
 
 .nol-page,
 .nol-dialog {
-  --nol-card: rgba(28, 42, 51, 0.72);
-  --nol-border: rgba(232, 240, 242, 0.22);
-  --nol-primary: #e3c5aa;
+  --nol-card: var(--iap-card);
+  --nol-border: var(--iap-border);
+  --nol-primary: #3b82f6;
   --nol-text: #f5f6f6;
   --nol-muted: #d1d9dd;
 
@@ -63,8 +63,6 @@
   border: 1px solid var(--nol-border);
   border-radius: 22px;
 
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 }
 
 .nol-hero span {
@@ -115,8 +113,6 @@
   border: 1px solid var(--nol-border);
   border-radius: 18px;
 
-  backdrop-filter: blur(16px);
-
   transition: 0.25s ease;
 }
 
@@ -132,7 +128,7 @@
   width: 50px;
   height: 50px;
 
-  background: rgba(227, 197, 170, 0.15);
+  background: #162f56;
   color: var(--nol-primary);
 
   border-radius: 12px;
@@ -169,7 +165,6 @@
   border: 1px solid var(--nol-border);
   border-radius: 20px;
 
-  backdrop-filter: blur(16px);
 }
 
 .nol-toolbar {
@@ -201,7 +196,7 @@
   padding: 0 15px;
   margin-bottom: 24px;
 
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--iap-raised);
 
   border: 1px solid var(--nol-border);
   border-radius: 10px;
@@ -250,7 +245,7 @@
   min-width: 0;
   padding: 24px;
 
-  background: rgba(35, 48, 56, 0.76);
+  background: var(--iap-surface);
 
   border: 1px solid var(--nol-border);
   border-radius: 18px;
@@ -295,7 +290,7 @@
 
   padding: 8px 14px;
 
-  background: rgba(34, 197, 94, 0.12);
+  background: #0d3438;
   color: #86efac;
 
   border: 1px solid
@@ -328,7 +323,7 @@
   gap: 8px;
   padding: 14px;
 
-  background: rgba(255, 255, 255, 0.04);
+  background: #182845;
 
   border: 1px solid var(--nol-border);
   border-radius: 10px;
@@ -371,25 +366,25 @@
 
 .nol-btn {
   background: var(--nol-primary);
-  color: #202c33;
+  color: #f8fafc;
 
   border: 1px solid var(--nol-primary);
 }
 
 .nol-btn:hover {
   background: #f6dfca;
-  color: #202c33;
+  color: #f8fafc;
 }
 
 .nol-outline {
-  background: rgba(227, 197, 170, 0.10);
+  background: #162f56;
   color: var(--nol-primary);
 
   border: 1px solid var(--nol-border);
 }
 
 .nol-outline:hover {
-  background: rgba(227, 197, 170, 0.20);
+  background: #1c3965;
 }
 
 .nol-actions {
@@ -418,21 +413,19 @@
 
   padding: 0;
 
-  background: #263742;
+  background: #0b1730;
 
   border: 1px solid var(--nol-border);
   border-radius: 20px;
 
   overflow-y: auto;
 
-  box-shadow:
-    0 25px 80px rgba(0, 0, 0, 0.60);
+  box-shadow: none;
 }
 
 .nol-dialog::backdrop {
   background: rgba(8, 17, 25, 0.80);
 
-  backdrop-filter: blur(7px);
 }
 
 .nol-dialog-header {
@@ -460,7 +453,7 @@
   padding: 35px;
 
   background: #ffffff;
-  color: #172630;
+  color: #081329;
 
   border-radius: 8px;
 
@@ -471,14 +464,14 @@
 .nol-paper-heading {
   text-align: center;
 
-  border-bottom: 2px solid #172630;
+  border-bottom: 2px solid #081329;
 
   padding-bottom: 20px;
   margin-bottom: 25px;
 }
 
 .nol-paper-heading > i {
-  color: #263742;
+  color: #0b1730;
   font-size: 48px;
 }
 
@@ -488,7 +481,7 @@
 .nol-paper p,
 .nol-paper strong,
 .nol-paper small {
-  color: #172630;
+  color: #081329;
 }
 
 .nol-paper-heading h1 {
@@ -529,7 +522,7 @@
 
   border: 1px solid #cbd5e1;
 
-  color: #172630;
+  color: #081329;
 
   font-size: 14px;
   text-align: left;
@@ -548,7 +541,7 @@
 .nol-signature strong {
   display: block;
 
-  color: #172630;
+  color: #081329;
   font-size: 16px;
 }
 
@@ -623,7 +616,7 @@
   padding: 20px;
   margin-bottom: 20px;
 
-  background: rgba(239, 68, 68, 0.12);
+  background: #392033;
   color: #fca5a5;
 
   border: 1px solid rgba(239, 68, 68, 0.30);

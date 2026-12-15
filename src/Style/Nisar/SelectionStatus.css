@@ -1,12 +1,12 @@
 /* =========================================
    IAPES - SELECTION STATUS
-   ORIGINAL GLASSMORPHISM THEME
+   SOLID NAVY
 ========================================= */
 
 .nss-page {
-  --nss-card: rgba(28, 42, 51, 0.72);
-  --nss-border: rgba(232, 240, 242, 0.22);
-  --nss-primary: #e3c5aa;
+  --nss-card: var(--iap-card);
+  --nss-border: var(--iap-border);
+  --nss-primary: #3b82f6;
   --nss-text: #f5f6f6;
   --nss-muted: #d1d9dd;
 
@@ -59,8 +59,6 @@
   border: 1px solid var(--nss-border);
   border-radius: 22px;
 
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 }
 
 .nss-hero span {
@@ -111,8 +109,6 @@
   border: 1px solid var(--nss-border);
   border-radius: 18px;
 
-  backdrop-filter: blur(16px);
-
   transition: 0.2s ease;
 }
 
@@ -128,7 +124,7 @@
   display: grid;
   place-items: center;
 
-  background: rgba(227, 197, 170, 0.15);
+  background: #162f56;
   color: var(--nss-primary);
 
   border-radius: 12px;
@@ -163,7 +159,6 @@
   border: 1px solid var(--nss-border);
   border-radius: 20px;
 
-  backdrop-filter: blur(16px);
 }
 
 .nss-toolbar {
@@ -206,7 +201,7 @@
 
   padding: 14px;
 
-  background: #263742;
+  background: #0b1730;
   color: var(--nss-text);
 
   border: 1px solid var(--nss-border);
@@ -263,28 +258,28 @@
 /* Status Colours */
 
 .nss-blue {
-  background: rgba(96, 165, 250, 0.09);
+  background: #162f56;
   color: #93c5fd;
 
   border-color: rgba(96, 165, 250, 0.30);
 }
 
 .nss-green {
-  background: rgba(34, 197, 94, 0.09);
+  background: #0d3438;
   color: #86efac;
 
   border-color: rgba(34, 197, 94, 0.30);
 }
 
 .nss-yellow {
-  background: rgba(250, 204, 21, 0.09);
+  background: #382f21;
   color: #fde68a;
 
   border-color: rgba(250, 204, 21, 0.30);
 }
 
 .nss-red {
-  background: rgba(239, 68, 68, 0.09);
+  background: #392033;
   color: #fca5a5;
 
   border-color: rgba(239, 68, 68, 0.30);
@@ -315,7 +310,7 @@
   gap: 10px;
   padding: 18px;
 
-  background: rgba(255, 255, 255, 0.05);
+  background: #182845;
 
   border: 1px solid var(--nss-border);
   border-radius: 12px;
@@ -348,7 +343,7 @@
   padding: 12px 18px;
 
   background: var(--nss-primary);
-  color: #202c33;
+  color: #f8fafc;
 
   border: 1px solid var(--nss-primary);
   border-radius: 10px;
@@ -362,7 +357,7 @@
 
 .nss-btn:hover {
   background: #f6dfca;
-  color: #202c33;
+  color: #f8fafc;
 }
 
 /* =========================================
@@ -398,7 +393,7 @@
   padding: 20px;
   margin-bottom: 20px;
 
-  background: rgba(239, 68, 68, 0.12);
+  background: #392033;
   color: #fca5a5;
 
   border: 1px solid rgba(239, 68, 68, 0.30);

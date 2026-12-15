@@ -6,7 +6,6 @@ import React, {
 
 import { Link } from "react-router-dom";
 
-import CandidateSidebar from "../../Components/CandidateSidebar";
 
 import supabase from "../../config/supabase";
 
@@ -438,14 +437,6 @@ export default function OfferLetters() {
     <div className="nol-page">
 
       <div className="nol-layout">
-
-        {/* Candidate Sidebar */}
-
-        <aside className="nol-sidebar">
-
-          <CandidateSidebar />
-
-        </aside>
 
         <main className="nol-content">
 

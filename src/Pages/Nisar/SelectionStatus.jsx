@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-import CandidateSidebar from "../../Components/CandidateSidebar";
 import supabase from "../../config/supabase";
 
 import "../../Style/Nisar/SelectionStatus.css";
@@ -216,12 +215,6 @@ export default function SelectionStatus() {
     <div className="nss-page">
 
       <div className="nss-layout">
-
-        {/* Candidate Sidebar */}
-
-        <aside className="nss-sidebar">
-          <CandidateSidebar />
-        </aside>
 
         <main className="nss-content">
 

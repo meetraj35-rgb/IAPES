@@ -116,7 +116,7 @@
 .am-stat:hover {
   transform: translateY(-3px);
   border-color: var(--am-primary);
-  box-shadow: 0 8px 20px #2354b810;
+  box-shadow: none;
 }
 
 .am-stat > i {
@@ -153,7 +153,7 @@
   padding: 26px;
   margin-bottom: 24px;
   min-width: 0;
-  box-shadow: 0 4px 16px #14263e06;
+  box-shadow: none;
 }
 
 .am-panel h2 {
@@ -486,7 +486,7 @@
   background: #FFFFFF;
   border: 5px double #354953;
   text-align: center;
-  color: #202c33;
+  color: #f8fafc;
 }
 
 .am-document > small {
@@ -605,11 +605,11 @@
 ===================================== */
 
 .adw-layout {
-  --adw-card: rgb(0 0 0 / 72%);
-  --adw-accent: #e6c3a8;
+  --adw-card: var(--iap-card);
+  --adw-accent: #3b82f6;
   --adw-text: #ffffff;
   --adw-muted: #cbd5e1;
-  --adw-border: rgb(255 255 255 / 18%);
+  --adw-border: var(--iap-border);
 
   display: grid;
   grid-template-columns: 260px minmax(0, 1fr);
@@ -632,7 +632,6 @@
   box-sizing: border-box;
 }
 
-
 /* =====================================
    LEFT SIDEBAR
 ===================================== */
@@ -646,7 +645,6 @@
   padding: 18px 12px;
 
   background: var(--adw-card);
-  backdrop-filter: blur(12px);
 
   border: 1px solid var(--adw-border);
   border-radius: 18px;
@@ -660,7 +658,6 @@
 .adw-sidebar::-webkit-scrollbar {
   display: none;
 }
-
 
 /* =====================================
    SIDEBAR BRAND
@@ -687,7 +684,7 @@
 
   flex-shrink: 0;
 
-  background: rgb(255 255 255 / 10%);
+  background: var(--iap-raised);
   color: var(--adw-accent);
 
   border: 1px solid var(--adw-border);
@@ -708,7 +705,6 @@
   color: var(--adw-muted);
   margin: 5px 0 0;
 }
-
 
 /* =====================================
    SIDEBAR NAVIGATION
@@ -770,17 +766,16 @@
   border-color: var(--adw-border);
 }
 
-
 /* Hover and Active Module */
 
 .adw-navigation .adw-sidebar-link:hover,
 .adw-navigation .adw-back-link:hover {
-  background: rgb(255 255 255 / 10%);
+  background: var(--iap-raised);
   color: #ffffff;
 }
 
 .adw-navigation .adw-sidebar-link.active {
-  background: rgb(255 255 255 / 15%);
+  background: #2a405e;
   border-color: var(--adw-border);
   color: var(--adw-accent);
 }
@@ -790,7 +785,6 @@
   outline: 2px solid var(--adw-accent);
   outline-offset: 2px;
 }
-
 
 /* =====================================
    RIGHT SIDE FULL WIDTH CONTENT
@@ -818,7 +812,6 @@
   box-sizing: border-box;
 }
 
-
 /* Existing Admin Page Container */
 
 .adw-content .mr-admin-page {
@@ -837,7 +830,6 @@
   padding: 0;
 }
 
-
 /* Bootstrap Container Width Fix */
 
 .adw-content > .container {
@@ -846,7 +838,6 @@
   padding-left: 0;
   padding-right: 0;
 }
-
 
 /* =====================================
    MOBILE MENU BUTTON
@@ -864,7 +855,6 @@
   margin-left: auto;
   cursor: pointer;
 }
-
 
 /* =====================================
    LAPTOP RESPONSIVE
@@ -884,7 +874,6 @@
   }
 
 }
-
 
 /* =====================================
    MOBILE RESPONSIVE
@@ -963,8 +952,7 @@
   width: 100%;
   padding: 18px 12px;
 
-  background: var(--iap-card, #192830);
-  backdrop-filter: blur(12px);
+  background: var(--iap-card, #0d1931);
 
   border: 1px solid rgb(255 255 255 / 18%);
   border-radius: 18px;
@@ -997,10 +985,10 @@
   align-items: center;
   justify-content: center;
 
-  background: rgb(255 255 255 / 10%);
+  background: var(--iap-raised);
   border-radius: 12px;
 
-  color: #e6c3a8;
+  color: #3b82f6;
   font-size: 25px;
   flex-shrink: 0;
 }
@@ -1027,7 +1015,7 @@
 }
 
 .adw-menu-label {
-  color: #e6c3a8;
+  color: #3b82f6;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.5px;
@@ -1057,7 +1045,7 @@
 
 .adw-sidebar-link i,
 .adw-back-link i {
-  color: #e6c3a8;
+  color: #3b82f6;
   font-size: 18px;
   flex-shrink: 0;
 }
@@ -1071,21 +1059,21 @@
 
 .adw-navigation .adw-back-link {
   border-color: rgb(255 255 255 / 18%);
-  color: #e6c3a8 !important;
+  color: #3b82f6 !important;
 }
 
 /* Hover and Active */
 
 .adw-navigation .adw-sidebar-link:hover,
 .adw-navigation .adw-back-link:hover {
-  background: rgb(255 255 255 / 10%);
+  background: var(--iap-raised);
   color: #ffffff !important;
 }
 
 .adw-navigation .adw-sidebar-link.active {
-  background: rgb(255 255 255 / 15%);
+  background: #2a405e;
   border-color: rgb(255 255 255 / 18%);
-  color: #e6c3a8 !important;
+  color: #3b82f6 !important;
 }
 
 /* Right Side Full Width */
@@ -1369,7 +1357,7 @@
 .pt-project-card:hover {
   transform: translateY(-4px);
   border-color: var(--am-primary);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  box-shadow: none;
 }
 .pt-card-header {
   display: flex;
@@ -1537,7 +1525,7 @@
   text-align: center;
   font-family: Georgia, serif;
   overflow-wrap: anywhere;
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+  box-shadow: none;
 }
 
 .cc-award {
@@ -1643,7 +1631,7 @@
 
 }
 /* =====================================
-   INTERNS DIRECTORY - GLASSMORPHISM
+   INTERNS DIRECTORY - SOLID NAVY
 ===================================== */
 
 .idr-page {
@@ -1654,17 +1642,10 @@
 /* Hero Banner */
 
 .idr-page .am-hero {
-  background: linear-gradient(
-    145deg,
-    rgba(100, 113, 116, 0.36),
-    rgba(26, 39, 49, 0.78)
-  ) !important;
+  background: var(--iap-surface) !important;
 
   border: 1px solid var(--iap-border);
   border-radius: 20px;
-
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 
   box-shadow: var(--iap-shadow);
 }
@@ -1716,7 +1697,7 @@
 }
 
 .idr-filter option {
-  background: #263742;
+  background: #0b1730;
   color: #ffffff;
 }
 
@@ -1725,7 +1706,7 @@
 }
 
 .idr-page .am-search {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--iap-raised);
   border: 1px solid var(--iap-border);
 }
 
@@ -1743,15 +1724,12 @@
   margin-bottom: 18px;
 }
 
-/* Glass Statistics Cards */
+/* Statistics Cards */
 
 .idr-page .am-stat {
   background: var(--iap-card) !important;
   border: 1px solid var(--iap-border);
   border-radius: 20px;
-
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 
   box-shadow: var(--iap-shadow);
   transition: 0.25s ease;
@@ -1771,22 +1749,22 @@
 }
 
 .idr-page .am-stat:nth-child(1) > i {
-  background: rgba(96, 165, 250, 0.15);
+  background: #162f56;
   color: #93c5fd;
 }
 
 .idr-page .am-stat:nth-child(2) > i {
-  background: rgba(34, 197, 94, 0.15);
+  background: #0d3438;
   color: #86efac;
 }
 
 .idr-page .am-stat:nth-child(3) > i {
-  background: rgba(250, 204, 21, 0.15);
+  background: #382f21;
   color: #fde68a;
 }
 
 .idr-page .am-stat:nth-child(4) > i {
-  background: rgba(239, 68, 68, 0.15);
+  background: #392033;
   color: #fca5a5;
 }
 
@@ -1796,9 +1774,6 @@
   background: var(--iap-card);
   border: 1px solid var(--iap-border);
   border-radius: 20px;
-
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 
   box-shadow: var(--iap-shadow);
 }
@@ -1822,7 +1797,7 @@
 }
 
 .idr-table thead {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--iap-raised);
 }
 
 .idr-table th {
@@ -1840,11 +1815,11 @@
 }
 
 .idr-table tbody tr:nth-child(even) {
-  background: rgba(255, 255, 255, 0.03);
+  background: #182845;
 }
 
 .idr-table tbody tr:hover {
-  background: rgba(227, 197, 170, 0.08);
+  background: #162f56;
 }
 
 /* Intern Avatar */
@@ -1869,10 +1844,10 @@
   place-items: center;
   flex-shrink: 0;
 
-  background: rgba(227, 197, 170, 0.14);
+  background: #162f56;
   color: var(--iap-primary);
 
-  border: 1px solid rgba(227, 197, 170, 0.35);
+  border: 1px solid rgba(59, 130, 246, 0.35);
   border-radius: 12px;
 
   font-size: 18px;
@@ -1895,19 +1870,19 @@
 }
 
 .idr-active {
-  background: rgba(34, 197, 94, 0.12);
+  background: #0d3438;
   color: #86efac;
   border: 1px solid rgba(34, 197, 94, 0.30);
 }
 
 .idr-pending {
-  background: rgba(250, 204, 21, 0.12);
+  background: #382f21;
   color: #fde68a;
   border: 1px solid rgba(250, 204, 21, 0.30);
 }
 
 .idr-inactive {
-  background: rgba(239, 68, 68, 0.12);
+  background: #392033;
   color: #fca5a5;
   border: 1px solid rgba(239, 68, 68, 0.30);
 }
@@ -1920,7 +1895,7 @@
 
 .idr-page .am-field input,
 .idr-page .am-field select {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--iap-raised);
   color: var(--iap-text);
   border: 1px solid var(--iap-border);
   border-radius: 10px;
@@ -1932,7 +1907,7 @@
 }
 
 .idr-page .am-field select option {
-  background: #263742;
+  background: #0b1730;
   color: #ffffff;
 }
 
@@ -1968,10 +1943,10 @@
   display: inline-grid;
   place-items: center;
 
-  background: rgba(227, 197, 170, 0.14);
+  background: #162f56;
   color: var(--iap-primary);
 
-  border: 1px solid rgba(227, 197, 170, 0.30);
+  border: 1px solid rgba(59, 130, 246, 0.30);
   border-radius: 10px;
 
   transition: 0.25s ease;
@@ -1985,7 +1960,7 @@
 /* Error Message */
 
 .idr-error {
-  background: rgba(239, 68, 68, 0.12) !important;
+  background: #392033 !important;
   color: #fca5a5 !important;
   border: 1px solid rgba(239, 68, 68, 0.30);
   border-radius: 12px;
@@ -1994,7 +1969,7 @@
 /* Success Message */
 
 .idr-success {
-  background: rgba(34, 197, 94, 0.12) !important;
+  background: #0d3438 !important;
   color: #86efac !important;
   border: 1px solid rgba(34, 197, 94, 0.30);
   border-radius: 12px;
@@ -2006,7 +1981,7 @@
   padding: 13px 15px;
   border-radius: 12px;
 
-  background: rgba(250, 204, 21, 0.12);
+  background: #382f21;
   color: #fde68a;
 
   border: 1px solid rgba(250, 204, 21, 0.30);

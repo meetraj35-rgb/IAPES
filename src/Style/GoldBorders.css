@@ -1,0 +1,65 @@
+/* IAPES glowing gold borders — loaded last. Backgrounds, text and status colors stay unchanged. */
+:root {
+  --iap-gold-border: #d4af37;
+  --iap-gold-bright: #f8d879;
+  --iap-gold-glow: 0 0 9px rgba(212, 175, 55, .28), 0 0 22px rgba(212, 175, 55, .12);
+  --iap-gold-glow-hover: 0 0 11px rgba(248, 216, 121, .45), 0 0 25px rgba(212, 175, 55, .22);
+}
+
+/* Public pages, navbar, cards, and workspace panels. Preserve border widths and radii. */
+#root :is(
+  .iap-new-header, .iap-footer, .iap-login-dropdown, .iap-resources-dropdown,
+  .iap-profile-dropdown, .iap-nav-sidebar, .iap-sidebar-button,
+  .ip-intro, .ip-team, .ip-team figcaption, .ip-module, .ip-steps li, .ip-cta,
+  .iap-about-feature, .iap-about-image-frame, .iap-lifecycle-item,
+  .hsh-card, .hsh-banner, .hsh-faq-item, .nc-info, .nc-form, .ig-card, .ng-card,
+  .im-card, .cm-card, .mr-admin-card, .mr-admin-hero, .mr-admin-stat,
+  .mr-db-stat-link, .mr-db-progress-card, .mr-intern-hero, .mr-intern-stat,
+  .mr-intern-content, .mr-intern-feature, .mr-intern-workflow-step,
+  .iw-banner, .iw-stat, .iw-card, .iw-team-card, .iw-table-wrap,
+  .am-hero, .am-stat, .am-panel, .am-table-wrap, .pt-project-form, .pt-project-card,
+  .mc-hero, .mc-stat, .mc-panel, .mc-table-wrapper,
+  .idg-hero, .idg-stat, .idg-panel, .idg-table-wrap,
+  .ce-hero, .ce-stat, .ce-panel, .ce-table-wrap, .ts-box, .iap-cert-card,
+  .iap-auth-container, .iap-admin-login-card, .iap-register-container,
+  .iap-forgot-card, .iap-apply-panel,
+  .ncd-hero, .ncd-stat-card, .ncd-panel, .ncd-table-wrap,
+  .nar-hero, .nar-stat, .nar-panel, .nar-table-wrap, .af-welcome-banner, .af-form,
+  .ndv-hero, .ndv-stat, .ndv-panel, .ndv-card, .ndv-file-box, .ndv-table-wrap,
+  .nis-hero, .nis-stat, .nis-panel, .nis-card,
+  .nss-hero, .nss-stat, .nss-panel, .nsc-hero, .nsc-stat, .nsc-panel, .nsc-card,
+  .nol-hero, .nol-stat, .nol-panel, .nol-card, .nrh-hero, .nrh-stat, .nrh-panel, .nrh-event-card,
+  .cd-stat-card, .cd-progress-section, .ar-table-wrap, .dv-candidate-card, .dv-card,
+  .dv-progress-section, .is-card, .ss-candidate-card, .sc-card, .ol-preview-section,
+  .rh-stat-card, .rh-table-wrap, .cd-welcome-banner, .sc-profile-section
+) {
+  border-color: var(--iap-gold-border) !important;
+  box-shadow: var(--iap-gold-glow) !important;
+}
+
+/* Brighter glow on interactive cards, not on text or status badges. */
+#root :is(.ip-module, .ip-steps li, .im-card, .cm-card, .mr-admin-card,
+  .hsh-card, .ig-card, .ng-card, .iap-about-image-frame, .iap-sidebar-button):hover {
+  border-color: var(--iap-gold-bright) !important;
+  box-shadow: var(--iap-gold-glow-hover) !important;
+}
+
+/* Existing outlined controls: retain original blue fills and typography. */
+#root :is(.ip-button, .iap-menu-toggle, .iap-login-button, .iap-resources-button,
+  .iap-about-primary, .iap-about-secondary, .iap-fullpage-back, .iap-module-toolbar select) {
+  border-color: var(--iap-gold-border) !important;
+  box-shadow: 0 0 8px rgba(212,175,55,.24) !important;
+}
+#root :is(.ip-button, .iap-menu-toggle, .iap-login-button, .iap-resources-button,
+  .iap-about-primary, .iap-about-secondary, .iap-fullpage-back):hover {
+  border-color: var(--iap-gold-bright) !important;
+  box-shadow: var(--iap-gold-glow-hover) !important;
+}
+
+/* Form focus only: keep validation/status borders and native outlines intact. */
+#root :is(input:not([type="checkbox"]):not([type="radio"]):not([aria-invalid="true"]):not(.is-invalid),
+  select:not([aria-invalid="true"]):not(.is-invalid),
+  textarea:not([aria-invalid="true"]):not(.is-invalid)):focus:not(:invalid) {
+  border-color: var(--iap-gold-bright) !important;
+  box-shadow: 0 0 0 2px rgba(212,175,55,.22), 0 0 10px rgba(212,175,55,.20) !important;
+}

@@ -24,7 +24,6 @@
   margin: 0 auto;
 }
 
-
 /* Hero Section */
 
 .hsh-apply .hsh-center-hero {
@@ -32,16 +31,16 @@
 
   text-align: center;
 
-  background: rgba(23, 38, 48, 0.85);
+  background: var(--iap-card);
 
-  border: 1px solid rgba(229, 195, 168, 0.35);
+  border: 1px solid rgba(59, 130, 246, 0.35);
   border-radius: 25px;
 }
 
 .hsh-apply .hsh-eyebrow {
   display: inline-block;
 
-  color: #e5c3a8 !important;
+  color: #3b82f6 !important;
 
   font-size: 13px;
   font-weight: 700;
@@ -61,7 +60,7 @@
 }
 
 .hsh-apply .hsh-center-hero h1 span {
-  color: #e5c3a8 !important;
+  color: #3b82f6 !important;
 }
 
 .hsh-apply p {
@@ -79,7 +78,6 @@
   margin: 0 auto;
   font-size: 16px;
 }
-
 
 /* Buttons */
 
@@ -99,11 +97,11 @@
 
   padding: 13px 22px;
 
-  border: 1px solid #e5c3a8;
+  border: 1px solid #3b82f6;
   border-radius: 11px;
 
-  background: #e5c3a8;
-  color: #172630 !important;
+  background: #3b82f6;
+  color: #081329 !important;
 
   font-weight: 700;
   text-decoration: none;
@@ -123,9 +121,8 @@
 }
 
 .hsh-apply .hsh-btn.hsh-btn-outline:hover {
-  background: rgba(229, 195, 168, 0.12);
+  background: #162f56;
 }
-
 
 /* Main Section */
 
@@ -133,7 +130,6 @@
   margin-top: 30px;
   padding: 0;
 }
-
 
 /* Application Layout */
 
@@ -150,7 +146,6 @@
   scroll-margin-top: 110px;
 }
 
-
 /* Section Heading */
 
 .hsh-apply .hsh-heading {
@@ -166,7 +161,6 @@
   margin: 0;
 }
 
-
 /* Application Timeline */
 
 .hsh-apply .hsh-timeline {
@@ -181,7 +175,6 @@
   padding: 0;
 }
 
-
 /* Timeline Line */
 
 .hsh-apply .hsh-timeline::before {
@@ -195,9 +188,8 @@
 
   width: 2px;
 
-  background: rgba(229, 195, 168, 0.50);
+  background: #1c3965;
 }
-
 
 /* Timeline Items */
 
@@ -216,7 +208,6 @@
   padding: 0;
 }
 
-
 /* Step Number */
 
 .hsh-apply .hsh-step-number {
@@ -228,8 +219,8 @@
 
   border-radius: 12px;
 
-  background: #e5c3a8;
-  color: #172630 !important;
+  background: #3b82f6;
+  color: #081329 !important;
 
   font-size: 20px;
   font-weight: 800;
@@ -237,12 +228,11 @@
   z-index: 1;
 }
 
-
 /* Step Cards */
 
 .hsh-apply .hsh-card,
 .hsh-apply .hsh-banner {
-  background: rgba(23, 38, 48, 0.85);
+  background: var(--iap-card);
 
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 20px;
@@ -255,7 +245,7 @@
 }
 
 .hsh-apply .hsh-timeline .hsh-card:hover {
-  border-color: #e5c3a8;
+  border-color: #3b82f6;
 }
 
 .hsh-apply .hsh-card h3 {
@@ -268,14 +258,13 @@
   font-size: 15px;
 }
 
-
 /* Documents Checklist */
 
 .hsh-apply .hsh-apply-aside {
   position: sticky;
   top: 110px;
 
-  border-color: rgba(229, 195, 168, 0.35);
+  border-color: rgba(59, 130, 246, 0.35);
 }
 
 .hsh-apply .hsh-apply-aside h2 {
@@ -300,29 +289,27 @@
 
   padding: 12px;
 
-  background: rgba(255, 255, 255, 0.05);
+  background: #182845;
 
   border-radius: 10px;
 
   color: #ffffff !important;
 }
 
-
 /* Checklist Icon */
 
 .hsh-apply .hsh-apply-aside li::before {
   content: "\2713";
-  color: #e5c3a8;
+  color: #3b82f6;
   font-weight: 700;
 }
-
 
 /* Important Note */
 
 .hsh-apply .hsh-apply-aside .hsh-apply-note {
-  border-left: 3px solid #e5c3a8;
+  border-left: 3px solid #3b82f6;
 
-  background: rgba(229, 195, 168, 0.08);
+  background: #162f56;
 
   padding: 14px;
   margin: 20px 0;
@@ -333,7 +320,6 @@
 .hsh-apply .hsh-apply-aside .hsh-btn {
   width: 100%;
 }
-
 
 /* FAQ Banner */
 
@@ -354,16 +340,14 @@
   margin: 0;
 }
 
-
 /* Keyboard Focus */
 
 .hsh-apply button:focus-visible,
 .hsh-apply a:focus-visible,
 .hsh-apply input:focus-visible {
-  outline: 2px solid #e5c3a8;
+  outline: 2px solid #3b82f6;
   outline-offset: 3px;
 }
-
 
 /* ==============================
    TABLET RESPONSIVE
@@ -380,7 +364,6 @@
   }
 
 }
-
 
 /* ==============================
    MOBILE RESPONSIVE

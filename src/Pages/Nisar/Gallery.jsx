@@ -116,10 +116,7 @@ function Gallery() {
   const categories = [
     "All",
     ...new Set([
-      "Teamwork",
-      "Development",
-      "Training",
-      "Discussion",
+      ...galleryData.map((item) => item.category),
       ...databaseImages.map((item) => item.category),
     ]),
   ];

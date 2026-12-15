@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React from "react";
 
-import { NavLink, Outlet } from "react-router-dom";
+import { Link, Outlet } from "react-router-dom";
 
 import "../../../Style/Meetraj/AdminWorkspace.css";
 
@@ -99,168 +99,16 @@ export const adminMenu = [
 // ==========================================
 
 function AdminWorkspace() {
-
-  // Mobile Sidebar State
-
-  const [open, setOpen] = useState(false);
-
   return (
-
     <div className="adw-layout">
-
-      {/* ==================================
-          LEFT SIDEBAR
-      ================================== */}
-
-      <aside className="adw-sidebar">
-
-        {/* Sidebar Heading */}
-
-        <div className="adw-brand">
-
-          {/* Admin Icon */}
-
-          <div className="adw-brand-icon">
-
-            <i className="bi bi-shield-check"></i>
-
-          </div>
-
-
-          {/* Sidebar Title */}
-
-          <div className="adw-brand-text">
-
-            <h3>IAPES</h3>
-
-            <p>Admin Workspace</p>
-
-          </div>
-
-
-          {/* Mobile Sidebar Toggle */}
-
-          <button
-
-            type="button"
-
-            className="adw-mobile-toggle"
-
-            aria-label="Toggle sidebar"
-
-            aria-expanded={open}
-
-            onClick={() => setOpen(!open)}
-
-          >
-
-            <i
-
-              className={
-                open
-                  ? "bi bi-x-lg"
-                  : "bi bi-list"
-              }
-
-            ></i>
-
-          </button>
-
-        </div>
-
-
-        {/* ==================================
-            SIDEBAR NAVIGATION
-        ================================== */}
-
-        <nav
-
-          className={`adw-navigation ${
-            open ? "adw-open" : ""
-          }`}
-
-        >
-
-          {/* Back to Admin Dashboard */}
-
-          <NavLink
-
-            to="/admin"
-
-            end
-
-            className="adw-back-link"
-
-            onClick={() => setOpen(false)}
-
-          >
-
-            <i className="bi bi-arrow-left"></i>
-
-            <span>All Modules</span>
-
-          </NavLink>
-
-
-          {/* Sidebar Menu Heading */}
-
-          <p className="adw-menu-label">
-
-            ADMIN WORKSPACE
-
-          </p>
-
-
-          {/* All 13 Admin Modules */}
-
-          {adminMenu.map((item) => (
-
-            <NavLink
-
-              key={item.path}
-
-              to={`/admin/modules/${item.path}`}
-
-              end
-
-              className="adw-sidebar-link"
-
-              onClick={() => setOpen(false)}
-
-            >
-
-              {/* Module Icon */}
-
-              <i className={`bi bi-${item.icon}`}></i>
-
-
-              {/* Module Title */}
-
-              <span>{item.title}</span>
-
-            </NavLink>
-
-          ))}
-
-        </nav>
-
-      </aside>
-
-
-      {/* ==================================
-          RIGHT SIDE MODULE CONTENT
-      ================================== */}
-
       <div className="adw-content">
-
+        <Link to="/admin" className="iap-fullpage-back">
+          <i className="bi bi-arrow-left" aria-hidden="true" /> All Admin Modules
+        </Link>
         <Outlet />
-
       </div>
-
     </div>
-
   );
-
 }
 
 export default AdminWorkspace;

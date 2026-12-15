@@ -278,22 +278,7 @@ function InternLogin() {
 
       <div className="iap-auth-container">
 
-        {/* Left Section With Background Image */}
-
-        <div
-          className="iap-auth-left intern-login-image"
-          style={{
-            backgroundImage: `
-              linear-gradient(
-                90deg,
-                rgba(13, 28, 38, 1) 0%,
-                rgba(13, 28, 38, 0.75) 45%,
-                rgba(13, 28, 38, 0.90) 100%
-              ),
-              url("${process.env.PUBLIC_URL}/images/intern-login-bg.png")
-            `,
-          }}
-        >
+        <div className="iap-auth-left intern-login-image">
 
           <div className="iap-auth-logo">
 

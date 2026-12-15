@@ -71,7 +71,7 @@
   color: var(--im-text);
   transform: translateY(-7px);
   border-color: var(--im-primary);
-  box-shadow: 0 15px 35px rgba(35,84,184,.13);
+  box-shadow: none;
 }
 
 /* Module Icon */

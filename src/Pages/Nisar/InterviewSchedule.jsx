@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 
 import { Link } from "react-router-dom";
 
-import CandidateSidebar from "../../Components/CandidateSidebar";
 
 import supabase from "../../config/supabase";
 
@@ -247,14 +246,6 @@ export default function InterviewSchedule() {
     <div className="nis-page">
 
       <div className="nis-layout">
-
-        {/* Candidate Sidebar */}
-
-        <aside className="nis-sidebar">
-
-          <CandidateSidebar />
-
-        </aside>
 
         <main className="nis-content">
 
