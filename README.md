@@ -1,70 +1,37 @@
-# Getting Started with Create React App
+# IAPES · Navy homepage
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This React project includes the full website with the redesigned homepage, header and footer. The nighttime team photo and the two-sided application banner are local WebP files. The page background is solid navy. The original page routes, form fields, authentication and data calls remain in place. New page links open at the top of the destination.
 
-## Available Scripts
+## Run on your computer
 
-In the project directory, you can run:
+1. Extract the ZIP to a new folder. Keep your current project as a backup.
+2. Open the folder containing package.json in VS Code.
+3. Copy your existing IAPES .env.local file next to package.json. If you need to create it, make a copy of .env.example named .env.local. Fill in both values from your existing Supabase project.
 
-### `npm start`
+   REACT_APP_SUPABASE_URL is your project URL.
+   REACT_APP_SUPABASE_PUBLISHABLE_KEY is your browser publishable key.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+   Keep the two variable names exactly as shown. Never use a secret or service role key in a React app. Restart the app after editing the file.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+4. With Node.js and npm installed, open a terminal in this folder and run the following commands.
 
-### `npm test`
+    npm install
+    npm start
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+5. Open http://localhost:3000 if the browser does not open automatically.
 
-### `npm run build`
+For a production build, run npm run build with the same settings available. Use the existing IAPES Supabase project with its tables, functions, permissions and account configuration. The ZIP includes the frontend only. It contains no database export, account credentials or sample records.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Design files
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- src/Pages/Meetraj/Home.jsx contains the introduction, module cards and application steps.
+- src/Components/Cta.jsx contains the application banner and links.
+- src/Style/Meetraj/Home.css and Cta.css style these sections.
+- public/images/intern-team.webp and public/images/intern-journey.webp come from the IAPES artwork. The site loads them locally.
+- src/index.css holds the palette and the shared width. The page background is #041125.
+- src/Style/fonts contains Inter and its SIL Open Font License.
+- src/Style/Navy.css holds shared layout and module colours.
+- src/Style/Nisar/CandidateLayout.css holds the candidate page styles.
+- src/Style/Meetraj/Header.css and src/Style/Nisar/Footer.css hold the navigation and footer styles.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The preview screenshots are separate and use offline sample data. They do not confirm live sign-in or database connectivity.

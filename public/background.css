@@ -1,8 +1,4 @@
-body {
-  background-image:
-    linear-gradient(
-      rgba(13, 23, 31, 0.38),
-      rgba(13, 23, 31, 0.38)
-    ),
-    url("./images/background/back.png");
+html,
+html body {
+  background: var(--iap-bg, #041125);
 }

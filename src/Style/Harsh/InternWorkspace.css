@@ -200,7 +200,7 @@
   justify-content: space-between;
   gap: 20px;
   padding: 30px;
-  background: linear-gradient(135deg, var(--iap-raised), var(--iap-card));
+  background: var(--iap-surface);
   border: 1px solid var(--iw-border);
   border-radius: 20px;
   margin-bottom: 25px;
@@ -248,7 +248,7 @@
 .iw-stat:hover {
   transform: translateY(-4px);
   border-color: var(--iw-primary);
-  box-shadow: 0 10px 25px rgba(35,84,184,.09);
+  box-shadow: none;
 }
 
 .iw-stat > i {
@@ -492,7 +492,7 @@
 .iw-btn:hover:not(:disabled) {
   background: var(--iap-primary-hover);
   transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(35,84,184,.20);
+  box-shadow: none;
 }
 
 .iw-btn:disabled {

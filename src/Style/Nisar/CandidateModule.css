@@ -3,15 +3,15 @@
 ========================== */
 
 .cm-page {
-  --cm-bg: transparent;
-  --cm-card: rgba(28, 42, 51, 0.45);
-  --cm-border: rgba(255, 255, 255, 0.22);
-  --cm-primary: #e3c5aa;
-  --cm-primary-dark: #d7b397;
-  --cm-icon-bg: rgba(227, 197, 170, 0.15);
+  --cm-bg: var(--iap-bg);
+  --cm-card: var(--iap-card);
+  --cm-border: var(--iap-border);
+  --cm-primary: #3b82f6;
+  --cm-primary-dark: #2563eb;
+  --cm-icon-bg: #162f56;
   --cm-heading: #ffffff;
   --cm-muted: #d1d9dd;
-  --cm-shadow: 0 8px 32px rgba(0, 0, 0, 0.20);
+  --cm-shadow: none;
 
   min-height: 80vh;
   padding: 65px 3.2%;
@@ -41,9 +41,9 @@
 .cm-heading span {
   display: inline-block;
   color: var(--cm-primary);
-  background: rgba(227, 197, 170, 0.12);
+  background: #162f56;
 
-  border: 1px solid rgba(227, 197, 170, 0.30);
+  border: 1px solid rgba(59, 130, 246, 0.30);
   border-radius: 30px;
 
   padding: 8px 18px;
@@ -52,7 +52,6 @@
   letter-spacing: 3px;
   text-transform: uppercase;
 
-  backdrop-filter: blur(15px);
 }
 
 .cm-heading h1 {
@@ -64,7 +63,6 @@
   background: none;
   -webkit-text-fill-color: #ffffff;
 
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.40);
 }
 
 .cm-heading p {
@@ -84,7 +82,7 @@
 }
 
 /* ==========================
-   GLASS MODULE CARD
+   MODULE CARD
 ========================== */
 
 .cm-card {
@@ -95,9 +93,6 @@
   padding: 32px;
 
   background: var(--cm-card);
-
-  backdrop-filter: blur(var(--iap-blur, 18px));
-  -webkit-backdrop-filter: blur(var(--iap-blur, 18px));
 
   border: 1px solid var(--cm-border);
   border-radius: 22px;
@@ -113,12 +108,12 @@
 
 .cm-card:hover {
   color: var(--cm-heading);
-  background: rgba(28, 42, 51, 0.65);
+  background: var(--iap-card);
 
   transform: translateY(-7px);
   border-color: var(--cm-primary);
 
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+  box-shadow: none;
 }
 
 /* ==========================
@@ -144,12 +139,12 @@
 
   transition: 0.3s ease;
 
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+  box-shadow: none;
 }
 
 .cm-card:hover .cm-icon {
   background: var(--cm-primary);
-  color: #202c33;
+  color: #f8fafc;
 }
 
 /* ==========================
@@ -198,7 +193,7 @@
 }
 
 .cm-card:focus-visible {
-  outline: 2px solid #e3c5aa;
+  outline: 2px solid #3b82f6;
   outline-offset: 4px;
 }
 

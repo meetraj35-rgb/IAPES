@@ -1,0 +1,335 @@
+/* ==========================
+   FOOTER
+========================== */
+
+.iap-footer {
+  margin: 0 16px 16px;
+  border: 1px solid #22425e;
+  border-radius: 24px;
+  background: #07192e;
+}
+
+.iap-footer p,
+.iap-footer a,
+.iap-footer .iap-footer-bottom {
+  color: #d8e6f6;
+}
+
+/* ==========================
+   ALL WEBSITE CARDS
+========================== */
+
+.hsh-page .hsh-card,
+.hsh-page .hsh-banner,
+.hsh-faq .hsh-faq-item,
+.im-card,
+.iw-sidebar,
+.iw-banner,
+.iw-stat,
+.iw-card,
+.mr-intern-hero,
+.mr-intern-stat,
+.mr-intern-sidebar,
+.mr-intern-content,
+.mr-admin-page .mr-admin-hero,
+.mr-admin-page .mr-admin-stat,
+.mr-admin-page .mr-admin-card,
+.am-hero,
+.am-stat,
+.am-panel,
+.iap-auth-container,
+.iap-admin-login-card,
+.iap-apply-panel,
+.nisar-candidate .nm-panel,
+.nisar-contact .nc-form,
+.nisar-contact .nc-info,
+.nisar-gallery .ng-card {
+
+  border-radius: 20px;
+  box-shadow: var(--iap-shadow);
+}
+
+/* ==========================
+   DASHBOARD SIDEBAR
+========================== */
+
+.iw-sidebar,
+.mr-intern-sidebar {
+  background: var(--iap-surface);
+
+  border: 1px solid var(--iap-border);
+  border-radius: 28px;
+  padding: 20px 14px;
+}
+
+.iw-sidebar {
+  top: 100px;
+}
+
+.iw-sidebar .iw-nav-link,
+.mr-intern-sidebar .mr-intern-menu {
+  border-radius: 12px;
+}
+
+.iw-sidebar .iw-nav-link:hover,
+.iw-sidebar .iw-nav-link.iw-active,
+.mr-intern-sidebar .mr-intern-menu:hover,
+.mr-intern-sidebar .mr-intern-menu.mr-intern-active {
+  background: var(--iap-rose);
+  color: var(--iap-text);
+}
+
+.iw-sidebar .iw-nav-link.iw-active i,
+.mr-intern-sidebar .mr-intern-menu.mr-intern-active i {
+  color: var(--iap-primary);
+}
+
+.mr-intern-feature,
+.mr-intern-workflow-step,
+.am-overview > div {
+  background: var(--iap-raised);
+}
+
+.mr-intern-step-circle,
+.mr-intern-navigation button {
+  color: var(--iap-button-text);
+}
+
+.mr-intern-navigation button:hover:not(:disabled) {
+  color: var(--iap-text);
+}
+
+/* ==========================
+   LOGIN AND FORM DESIGN
+========================== */
+
+.app-main input,
+.app-main select,
+.app-main textarea {
+  color-scheme: dark;
+}
+
+.app-main select option {
+  background: #0b1730;
+  color: var(--iap-text);
+}
+
+.app-main input::placeholder,
+.app-main textarea::placeholder {
+  color: var(--iap-muted);
+  opacity: 0.8;
+}
+
+.iap-auth-page .iap-auth-error {
+  color: #ffb4b4;
+}
+
+.iap-auth-page .iap-auth-success {
+  color: #a8e6bd;
+}
+
+.iap-auth-page .iap-auth-left {
+  background: var(--iap-raised);
+}
+
+.intern-login-page .iap-auth-left {
+  background: var(--iap-bg);
+}
+
+/* ==========================
+   RESPONSIVE DESIGN
+========================== */
+
+@media (max-width: 760px) {
+
+  .iap-footer {
+    margin: 0 10px 10px;
+  }
+}
+
+@media (max-width: 540px) {
+
+  .iw-sidebar,
+  .mr-intern-sidebar {
+    padding: 14px;
+  }
+}
+
+/* ==========================
+   GALLERY THEME
+========================== */
+
+/* Gallery Background */
+
+.nisar-gallery {
+  background: transparent !important;
+  color: var(--iap-text);
+  min-height: 100vh;
+  padding-top: 48px;
+  padding-bottom: 60px;
+}
+
+/* Gallery Heading */
+
+.nisar-gallery h1,
+.nisar-gallery h2,
+.nisar-gallery h3,
+.nisar-gallery h4 {
+  color: #ffffff !important;
+}
+
+/* Gallery Description */
+
+.nisar-gallery p,
+.nisar-gallery small {
+  color: #d1d9dd !important;
+}
+
+/* Gallery Filter Buttons */
+
+.nisar-gallery .ng-filters button {
+  background: var(--iap-raised) !important;
+  color: #ffffff !important;
+
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  border-radius: 30px;
+
+  transition: 0.3s ease;
+}
+
+/* Active Filter Button */
+
+.nisar-gallery .ng-filters button.active,
+.nisar-gallery .ng-filters button[aria-pressed="true"],
+.nisar-gallery .ng-filters button:hover {
+  background: #3b82f6 !important;
+  color: #f8fafc !important;
+  border-color: #3b82f6;
+}
+
+/* Gallery Cards */
+
+.nisar-gallery .ng-card {
+  background: var(--iap-card) !important;
+
+  color: #ffffff !important;
+
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  border-radius: 20px;
+
+  box-shadow: none;
+
+  overflow: hidden;
+  transition: 0.3s ease;
+}
+
+/* Gallery Card Hover */
+
+.nisar-gallery .ng-card:hover {
+  transform: translateY(-6px);
+
+  background: var(--iap-card) !important;
+
+  border-color: #3b82f6;
+
+  box-shadow: none;
+}
+
+/* Gallery Images */
+
+.nisar-gallery .ng-card img {
+  width: 100%;
+  object-fit: cover;
+  background: transparent;
+  transition: transform 0.4s ease;
+}
+
+/* Gallery Card Content */
+
+.nisar-gallery .ng-card span {
+  color: #ffffff;
+}
+
+/* Gallery Badges */
+
+.nisar-gallery .badge,
+.nisar-gallery .ng-badge {
+  background: #3b82f6 !important;
+  color: #f8fafc !important;
+
+  border: none;
+  border-radius: 20px;
+  padding: 6px 12px;
+}
+
+/* Gallery Card Body */
+
+.nisar-gallery .card-body,
+.nisar-gallery .ng-card-body,
+.nisar-gallery .ng-card-content {
+  background: transparent !important;
+  color: #ffffff !important;
+}
+.nisar-gallery .ng-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 1200px) {
+  .nisar-gallery .ng-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 992px) {
+  .nisar-gallery .ng-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .nisar-gallery .ng-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* Module colours follow the same order on all three overview pages. */
+.im-heading span,
+.cm-heading span {
+  color: var(--iap-warning);
+}
+
+:is(.im-card, .cm-card, .mr-admin-card) {
+  --accent: #60a5fa;
+  --tint: #162f56;
+}
+
+:is(.im-card, .cm-card, .mr-admin-card):nth-child(4n + 2) {
+  --accent: var(--iap-warning);
+  --tint: #382f21;
+}
+
+:is(.im-card, .cm-card, .mr-admin-card):nth-child(4n + 3) {
+  --accent: var(--iap-success);
+  --tint: #0d3438;
+}
+
+.im-grid .im-card,
+.cm-page .cm-card,
+.mr-admin-page .mr-admin-card {
+  background: var(--iap-card);
+  border-top: 3px solid var(--accent);
+}
+
+.im-card .im-icon,
+.cm-card .cm-icon,
+.mr-admin-card .mr-admin-stat-icon {
+  color: var(--accent);
+  background: var(--tint);
+}
+
+.im-card .im-card-footer,
+.cm-card .cm-card-footer,
+.iap-auth-page a:not([class*="btn"]) {
+  color: #60a5fa;
+}

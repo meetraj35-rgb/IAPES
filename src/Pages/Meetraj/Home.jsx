@@ -1,330 +1,141 @@
 import React from "react";
 import { Link } from "react-router-dom";
-
 import "../../Style/Meetraj/Home.css";
-
-// ==========================================
-// MAIN MODULES
-// ==========================================
 
 const modules = [
   {
     icon: "people-fill",
     title: "Candidate Module",
+    tag: "Recruitment",
     description:
-      "See applications, interview dates and offer letters in one place.",
+      "Manage internship applications, interview schedules and offer letters.",
     path: "/candidate-module",
   },
   {
     icon: "mortarboard-fill",
     title: "Intern Module",
+    tag: "Learning",
     description:
-      "Check your daily work, attendance, project and progress.",
+      "Track daily tasks, attendance, projects and internship progress.",
     path: "/intern-module",
   },
   {
     icon: "grid-1x2-fill",
     title: "Admin Module",
+    tag: "Management",
     description:
-      "Help candidates and interns, review their work and prepare certificates.",
+      "Manage candidates, interns, evaluations and certificates from one platform.",
     path: "/admin",
   },
 ];
-
-// ==========================================
-// INTERNSHIP PROCESS
-// ==========================================
 
 const steps = [
   {
     icon: "file-earmark-person",
     title: "Apply",
-    text: "Send your details to apply.",
+    text: "Submit your internship application.",
   },
   {
     icon: "person-video3",
     title: "Interview",
-    text: "Meet the team and hear what happens next.",
+    text: "Complete the selection process.",
   },
   {
     icon: "briefcase",
     title: "Work & Learn",
-    text: "Learn by working on real tasks and projects.",
+    text: "Gain practical project experience.",
   },
   {
     icon: "award",
     title: "Get Certified",
-    text: "Finish your work and receive your certificate.",
+    text: "Complete your internship requirements.",
   },
 ];
 
-// ==========================================
-// HOME COMPONENT
-// ==========================================
-
 function Home() {
   return (
-    <div className="mr-home">
-
-      {/* ==================================
-          HERO SECTION
-      ================================== */}
-
-      <section
-        className="mr-home-hero"
-        style={{
-          "--home-hero-image":
-            `url("${process.env.PUBLIC_URL}/images/home-hero-bg.png")`,
-          backgroundImage: `
-            linear-gradient(
-              90deg,
-              rgba(15, 28, 38, 0.95) 0%,
-              rgba(15, 28, 38, 0.65) 50%,
-              rgba(15, 28, 38, 0.40) 100%
-            ),
-            url("${process.env.PUBLIC_URL}/images/home-hero-bg.png")
-          `,
-
-          "--mobile-hero-image":
-            `url("${process.env.PUBLIC_URL}/images/mobile-hero.png")`,
-        }}
-      >
-
-        <div className="mr-hero-content">
-
-          {/* Hero Heading */}
-
+    <div className="ip-home">
+      <section className="ip-hero">
+        <div className="ip-intro">
+          <span className="ip-kicker">
+            <i className="bi bi-stars" aria-hidden="true" /> Internship to career
+          </span>
           <h1>
-            Introduction to the IAPES{" "}
-
-            <br className="mr-desktop-break" />
-
+            Introduction to the <br />IAPES <br />
             <span>Internship System</span>
           </h1>
-
-          {/* Hero Description */}
-
           <p>
-            Find clear steps for applying, learning on the job,
-            keeping track of your progress and completing an internship.
+            Discover a smarter approach to internship management, from candidate
+            selection and practical learning to progress tracking and professional
+            development.
           </p>
-
-          {/* Hero Buttons */}
-
-          <div className="mr-home-actions">
-
-            <a
-              href="#mr-modules"
-              className="mr-home-btn"
-            >
-              Explore Modules
-
-              <i className="bi bi-arrow-right" />
+          <div className="ip-actions">
+            <a href="#mr-modules" className="ip-button">
+              Explore Modules <i className="bi bi-arrow-right" aria-hidden="true" />
             </a>
-
-            <Link
-              to="/about"
-              className="mr-home-outline"
-            >
-              Learn More
-            </Link>
-
+            <Link to="/about" className="ip-button ip-outline">Learn More</Link>
           </div>
-
-        </div>
-
-      </section>
-
-
-      {/* ==================================
-          MAIN MODULES SECTION
-      ================================== */}
-
-      <section
-        className="mr-home-section"
-        id="mr-modules"
-      >
-
-        {/* Section Heading */}
-
-        <div className="mr-section-heading">
-
-          <span>OUR PLATFORM</span>
-
-          <h2>Explore Our Modules</h2>
-
-          <p>
-            Simple tools that help candidates, interns and staff at every step.
-          </p>
-
-        </div>
-
-        {/* Modules Grid */}
-
-        <div className="mr-module-grid">
-
-          {modules.map((module) => (
-
-            <article
-              className="mr-module-card"
-              key={module.title}
-            >
-
-              {/* Module Badge */}
-
-              <span
-                className={
-                  "mr-module-badge " +
-                  (
-                    module.title === "Intern Module"
-                      ? "mr-module-badge-green"
-                      : ""
-                  )
-                }
-              >
-                {
-                  module.title === "Intern Module"
-                    ? "LEARNING"
-                    : module.title === "Admin Module"
-                    ? "MANAGEMENT"
-                    : "RECRUITMENT"
-                }
-              </span>
-
-              {/* Module Icon */}
-
-              <div className="mr-module-icon">
-
-                <i className={`bi bi-${module.icon}`} />
-
-              </div>
-
-              {/* Module Title */}
-
-              <h3>{module.title}</h3>
-
-              {/* Module Description */}
-
-              <p>{module.description}</p>
-
-              {/* Module Link */}
-
-              <Link to={module.path}>
-
-                Learn More
-
-                <i className="bi bi-arrow-up-right" />
-
-              </Link>
-
-            </article>
-
-          ))}
-
-        </div>
-
-      </section>
-
-
-      {/* ==================================
-          HOW IAPES WORKS
-      ================================== */}
-
-      <section className="mr-home-section">
-
-        {/* Section Heading */}
-
-        <div className="mr-section-heading">
-
-          <span>SIMPLE PROCESS</span>
-
-          <h2>How IAPES Works</h2>
-
-          <p>
-            Four steps towards your professional journey.
-          </p>
-
-        </div>
-
-        {/* Steps Grid */}
-
-        <div className="mr-step-grid">
-
-          {steps.map((step, index) => (
-
-            <div
-              className="mr-step-card"
-              key={step.title}
-            >
-
-              {/* Step Number */}
-
-              <span className="mr-step-number">
-                0{index + 1}
-              </span>
-
-              {/* Step Icon */}
-
-              <i className={`bi bi-${step.icon}`} />
-
-              {/* Step Title */}
-
-              <h3>{step.title}</h3>
-
-              {/* Step Description */}
-
-              <p>{step.text}</p>
-
-            </div>
-
-          ))}
-
-        </div>
-
-      </section>
-
-      <section className="mr-home-section mr-home-journey">
-        <div className="mr-journey-card">
-          <div className="mr-journey-copy">
-            <span className="mr-journey-kicker">ONE CONNECTED JOURNEY</span>
-            <h2>Keep every internship step in one place</h2>
-            <p>
-              Follow applications, attendance, daily learning, tasks,
-              feedback and completion records through one organized workflow.
-            </p>
-            <ul>
-              <li><i className="bi bi-check-circle-fill" /> Know what needs attention next</li>
-              <li><i className="bi bi-check-circle-fill" /> Keep progress and feedback together</li>
-              <li><i className="bi bi-check-circle-fill" /> Find completion records when you need them</li>
-            </ul>
-            <Link to="/about" className="mr-journey-link">
-              Learn about IAPES <i className="bi bi-arrow-right" />
-            </Link>
+          <div className="ip-counts">
+            <span><strong>{modules.length}</strong> Platform modules</span>
+            <span><strong>{steps.length}</strong> Learning steps</span>
           </div>
+        </div>
+
+        <figure className="ip-team">
           <img
-            className="mr-journey-image"
-            src={`${process.env.PUBLIC_URL || ""}/images/2.png`}
-            alt="An instructor guiding interns through a project presentation"
-            loading="lazy"
+            src={process.env.PUBLIC_URL + "/images/intern-team.webp"}
+            alt="Three interns working together on a laptop"
+            width="1774"
+            height="887"
+            fetchPriority="high"
           />
+          <figcaption>
+            <i className="bi bi-mortarboard-fill" aria-hidden="true" />
+            <div>
+              <strong>From internship to career</strong>
+              <span>Recruitment · Learning · Management</span>
+            </div>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section className="ip-section" id="mr-modules">
+        <span className="ip-eyebrow">Our platform</span>
+        <h2>Explore Our Modules</h2>
+        <p>Everything you need for a complete internship lifecycle.</p>
+
+        <div className="ip-modules">
+          {modules.map((module, index) => (
+            <article key={module.path} className="ip-module">
+              <span className="ip-tag">{module.tag}</span>
+              <span className="ip-index" aria-hidden="true">0{index + 1}</span>
+              <i className={"ip-icon bi bi-" + module.icon} aria-hidden="true" />
+              <h3>{module.title}</h3>
+              <p>{module.description}</p>
+              <Link to={module.path} aria-label={"Learn more about the " + module.title}>
+                Learn More <i className="bi bi-arrow-up-right" aria-hidden="true" />
+              </Link>
+            </article>
+          ))}
         </div>
       </section>
 
-      <section className="mr-home-section mr-home-help">
-        <div className="mr-home-help-card">
-          <div>
-            <span>NEED A HAND?</span>
-            <h2>Start with a simple guide</h2>
-            <p>Find the next step, get answers, or contact the IAPES team.</p>
-          </div>
-          <div className="mr-home-help-links">
-            <Link to="/how-to-apply"><i className="bi bi-list-check" /> How to apply</Link>
-            <Link to="/faqs"><i className="bi bi-question-circle" /> Frequently asked questions</Link>
-            <Link to="/contact"><i className="bi bi-chat-dots" /> Contact us</Link>
-          </div>
-        </div>
-      </section>
+      <section className="ip-section">
+        <span className="ip-eyebrow">Simple process</span>
+        <h2>How IAPES Works</h2>
+        <p>Four steps towards your professional journey.</p>
 
+        <ol className="ip-steps">
+          {steps.map((step, index) => (
+            <li key={step.title}>
+              <span className="ip-tag" aria-hidden="true">0{index + 1}</span>
+              <i className={"ip-icon bi bi-" + step.icon} aria-hidden="true" />
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
     </div>
   );
 }

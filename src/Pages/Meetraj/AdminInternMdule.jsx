@@ -211,35 +211,21 @@ function AdminInternMdule() {
           ))}
         </div>
 
-        {/* Sidebar + Module Content */}
+        {/* Module navigation + full-width content */}
         <div className="mr-intern-layout">
 
-          <aside className="mr-intern-sidebar">
-            <div className="mr-intern-sidebar-heading">
-              <i className="bi bi-grid"></i>
-              Management Modules
-            </div>
-
-            {internModules.map((module, index) => (
-              <button
-                key={module.title}
-                className={`mr-intern-menu ${
-                  activeModule === index ? "mr-intern-active" : ""
-                }`}
-                onClick={() => setActiveModule(index)}
-                aria-pressed={activeModule === index}
-              >
-                <i className={`bi bi-${module.icon}`}></i>
-                <span>{module.title}</span>
-                <i className="bi bi-chevron-right"></i>
-              </button>
-            ))}
-
-            <Link to="/admin" className="mr-intern-back">
-              <i className="bi bi-arrow-left"></i>
-              Back to Admin
+          <div className="iap-module-toolbar">
+            <Link to="/admin" className="iap-fullpage-back">
+              <i className="bi bi-arrow-left" aria-hidden="true" /> Back to Admin
             </Link>
-          </aside>
+            <label htmlFor="admin-intern-module-select">Management Modules</label>
+            <select id="admin-intern-module-select" value={activeModule}
+              onChange={(event) => setActiveModule(Number(event.target.value))}>
+              {internModules.map((module, index) => (
+                <option key={module.title} value={index}>{module.title}</option>
+              ))}
+            </select>
+          </div>
 
           {/* Dynamic Content */}
           <section className="mr-intern-content">

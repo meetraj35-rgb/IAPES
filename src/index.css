@@ -1,38 +1,57 @@
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./Style/fonts/inter-latin-wght-normal.woff2") format("woff2");
+}
+
+:root {
+  --ip-width: min(86.2%, 1200px);
+  --ip-font: "Inter", "Segoe UI", sans-serif;
+}
+
+@media (max-width: 960px) {
+  :root { --ip-width: calc(100% - 40px); }
+}
+@media (max-width: 760px) {
+  :root { --ip-width: calc(100% - 24px); }
+}
+
 :root {
   color-scheme: dark;
 
-  --iap-bg: transparent;
-  --iap-card: rgba(28, 42, 51, 0.72);
-  --iap-surface: rgba(35, 48, 56, 0.76);
-  --iap-raised: rgba(224, 231, 233, 0.12);
+  --iap-bg: #041125;
+  --iap-card: #111d36;
+  --iap-surface: #13203a;
+  --iap-raised: #1d304f;
 
-  --iap-text: #f5f6f6;
-  --iap-muted: #d1d9dd;
-  --iap-border: rgba(232, 240, 242, 0.22);
-  --iap-control-border: rgba(232, 240, 242, 0.46);
+  --iap-text: #f4f7ff;
+  --iap-muted: #a5b5cf;
+  --iap-border: #2a3c5a;
+  --iap-control-border: #43689a;
 
-  --iap-primary: #e3c5aa;
-  --iap-primary-hover: #f6dfca;
-  --iap-navbar: rgba(34, 46, 53, 0.76);
+  --iap-primary: #3b82f6;
+  --iap-primary-hover: #60a5fa;
+  --iap-navbar: #101d34;
 
   --iap-mauve: var(--iap-primary);
-  --iap-rose: rgba(226, 198, 175, 0.22);
+  --iap-rose: #1a335c;
   --iap-taupe: var(--iap-border);
 
-  --iap-button: #e3c5aa;
-  --iap-button-text: #202c33;
-  --iap-focus: #f6dfca;
+  --iap-button: #2563eb;
+  --iap-button-text: #ffffff;
+  --iap-focus: #fbbf24;
 
-  --iap-badge-bg: #f0d9b7;
-  --iap-badge-text: #49351f;
-  --iap-badge-border: #d7b68e;
+  --iap-badge-bg: #362e20;
+  --iap-badge-text: #fde68a;
+  --iap-badge-border: #675229;
 
-  --iap-success: #8fe0b2;
-  --iap-danger: #ffb4b4;
-  --iap-warning: #f1d6a0;
+  --iap-success: #34d399;
+  --iap-danger: #fca5a5;
+  --iap-warning: #fbbf24;
 
-  --iap-shadow: 0 10px 32px rgba(7, 16, 23, 0.19);
-  --iap-blur: px;
+  --iap-shadow: none;
 }
 
 /* Global CSS */
@@ -49,11 +68,7 @@ html {
 
 body {
   margin: 0;
-  background-color: #263742;
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-  background-repeat: no-repeat;
+  background-color: var(--iap-bg);
 
   color: var(--iap-text);
   font-family: "Segoe UI", Arial, sans-serif;

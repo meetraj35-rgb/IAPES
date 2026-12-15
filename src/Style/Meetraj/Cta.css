@@ -1,132 +1,70 @@
-.mr-cta {
-  background: var(--iap-bg);
-  padding: 65px 6%;
-  font-family: "Poppins", "Segoe UI", sans-serif;
-  color: var(--iap-text);
-}
-
-.mr-cta-container {
-  max-width: 1200px;
-  margin: auto;
-  padding: 65px 25px;
-  border: 1px solid var(--iap-border);
-  border-radius: 24px;
+.ip-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-block: clamp(40px, 4.7vw, 66px) clamp(28px, 2.85vw, 40px);
+  border-radius: clamp(20px, 2.25vw, 32px);
+  border: 1px solid #1a536e;
+  border-bottom: 5px solid var(--blue);
+  background: #061c2c;
   text-align: center;
-  background: radial-gradient(
-    ellipse at 50% 0%,
-    rgba(37, 40, 45, 0.05),
-    transparent 75%
-  ), var(--iap-surface);
 }
-
-.mr-cta-icon {
-  width: 65px;
-  height: 65px;
+.ip-cta img, .ip-cta::after {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.ip-cta::after {
+  content: "";
+  background: linear-gradient(90deg, #02102352, #03142685 37%, #03142685 64%, #02102308);
+  z-index: -1;
+}
+.ip-cta-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: min(38vw, 530px);
+  padding: clamp(32px, 4vw, 56px) 16px;
+}
+.ip-cta-copy > i {
   display: grid;
   place-items: center;
-  margin: 0 auto 22px;
-  border-radius: 18px;
-  color: var(--mr-accent, var(--iap-button));
-  background: var(--iap-raised);
-  font-size: 29px;
+  font-size: clamp(23px, 2.15vw, 31px);
+  width: 2em;
+  aspect-ratio: 1;
+  border-radius: .55em;
+  background: #087ae1;
+  color: white;
+  border: 1px solid #61bbff;
 }
-
-.mr-cta-label {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  color: var(--mr-accent, var(--iap-button));
+.ip-cta-label {
+  margin-top: 2em;
+  color: #fff;
+  letter-spacing: .24em;
 }
-
-.mr-cta h2 {
-  margin: 18px 0;
-  font-size: clamp(30px, 5vw, 48px);
+.ip-cta h2 {
+  font-size: clamp(29px, 3.2vw, 45px);
   line-height: 1.25;
-  font-weight: 800;
-  color: var(--iap-text);
+  margin: .4em 0;
 }
+.ip-cta p { max-width: min(41vw, 550px); color: #fff; line-height: 1.75; }
+.ip-cta .ip-actions { justify-content: center; }
+.ip-cta .ip-button { min-width: min(11.5vw, 162px); }
 
-.mr-cta h2 span {
-  color: var(--mr-accent, var(--iap-button));
+@media (max-width: 960px) {
+  .ip-cta p { max-width: 52%; }
 }
-
-.mr-cta p {
-  color: var(--iap-muted);
-  max-width: 580px;
-  margin: 0 auto 30px;
-  line-height: 1.8;
-}
-
-.mr-cta-buttons {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-.mr-cta-primary,
-.mr-cta-secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 28px;
-  border-radius: 9px;
-  text-decoration: none;
-  font-weight: 600;
-  transition: 0.3s;
-}
-
-.mr-cta-primary {
-  background: var(--iap-mauve);
-  border: 1px solid var(--iap-mauve);
-  color: var(--iap-button-text);
-}
-
-.mr-cta-secondary {
-  border: 1px solid var(--iap-border);
-  background: var(--iap-surface);
-  color: var(--iap-text);
-}
-
-.mr-cta-primary:hover {
-  transform: translateY(-4px);
-  background: var(--iap-rose);
-  border-color: var(--iap-rose);
-  color: var(--iap-text);
-}
-
-.mr-cta-secondary:hover {
-  transform: translateY(-4px);
-  background: var(--iap-raised);
-}
-.mr-cta-container {
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-
-  border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.20);
-
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.30);
-
-  overflow: hidden;
-  backdrop-filter: none;
-}
-
-@media (max-width: 768px) {
-  .mr-cta-container {
-    background-position: center;
-    padding: 50px 20px;
-    border-radius: 16px;
-  }
-}
-/* Hide CTA background image on mobile */
-@media screen and (max-width: 768px) {
-
-  .mr-cta-container {
-    background-color: #172630 !important;
-    background-size: unset;
-    backdrop-filter: none;
-  }
-
+@media (max-width: 760px) {
+  .ip-cta img { height: auto; object-fit: contain; }
+  .ip-cta::after { background: linear-gradient(transparent 20vw, #061c2c 40vw); }
+  .ip-cta-copy { padding: 31vw 16px 30px; }
+  .ip-cta h2 { font-size: clamp(23px, 6.9vw, 34px); }
+  .ip-cta p { max-width: 40ch; }
+  .ip-cta-label { margin-top: 18px; }
+  .ip-cta .ip-button { min-width: 116px; }
 }

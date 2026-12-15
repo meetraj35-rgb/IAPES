@@ -1,5 +1,5 @@
 .iap-apply {
-  background: radial-gradient(ellipse at 90% 0%, var(--iap-glow, #222452), transparent 45%), var(--iap-bg);
+  background: var(--iap-bg);
   color: var(--iap-text);
   padding: clamp(24px, 5vw, 72px) 5%;
 }

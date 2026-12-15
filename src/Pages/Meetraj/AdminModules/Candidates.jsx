@@ -505,7 +505,7 @@ export default function Candidates() {
             <div>
 
               <h2>
-                {loading || error && !candidates.length
+                {loading || (error && !candidates.length)
                   ? "—"
                   : item.value}
               </h2>
