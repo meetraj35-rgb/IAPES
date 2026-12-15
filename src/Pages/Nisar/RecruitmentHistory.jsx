@@ -1,7 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import { Link } from "react-router-dom";
 
-import CandidateSidebar from "../../Components/CandidateSidebar";
 import supabase from "../../config/supabase";
 
 import "../../Style/Nisar/RecruitmentHistory.css";
@@ -305,12 +304,6 @@ export default function RecruitmentHistory() {
     <div className="nrh-page">
 
       <div className="nrh-layout">
-
-        {/* Candidate Sidebar */}
-
-        <aside className="nrh-sidebar">
-          <CandidateSidebar />
-        </aside>
 
         <main className="nrh-content">
 

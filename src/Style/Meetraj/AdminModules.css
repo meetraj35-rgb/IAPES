@@ -123,7 +123,7 @@
 .mr-admin-page .mr-admin-stat:hover {
   border-color: var(--iap-primary);
   transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(35, 84, 184, 0.08);
+  box-shadow: none;
 }
 
 /* Statistics and Module Icons */
@@ -269,14 +269,14 @@
   background: var(--iap-card);
   border: 1px solid var(--iap-border);
   border-radius: 15px;
-  box-shadow: 0 4px 15px rgba(20, 38, 62, 0.03);
+  box-shadow: none;
   transition: 0.3s ease;
 }
 
 .mr-admin-page .mr-admin-card:hover {
   transform: translateY(-5px);
   border-color: var(--iap-primary);
-  box-shadow: 0 12px 30px rgba(35, 84, 184, 0.1);
+  box-shadow: none;
 }
 
 /* =========================
@@ -631,7 +631,6 @@
   display: none;
 }
 
-
 /* ======================================
    FOUR CARDS PER ROW
 ====================================== */
@@ -642,7 +641,6 @@
   gap: 24px;
   align-items: stretch;
 }
-
 
 /* ======================================
    MODULE CARDS
@@ -663,8 +661,6 @@
   border: 1px solid var(--iap-border);
   border-radius: 18px;
 
-  backdrop-filter: blur(10px);
-
   box-shadow: none;
   transition: 0.3s ease;
 }
@@ -672,9 +668,8 @@
 .mr-admin-page .mr-admin-card:hover {
   transform: translateY(-5px);
   border-color: #3b82f6;
-  box-shadow: 0 10px 25px rgb(0 0 0 / 15%);
+  box-shadow: none;
 }
-
 
 /* ======================================
    CARD ICON
@@ -691,7 +686,7 @@
   width: 60px;
   height: 60px;
 
-  background: rgb(255 255 255 / 10%);
+  background: var(--iap-raised);
   border: 1px solid rgb(255 255 255 / 20%);
   border-radius: 15px;
 
@@ -704,14 +699,13 @@
 }
 
 .mr-admin-page .mr-admin-card:hover .mr-admin-stat-icon {
-  background: rgb(255 255 255 / 15%);
+  background: #2a405e;
   border-color: #3b82f6;
 }
 
 .mr-admin-page .mr-admin-card:hover .mr-admin-stat-icon i {
   color: #3b82f6;
 }
-
 
 /* ======================================
    HIDE UNNECESSARY CONTENT
@@ -735,7 +729,6 @@
   display: none;
 }
 
-
 /* ======================================
    CARD HEADING AND DESCRIPTION
 ====================================== */
@@ -754,7 +747,6 @@
   line-height: 1.8;
   margin: 0 0 24px;
 }
-
 
 /* ======================================
    EXPLORE MODULE LINK
@@ -802,7 +794,6 @@
   transform: translateX(5px);
 }
 
-
 /* ======================================
    LAPTOP RESPONSIVE
 ====================================== */
@@ -814,7 +805,6 @@
   }
 
 }
-
 
 /* ======================================
    TABLET RESPONSIVE
@@ -832,7 +822,6 @@
   }
 
 }
-
 
 /* ======================================
    MOBILE RESPONSIVE

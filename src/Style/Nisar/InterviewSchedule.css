@@ -1,11 +1,11 @@
 /* ==========================================
    IAPES - INTERVIEW SCHEDULE
-   ORIGINAL GLASSMORPHISM THEME
+   SOLID NAVY
 ========================================== */
 
 .nis-page {
-  --nis-card: rgba(17, 29, 54, 0.92);
-  --nis-border: rgba(232, 240, 242, 0.22);
+  --nis-card: var(--iap-card);
+  --nis-border: var(--iap-border);
   --nis-primary: #3b82f6;
   --nis-text: #f5f6f6;
   --nis-muted: #d1d9dd;
@@ -57,8 +57,6 @@
   border: 1px solid var(--nis-border);
   border-radius: 22px;
 
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 }
 
 .nis-hero span {
@@ -108,8 +106,6 @@
   border: 1px solid var(--nis-border);
   border-radius: 18px;
 
-  backdrop-filter: blur(16px);
-
   transition: 0.2s ease;
 }
 
@@ -126,7 +122,7 @@
   height: 48px;
 
   color: var(--nis-primary);
-  background: rgba(59, 130, 246, 0.15);
+  background: #162f56;
 
   border-radius: 12px;
 
@@ -160,8 +156,6 @@
   border: 1px solid var(--nis-border);
   border-radius: 20px;
 
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 }
 
 .nis-toolbar {
@@ -234,7 +228,7 @@
   gap: 10px;
   padding: 0 14px;
 
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--iap-raised);
 
   border: 1px solid var(--nis-border);
   border-radius: 10px;
@@ -289,7 +283,7 @@
 .nis-card {
   min-width: 0;
 
-  background: rgba(19, 32, 58, 0.94);
+  background: var(--iap-surface);
 
   border: 1px solid var(--nis-border);
   border-radius: 18px;
@@ -308,11 +302,7 @@
 .nis-card-date {
   padding: 24px;
 
-  background: linear-gradient(
-    135deg,
-    rgba(59, 130, 246, 0.18),
-    rgba(59, 130, 246, 0.05)
-  );
+  background: var(--iap-surface);
 
   border-bottom: 1px solid var(--nis-border);
 
@@ -402,7 +392,7 @@
   padding: 7px 12px;
   margin-bottom: 12px;
 
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--iap-raised);
   color: var(--nis-text);
 
   border: 1px solid var(--nis-border);
@@ -414,22 +404,22 @@
 
 .nis-scheduled {
   color: #fde68a;
-  background: rgba(250, 204, 21, 0.12);
+  background: #382f21;
 }
 
 .nis-completed {
   color: #93c5fd;
-  background: rgba(96, 165, 250, 0.12);
+  background: #162f56;
 }
 
 .nis-selected {
   color: #86efac;
-  background: rgba(34, 197, 94, 0.12);
+  background: #0d3438;
 }
 
 .nis-rejected {
   color: #fca5a5;
-  background: rgba(239, 68, 68, 0.12);
+  background: #392033;
 }
 
 /* ==========================================
@@ -440,7 +430,7 @@
   padding: 16px;
   margin-top: 18px;
 
-  background: rgba(59, 130, 246, 0.06);
+  background: #162f56;
 
   border: 1px solid var(--nis-border);
   border-radius: 12px;
@@ -498,7 +488,7 @@
   padding: 20px;
   margin-bottom: 20px;
 
-  background: rgba(239, 68, 68, 0.12);
+  background: #392033;
   color: #fca5a5;
 
   border: 1px solid rgba(239, 68, 68, 0.30);

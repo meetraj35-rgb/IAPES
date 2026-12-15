@@ -1,8 +1,7 @@
 /* =========================================
    IAPES - CONTACT ENQUIRIES
-   ORIGINAL GLASSMORPHISM THEME
+   SOLID NAVY
 ========================================= */
-
 
 /* =========================================
    THEME VARIABLES
@@ -10,15 +9,15 @@
 
 .ce-page,
 .ce-dialog {
-  --ce-card: rgba(17, 29, 54, 0.92);
-  --ce-raised: rgba(255, 255, 255, 0.08);
+  --ce-card: var(--iap-card);
+  --ce-raised: var(--iap-raised);
 
   --ce-text: #f5f6f6;
   --ce-muted: #d1d9dd;
   --ce-primary: #3b82f6;
   --ce-hover: #f6dfca;
 
-  --ce-border: rgba(232, 240, 242, 0.22);
+  --ce-border: var(--iap-border);
 
   --ce-shadow:
     0 10px 32px rgba(0, 0, 0, 0.22);
@@ -31,7 +30,6 @@
 .ce-dialog * {
   box-sizing: border-box;
 }
-
 
 /* =========================================
    MAIN PAGE
@@ -53,7 +51,6 @@
 
   margin: auto;
 }
-
 
 /* =========================================
    BACK BUTTON
@@ -77,7 +74,6 @@
   color: var(--ce-hover);
 }
 
-
 /* =========================================
    HERO SECTION
 ========================================= */
@@ -91,17 +87,10 @@
   padding: 28px;
   margin-bottom: 25px;
 
-  background: linear-gradient(
-    145deg,
-    rgba(25, 43, 75, 0.78),
-    rgba(9, 19, 40, 0.94)
-  );
+  background: var(--iap-surface);
 
   border: 1px solid var(--ce-border);
   border-radius: 22px;
-
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 
   box-shadow: var(--ce-shadow);
 }
@@ -115,7 +104,7 @@
 
   flex-shrink: 0;
 
-  background: rgba(59, 130, 246, 0.12);
+  background: #162f56;
   color: var(--ce-primary);
 
   border: 1px solid var(--ce-border);
@@ -155,7 +144,6 @@
 
   margin: 0;
 }
-
 
 /* =========================================
    BUTTONS
@@ -203,7 +191,7 @@
 }
 
 .ce-outline:hover:not(:disabled) {
-  background: rgba(59, 130, 246, 0.18);
+  background: #1c3965;
   color: var(--ce-primary);
 }
 
@@ -214,7 +202,6 @@
 
   cursor: not-allowed;
 }
-
 
 /* =========================================
    STATISTICS GRID
@@ -245,9 +232,6 @@
   border: 1px solid var(--ce-border);
   border-radius: 18px;
 
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-
   box-shadow: var(--ce-shadow);
 
   transition: 0.25s ease;
@@ -273,26 +257,25 @@
   font-size: 24px;
 }
 
-
 /* Statistics Icon Colours */
 
 .ce-cream {
-  background: rgba(59, 130, 246, 0.15);
+  background: #162f56;
   color: #3b82f6;
 }
 
 .ce-yellow {
-  background: rgba(250, 204, 21, 0.15);
+  background: #382f21;
   color: #fde68a;
 }
 
 .ce-blue {
-  background: rgba(96, 165, 250, 0.15);
+  background: #162f56;
   color: #93c5fd;
 }
 
 .ce-green {
-  background: rgba(34, 197, 94, 0.15);
+  background: #0d3438;
   color: #86efac;
 }
 
@@ -313,9 +296,8 @@
   margin: 0;
 }
 
-
 /* =========================================
-   MAIN GLASS PANEL
+   MAIN PANEL
 ========================================= */
 
 .ce-panel {
@@ -328,12 +310,8 @@
   border: 1px solid var(--ce-border);
   border-radius: 20px;
 
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-
   box-shadow: var(--ce-shadow);
 }
-
 
 /* =========================================
    SEARCH AND FILTER TOOLBAR
@@ -370,7 +348,6 @@
 
   min-width: 0;
 }
-
 
 /* Search Box */
 
@@ -420,7 +397,6 @@
   border-color: var(--ce-primary);
 }
 
-
 /* Status Filter */
 
 .ce-filter {
@@ -452,7 +428,6 @@
   margin-bottom: 16px;
 }
 
-
 /* =========================================
    ENQUIRIES TABLE
 ========================================= */
@@ -482,7 +457,7 @@
 }
 
 .ce-table thead {
-  background: rgba(59, 130, 246, 0.10);
+  background: #162f56;
 }
 
 .ce-table th {
@@ -515,17 +490,16 @@
 }
 
 .ce-table tbody tr:nth-child(even) {
-  background: rgba(255, 255, 255, 0.03);
+  background: #182845;
 }
 
 .ce-table tbody tr:hover {
-  background: rgba(59, 130, 246, 0.07);
+  background: #162f56;
 }
 
 .ce-table tbody tr:last-child td {
   border-bottom: none;
 }
-
 
 /* =========================================
    SENDER AVATAR
@@ -549,7 +523,7 @@
 
   flex-shrink: 0;
 
-  background: rgba(59, 130, 246, 0.14);
+  background: #162f56;
   color: var(--ce-primary);
 
   border: 1px solid
@@ -560,7 +534,6 @@
   font-size: 18px;
   font-weight: 750;
 }
-
 
 /* =========================================
    STATUS BADGES
@@ -582,7 +555,7 @@
 }
 
 .ce-status-new {
-  background: rgba(250, 204, 21, 0.12);
+  background: #382f21;
   color: #fde68a;
 
   border: 1px solid
@@ -590,7 +563,7 @@
 }
 
 .ce-status-read {
-  background: rgba(96, 165, 250, 0.12);
+  background: #162f56;
   color: #93c5fd;
 
   border: 1px solid
@@ -598,13 +571,12 @@
 }
 
 .ce-status-replied {
-  background: rgba(34, 197, 94, 0.12);
+  background: #0d3438;
   color: #86efac;
 
   border: 1px solid
     rgba(34, 197, 94, 0.30);
 }
-
 
 /* =========================================
    TABLE ACTION BUTTONS
@@ -628,7 +600,7 @@
 
   flex-shrink: 0;
 
-  background: rgba(59, 130, 246, 0.12);
+  background: #162f56;
   color: var(--ce-primary);
 
   border: 1px solid
@@ -650,7 +622,6 @@
   background: var(--ce-primary);
   color: #f8fafc;
 }
-
 
 /* =========================================
    ENQUIRY POPUP
@@ -678,8 +649,7 @@
 
   border-radius: 22px;
 
-  box-shadow:
-    0 25px 80px rgba(0, 0, 0, 0.60);
+  box-shadow: none;
 
   scrollbar-width: thin;
 
@@ -690,8 +660,6 @@
 .ce-dialog::backdrop {
   background: rgba(8, 17, 25, 0.80);
 
-  backdrop-filter: blur(7px);
-  -webkit-backdrop-filter: blur(7px);
 }
 
 .ce-dialog[open] {
@@ -711,7 +679,6 @@
   }
 
 }
-
 
 /* =========================================
    POPUP HEADER
@@ -753,7 +720,6 @@
   margin: 0;
 }
 
-
 /* =========================================
    POPUP BODY
 ========================================= */
@@ -761,7 +727,6 @@
 .ce-dialog-body {
   padding: 25px;
 }
-
 
 /* =========================================
    SENDER PROFILE
@@ -791,7 +756,7 @@
 
   flex-shrink: 0;
 
-  background: rgba(59, 130, 246, 0.14);
+  background: #162f56;
   color: var(--ce-primary);
 
   border: 1px solid
@@ -824,7 +789,6 @@
 
   margin: 0 0 8px;
 }
-
 
 /* =========================================
    FORM FIELDS
@@ -894,7 +858,6 @@
   border-color: var(--ce-primary);
 }
 
-
 /* =========================================
    ENQUIRY MESSAGE BOX
 ========================================= */
@@ -929,7 +892,6 @@
   margin: 0;
 }
 
-
 /* =========================================
    STATUS MANAGEMENT
 ========================================= */
@@ -938,14 +900,13 @@
   padding: 20px;
   margin-top: 20px;
 
-  background: rgba(59, 130, 246, 0.06);
+  background: #162f56;
 
   border: 1px solid
     rgba(59, 130, 246, 0.25);
 
   border-radius: 14px;
 }
-
 
 /* =========================================
    POPUP FOOTER
@@ -970,7 +931,6 @@
   border-top: 1px solid var(--ce-border);
 }
 
-
 /* =========================================
    SUCCESS AND ERROR MESSAGES
 ========================================= */
@@ -987,7 +947,7 @@
 }
 
 .ce-success {
-  background: rgba(34, 197, 94, 0.12);
+  background: #0d3438;
   color: #86efac;
 
   border: 1px solid
@@ -995,13 +955,12 @@
 }
 
 .ce-error {
-  background: rgba(239, 68, 68, 0.12);
+  background: #392033;
   color: #fca5a5;
 
   border: 1px solid
     rgba(239, 68, 68, 0.30);
 }
-
 
 /* =========================================
    EMPTY AND LOADING STATES
@@ -1056,7 +1015,6 @@
 
 }
 
-
 /* =========================================
    KEYBOARD FOCUS
 ========================================= */
@@ -1070,7 +1028,6 @@
   outline: 2px solid var(--ce-primary);
   outline-offset: 3px;
 }
-
 
 /* =========================================
    TABLET RESPONSIVE
@@ -1086,7 +1043,6 @@
   }
 
 }
-
 
 /* =========================================
    MOBILE RESPONSIVE
@@ -1211,7 +1167,6 @@
   }
 
 }
-
 
 /* =========================================
    REDUCED MOTION

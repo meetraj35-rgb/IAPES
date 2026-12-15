@@ -7,9 +7,10 @@ import "bootstrap/dist/css/bootstrap.min.css";
 
 import App from "./App";
 
-import "./Style/GlassTheme.css";
-import "./Style/Nisar/CandidateGlass.css";
+import "./Style/Navy.css";
+import "./Style/Nisar/CandidateLayout.css";
 import "./Style/Responsive.css";
+import "./Style/FullPageModules.css";
 import reportWebVitals from "./reportWebVitals";
 
 localStorage.removeItem("iapes-theme");

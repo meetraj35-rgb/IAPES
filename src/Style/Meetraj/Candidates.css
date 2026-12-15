@@ -3,7 +3,7 @@
 .mc-page {
   --mc-card: var(--iap-card, #0d1931);
   --mc-accent: #3b82f6;
-  --mc-border: rgb(255 255 255 / 18%);
+  --mc-border: var(--iap-border);
   --mc-text: #ffffff;
   --mc-muted: #cbd5e1;
 
@@ -19,7 +19,6 @@
   box-sizing: border-box;
 }
 
-
 /* Hero Section */
 
 .mc-hero {
@@ -32,7 +31,6 @@
   margin-bottom: 22px;
 
   background: var(--mc-card);
-  backdrop-filter: blur(10px);
   border: 1px solid var(--mc-border);
   border-radius: 16px;
 }
@@ -67,14 +65,13 @@
   height: 75px;
   flex-shrink: 0;
 
-  background: rgb(255 255 255 / 10%);
+  background: var(--iap-raised);
   border: 1px solid var(--mc-border);
   border-radius: 14px;
 
   color: var(--mc-accent);
   font-size: 36px;
 }
-
 
 /* Statistics Cards */
 
@@ -93,7 +90,6 @@
   padding: 20px;
 
   background: var(--mc-card);
-  backdrop-filter: blur(10px);
 
   border: 1px solid var(--mc-border);
   border-radius: 14px;
@@ -115,7 +111,7 @@
   height: 48px;
   flex-shrink: 0;
 
-  background: rgb(255 255 255 / 10%);
+  background: var(--iap-raised);
   border-radius: 10px;
 
   color: var(--mc-accent);
@@ -134,7 +130,6 @@
   margin: 0;
 }
 
-
 /* Content Panels */
 
 .mc-panel {
@@ -144,7 +139,6 @@
   margin-bottom: 22px;
 
   background: var(--mc-card);
-  backdrop-filter: blur(10px);
 
   border: 1px solid var(--mc-border);
   border-radius: 16px;
@@ -165,7 +159,6 @@
 .mc-panel h2 i {
   color: var(--mc-accent);
 }
-
 
 /* Form */
 
@@ -196,7 +189,7 @@
 
   padding: 12px 14px;
 
-  background: rgb(255 255 255 / 7%);
+  background: var(--iap-raised);
 
   border: 1px solid var(--mc-border);
   border-radius: 9px;
@@ -221,7 +214,6 @@
   background: #081329;
   color: #ffffff;
 }
-
 
 /* Form Buttons */
 
@@ -270,9 +262,8 @@
 }
 
 .mc-reset:hover {
-  background: rgb(255 255 255 / 10%);
+  background: var(--iap-raised);
 }
-
 
 /* Table Heading */
 
@@ -302,7 +293,6 @@
   width: 145px;
 }
 
-
 /* Candidates Table */
 
 .mc-table-wrapper {
@@ -317,7 +307,7 @@
 }
 
 .mc-table th {
-  background: rgb(255 255 255 / 10%);
+  background: var(--iap-raised);
   color: var(--mc-accent);
 
   padding: 15px;
@@ -333,9 +323,8 @@
 }
 
 .mc-table tr:hover td {
-  background: rgb(255 255 255 / 5%);
+  background: #182845;
 }
-
 
 /* Status */
 
@@ -347,25 +336,24 @@
   font-weight: 600;
 
   color: #93c5fd;
-  background: rgb(59 130 246 / 15%);
+  background: #162f56;
 }
 
 .mc-status.selected {
   color: #86efac;
-  background: rgb(34 197 94 / 15%);
+  background: #0d3438;
 }
 
 .mc-status.rejected {
   color: #fca5a5;
-  background: rgb(239 68 68 / 15%);
+  background: #392033;
 }
 
 .mc-status.shortlisted,
 .mc-status.interviewed {
   color: #fde68a;
-  background: rgb(245 158 11 / 15%);
+  background: #382f21;
 }
-
 
 /* Edit and Delete Buttons */
 
@@ -385,12 +373,12 @@
 }
 
 .mc-edit {
-  background: rgb(59 130 246 / 15%);
+  background: #162f56;
   color: #93c5fd;
 }
 
 .mc-delete {
-  background: rgb(239 68 68 / 15%);
+  background: #392033;
   color: #fca5a5;
 }
 
@@ -403,7 +391,6 @@
   background: #dc2626;
   color: #ffffff;
 }
-
 
 /* Empty Records */
 
@@ -422,7 +409,6 @@
   margin: 12px 0 0;
 }
 
-
 /* Tablet Responsive */
 
 @media (max-width: 1200px) {
@@ -430,7 +416,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-
 
 /* Mobile Responsive */
 
@@ -492,14 +477,13 @@
 .mc-panel {
   background: var(--iap-card, #0d1931) !important;
   border: 1px solid rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(10px);
 }
 
 /* Input Fields */
 
 .mc-page input,
 .mc-page select {
-  background: rgba(255, 255, 255, 0.07);
+  background: var(--iap-raised);
   border: 1px solid rgba(255, 255, 255, 0.18);
   color: #ffffff;
 }

@@ -1,5 +1,5 @@
 .af-page {
-  --cm-bg: #EFF4F9;
+  --cm-bg: var(--iap-bg);
   --cm-card: #FFFFFF;
   --cm-border: #D9E2EF;
   --cm-primary: #2149AC;
@@ -7,8 +7,8 @@
   --cm-icon-bg: #E7EEFA;
   --cm-heading: #13243B;
   --cm-muted: #52657E;
-  --cm-shadow: 0 4px 16px rgba(33, 73, 172, 0.08);
-  --cm-light: #F3F7FB;
+  --cm-shadow: none;
+  --cm-light: var(--iap-raised);
   --cm-success: #22C55E;
 
   padding: 20px;

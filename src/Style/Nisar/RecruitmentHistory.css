@@ -1,11 +1,11 @@
 /* ==========================================
    IAPES - RECRUITMENT HISTORY
-   ORIGINAL GLASSMORPHISM THEME
+   SOLID NAVY
 ========================================== */
 
 .nrh-page {
-  --nrh-card: rgba(17, 29, 54, 0.92);
-  --nrh-border: rgba(232, 240, 242, 0.22);
+  --nrh-card: var(--iap-card);
+  --nrh-border: var(--iap-border);
   --nrh-primary: #3b82f6;
   --nrh-text: #f5f6f6;
   --nrh-muted: #d1d9dd;
@@ -59,8 +59,6 @@
   border: 1px solid var(--nrh-border);
   border-radius: 22px;
 
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 }
 
 .nrh-hero span {
@@ -111,8 +109,6 @@
   border: 1px solid var(--nrh-border);
   border-radius: 18px;
 
-  backdrop-filter: blur(16px);
-
   transition: 0.25s ease;
 }
 
@@ -128,7 +124,7 @@
   width: 48px;
   height: 48px;
 
-  background: rgba(59, 130, 246, 0.15);
+  background: #162f56;
   color: var(--nrh-primary);
 
   border-radius: 12px;
@@ -165,7 +161,6 @@
   border: 1px solid var(--nrh-border);
   border-radius: 20px;
 
-  backdrop-filter: blur(16px);
 }
 
 .nrh-toolbar {
@@ -207,7 +202,7 @@
   gap: 10px;
   padding: 0 14px;
 
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--iap-raised);
 
   border: 1px solid var(--nrh-border);
   border-radius: 10px;
@@ -283,7 +278,7 @@
 
   width: 2px;
 
-  background: rgba(59, 130, 246, 0.30);
+  background: #1c3965;
 }
 
 .nrh-event {
@@ -345,7 +340,7 @@
 
   padding: 22px;
 
-  background: rgba(19, 32, 58, 0.94);
+  background: var(--iap-surface);
 
   border: 1px solid var(--nrh-border);
   border-radius: 16px;
@@ -407,7 +402,7 @@
   padding: 12px;
   margin-bottom: 16px;
 
-  background: rgba(255, 255, 255, 0.05);
+  background: #182845;
 
   border: 1px solid var(--nrh-border);
   border-radius: 8px;
@@ -441,7 +436,7 @@
 
   padding: 7px 12px;
 
-  background: rgba(59, 130, 246, 0.12);
+  background: #162f56;
   color: var(--nrh-primary);
 
   border: 1px solid
@@ -520,7 +515,7 @@
   padding: 20px;
   margin-bottom: 20px;
 
-  background: rgba(239, 68, 68, 0.12);
+  background: #392033;
   color: #fca5a5;
 
   border: 1px solid

@@ -1,14 +1,14 @@
 /* =========================================
    IAPES INTERNS DIRECTORY
-   DARK GLASSMORPHISM THEME
+   SOLID NAVY
 ========================================= */
 
 .idg-page,
 .idg-dialog {
   --idg-bg: #081329;
-  --idg-card: rgba(17, 29, 54, 0.92);
-  --idg-raised: rgba(255, 255, 255, 0.08);
-  --idg-border: rgba(232, 240, 242, 0.22);
+  --idg-card: var(--iap-card);
+  --idg-raised: var(--iap-raised);
+  --idg-border: var(--iap-border);
   --idg-text: #f5f6f6;
   --idg-muted: #d1d9dd;
   --idg-primary: #3b82f6;
@@ -69,17 +69,10 @@
   padding: 32px;
   margin-bottom: 28px;
 
-  background: linear-gradient(
-    145deg,
-    rgba(25, 43, 75, 0.78),
-    rgba(9, 19, 40, 0.94)
-  );
+  background: var(--iap-surface);
 
   border: 1px solid var(--idg-border);
   border-radius: 24px;
-
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 
   box-shadow: var(--idg-shadow);
 }
@@ -92,7 +85,7 @@
   place-items: center;
   flex-shrink: 0;
 
-  background: rgba(59, 130, 246, 0.12);
+  background: #162f56;
   color: var(--idg-primary);
 
   border: 1px solid var(--idg-border);
@@ -199,9 +192,6 @@
   border: 1px solid var(--idg-border);
   border-radius: 20px;
 
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-
   box-shadow: var(--idg-shadow);
   transition: 0.25s ease;
 }
@@ -224,22 +214,22 @@
 }
 
 .idg-blue {
-  background: rgba(96, 165, 250, 0.15);
+  background: #162f56;
   color: #93c5fd;
 }
 
 .idg-green {
-  background: rgba(34, 197, 94, 0.15);
+  background: #0d3438;
   color: #86efac;
 }
 
 .idg-yellow {
-  background: rgba(250, 204, 21, 0.15);
+  background: #382f21;
   color: #fde68a;
 }
 
 .idg-red {
-  background: rgba(239, 68, 68, 0.15);
+  background: #392033;
   color: #fca5a5;
 }
 
@@ -257,7 +247,7 @@
 }
 
 /* =========================================
-   MAIN GLASS PANEL
+   MAIN PANEL
 ========================================= */
 
 .idg-panel {
@@ -268,9 +258,6 @@
 
   border: 1px solid var(--idg-border);
   border-radius: 22px;
-
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 
   box-shadow: var(--idg-shadow);
 }
@@ -391,7 +378,7 @@
 }
 
 .idg-table thead {
-  background: rgba(59, 130, 246, 0.10);
+  background: #162f56;
 }
 
 .idg-table th {
@@ -418,11 +405,11 @@
 }
 
 .idg-table tbody tr:nth-child(even) {
-  background: rgba(255, 255, 255, 0.03);
+  background: #182845;
 }
 
 .idg-table tbody tr:hover {
-  background: rgba(59, 130, 246, 0.06);
+  background: #162f56;
 }
 
 .idg-table tbody tr:last-child td {
@@ -453,7 +440,7 @@
   place-items: center;
   flex-shrink: 0;
 
-  background: rgba(59, 130, 246, 0.13);
+  background: #162f56;
   color: var(--idg-primary);
 
   border: 1px solid rgba(59, 130, 246, 0.35);
@@ -481,19 +468,19 @@
 }
 
 .idg-active {
-  background: rgba(34, 197, 94, 0.12);
+  background: #0d3438;
   color: #86efac;
   border: 1px solid rgba(34, 197, 94, 0.30);
 }
 
 .idg-pending {
-  background: rgba(250, 204, 21, 0.12);
+  background: #382f21;
   color: #fde68a;
   border: 1px solid rgba(250, 204, 21, 0.30);
 }
 
 .idg-inactive {
-  background: rgba(239, 68, 68, 0.12);
+  background: #392033;
   color: #fca5a5;
   border: 1px solid rgba(239, 68, 68, 0.30);
 }
@@ -514,7 +501,7 @@
 
   padding: 0;
 
-  background: rgba(59, 130, 246, 0.13);
+  background: #162f56;
   color: var(--idg-primary);
 
   border: 1px solid rgba(59, 130, 246, 0.35);
@@ -558,7 +545,7 @@
   border: 1px solid rgba(59, 130, 246, 0.35);
   border-radius: 24px;
 
-  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6);
+  box-shadow: none;
 
   scrollbar-width: thin;
   scrollbar-color: #a5b5cf #0b1730;
@@ -573,8 +560,6 @@
 .idg-dialog::backdrop {
   background: rgba(8, 17, 25, 0.78);
 
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
 }
 
 @keyframes idg-popup {
@@ -672,7 +657,7 @@
   place-items: center;
   flex-shrink: 0;
 
-  background: rgba(59, 130, 246, 0.16);
+  background: #1c3965;
   color: var(--idg-primary);
 
   border: 1px solid rgba(59, 130, 246, 0.35);
@@ -728,7 +713,7 @@
   min-height: 45px;
   padding: 11px 13px;
 
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--iap-raised);
   color: var(--idg-text);
 
   border: 1px solid var(--idg-border);
@@ -767,7 +752,7 @@
   margin-top: 28px;
   padding: 22px;
 
-  background: rgba(59, 130, 246, 0.07);
+  background: #162f56;
 
   border: 1px solid rgba(59, 130, 246, 0.30);
   border-radius: 16px;
@@ -822,19 +807,19 @@
 }
 
 .idg-success {
-  background: rgba(34, 197, 94, 0.12);
+  background: #0d3438;
   color: #86efac;
   border: 1px solid rgba(34, 197, 94, 0.30);
 }
 
 .idg-error {
-  background: rgba(239, 68, 68, 0.12);
+  background: #392033;
   color: #fca5a5;
   border: 1px solid rgba(239, 68, 68, 0.30);
 }
 
 .idg-warning {
-  background: rgba(250, 204, 21, 0.12);
+  background: #382f21;
   color: #fde68a;
   border: 1px solid rgba(250, 204, 21, 0.30);
   margin: 18px 0 0;

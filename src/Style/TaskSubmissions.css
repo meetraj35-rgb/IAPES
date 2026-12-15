@@ -1,8 +1,7 @@
 /* =========================================
    IAPES - TASK SUBMISSION SYSTEM
-   DARK GLASSMORPHISM THEME
+   SOLID NAVY
 ========================================= */
-
 
 /* =========================================
    THEME VARIABLES
@@ -13,8 +12,8 @@
   --ts-ink: #f5f6f6;
   --ts-muted: #d1d9dd;
   --ts-accent: #3b82f6;
-  --ts-border: rgba(232, 240, 242, 0.24);
-  --ts-glass: rgba(17, 29, 54, 0.92);
+  --ts-border: var(--iap-border);
+  --ts-card: var(--iap-card);
 
   color: var(--ts-ink);
   color-scheme: dark;
@@ -25,7 +24,6 @@
 .ts-dialog * {
   box-sizing: border-box;
 }
-
 
 /* =========================================
    TASK SUBMISSION CONTAINER
@@ -38,10 +36,8 @@
   border: 1px solid var(--ts-border);
   border-radius: 16px;
 
-  background: var(--ts-glass);
+  background: var(--ts-card);
 
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 }
 
 .ts-box h3 {
@@ -57,7 +53,6 @@
   margin: 0;
   overflow-wrap: anywhere;
 }
-
 
 /* =========================================
    SUBMISSION FORM
@@ -81,7 +76,6 @@
   font-weight: 600;
 }
 
-
 /* =========================================
    INPUT AND TEXTAREA
 ========================================= */
@@ -93,7 +87,7 @@
 
   padding: 10px 12px;
 
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--iap-raised);
   color: var(--ts-ink);
 
   border: 1px solid var(--ts-border);
@@ -111,7 +105,6 @@
   resize: vertical;
 }
 
-
 /* =========================================
    FILE UPLOAD BUTTON
 ========================================= */
@@ -128,7 +121,6 @@
 
   cursor: pointer;
 }
-
 
 /* =========================================
    COMMON BUTTON DESIGN
@@ -154,7 +146,6 @@
   overflow-wrap: anywhere;
 }
 
-
 /* =========================================
    PRIMARY BUTTON - SUBMIT TASK
 ========================================= */
@@ -172,13 +163,12 @@
   background: #f6dfca;
 }
 
-
 /* =========================================
    SECONDARY BUTTON
 ========================================= */
 
 .ts-secondary {
-  background: rgba(59, 130, 246, 0.10);
+  background: #162f56;
   color: #3b82f6;
 
   border: 1px solid rgba(59, 130, 246, 0.34);
@@ -187,10 +177,9 @@
 }
 
 .ts-secondary:hover:not(:disabled) {
-  background: rgba(59, 130, 246, 0.22);
+  background: #1c3965;
   color: #f6dfca;
 }
-
 
 /* =========================================
    DISABLED BUTTONS
@@ -202,7 +191,6 @@
   cursor: not-allowed;
 }
 
-
 /* =========================================
    KEYBOARD FOCUS
 ========================================= */
@@ -212,7 +200,6 @@
   outline: 2px solid #3b82f6;
   outline-offset: 3px;
 }
-
 
 /* =========================================
    SUBMISSION HEADING
@@ -232,7 +219,6 @@
   margin: 0;
 }
 
-
 /* =========================================
    SUBMISSION HISTORY CARDS
 ========================================= */
@@ -246,7 +232,7 @@
   padding: 13px;
   margin-top: 12px;
 
-  background: rgba(255, 255, 255, 0.04);
+  background: #182845;
 
   border: 1px solid var(--ts-border);
   border-radius: 12px;
@@ -256,7 +242,6 @@
   margin: 0;
 }
 
-
 /* =========================================
    SUBMITTED STATUS BADGE
 ========================================= */
@@ -264,7 +249,7 @@
 .ts-badge {
   padding: 5px 10px;
 
-  background: rgba(34, 197, 94, 0.12);
+  background: #0d3438;
   color: #86efac;
 
   border: 1px solid rgba(34, 197, 94, 0.30);
@@ -272,7 +257,6 @@
 
   font-size: 12px;
 }
-
 
 /* =========================================
    SUBMISSION LINKS
@@ -285,7 +269,6 @@
   overflow-wrap: anywhere;
 }
 
-
 /* =========================================
    SUBMISSION REMARKS
 ========================================= */
@@ -293,7 +276,6 @@
 .ts-remarks {
   white-space: pre-wrap;
 }
-
 
 /* =========================================
    SUCCESS AND ERROR MESSAGES
@@ -307,22 +289,19 @@
   border-radius: 9px;
 }
 
-
 /* Error Message */
 
 .ts-box .ts-error {
-  background: rgba(239, 68, 68, 0.13);
+  background: #392033;
   color: #ffb4b4;
 }
-
 
 /* Success Message */
 
 .ts-box .ts-success {
-  background: rgba(34, 197, 94, 0.12);
+  background: #0d3438;
   color: #86efac;
 }
-
 
 /* =========================================
    ADMIN SUBMISSION POPUP
@@ -347,9 +326,8 @@
   border: 1px solid var(--ts-border);
   border-radius: 22px;
 
-  box-shadow: 0 25px 80px #0009;
+  box-shadow: none;
 }
-
 
 /* =========================================
    POPUP BACKGROUND OVERLAY
@@ -358,9 +336,7 @@
 .ts-dialog::backdrop {
   background: rgba(8, 17, 25, 0.80);
 
-  backdrop-filter: blur(6px);
 }
-
 
 /* =========================================
    POPUP HEADER
@@ -382,7 +358,6 @@
   margin: 0 0 8px;
 }
 
-
 /* =========================================
    POPUP FOOTER
 ========================================= */
@@ -393,7 +368,6 @@
 
   margin-top: 15px;
 }
-
 
 /* =========================================
    MOBILE RESPONSIVE DESIGN

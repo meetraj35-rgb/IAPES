@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 
-import CandidateSidebar from "../../Components/CandidateSidebar";
 import ApplyNow from "../Meetraj/ApplyNow";
 
 import "../../Style/Nisar/ApplicationForm.css";
@@ -33,14 +32,6 @@ export default function ApplicationForm() {
       </nav>
 
       <div className="af-layout">
-
-        {/* Sidebar */}
-
-        <aside className="af-sidebar-wrap">
-
-          <CandidateSidebar />
-
-        </aside>
 
         {/* Main Content */}
 

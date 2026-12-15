@@ -1,0 +1,47 @@
+/* Full-page module content. Loaded after responsive styles. */
+.app-main :is(.iw-layout, .adw-layout, .mr-intern-layout, .af-layout,
+  .nis-layout, .nss-layout, .nsc-layout, .nol-layout, .nrh-layout) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  box-sizing: border-box;
+  gap: 20px;
+}
+.app-main :is(.iw-content, .adw-content, .mr-intern-content, .af-content,
+  .nis-content, .nss-content, .nsc-content, .nol-content, .nrh-content) {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  height: auto;
+  overflow: visible;
+  box-sizing: border-box;
+}
+.app-main .mr-intern-container { width: 100%; max-width: none; }
+.app-main .af-layout { padding: 0; }
+.app-main .adw-content > .iap-fullpage-back,
+.app-main .iap-fullpage-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 10px 14px;
+  margin: 0 0 16px !important;
+  color: var(--iap-text, #fff);
+  background: var(--iap-card, #111f36);
+  border: 1px solid var(--iap-border, #324862);
+  border-radius: 9px;
+  text-decoration: none;
+}
+.app-main .iap-fullpage-back:hover { color: #60a5fa; }
+.iap-module-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.app-main .iap-module-toolbar .iap-fullpage-back { margin: 0 !important; }
+.iap-module-toolbar label { color: var(--iap-text, #fff); }
+.iap-module-toolbar select {
+  max-width: 100%; min-width: 0; padding: 10px 14px;
+  border: 1px solid var(--iap-border, #324862); border-radius: 9px;
+  background: var(--iap-card, #111f36); color: var(--iap-text, #fff);
+  color-scheme: dark;
+}
+@media (max-width: 600px) { .iap-module-toolbar select { width: 100%; } }

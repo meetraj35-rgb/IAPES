@@ -41,6 +41,7 @@ function Header() {
 
   const headerRef = useRef(null);
   const loginRef = useRef(null);
+  const resourcesRef = useRef(null);
 
   const [headerHeight, setHeaderHeight] = useState(80);
 
@@ -183,6 +184,9 @@ function Header() {
       ) {
         setLoginOpen(false);
       }
+      if (resourcesRef.current && !resourcesRef.current.contains(e.target)) {
+        setResourcesOpen(false);
+      }
     }
 
     document.addEventListener(
@@ -268,6 +272,7 @@ function Header() {
 
   function toggleLogin() {
     setLoginOpen((previous) => !previous);
+    setResourcesOpen(false);
     setMenuOpen(false);
     setLogoutError("");
   }
@@ -296,6 +301,7 @@ function Header() {
               onClick={() => {
                 setMenuOpen((previous) => !previous);
                 setLoginOpen(false);
+                setResourcesOpen(false);
               }}
             >
               <i className="bi bi-list"></i>
@@ -306,12 +312,16 @@ function Header() {
             <Link
               to="/"
               className="iap-nav-logo"
+              aria-label="IAPES Home"
               onClick={closeMenu}
             >
               <img
                 src={`${process.env.PUBLIC_URL}/images/iapes-logo.png`}
-                alt="IAPES Logo"
+                alt=""
               />
+              <span className="iap-brand-name">
+                IAPES<small>Internship System</small>
+              </span>
             </Link>
 
           </div>
@@ -344,6 +354,37 @@ function Header() {
             >
               Contact
             </NavLink>
+
+            {/* Resources dropdown in top navbar */}
+            <div className="iap-resources-container" ref={resourcesRef}>
+              <button
+                type="button"
+                className={`iap-nav-link iap-resources-button ${resourcesOpen || ["/how-to-apply", "/faqs", "/gallery"].includes(location.pathname) ? "active" : ""}`}
+                aria-expanded={resourcesOpen}
+                aria-controls="iap-resources-dropdown"
+                onClick={() => {
+                  setResourcesOpen((previous) => !previous);
+                  setLoginOpen(false);
+                  setMenuOpen(false);
+                }}
+              >
+                Resources
+                <i className={resourcesOpen ? "bi bi-chevron-up" : "bi bi-chevron-down"} aria-hidden="true"></i>
+              </button>
+              {resourcesOpen && (
+                <div id="iap-resources-dropdown" className="iap-login-dropdown iap-resources-dropdown">
+                  <NavLink to="/how-to-apply" onClick={closeMenu}>
+                    <i className="bi bi-file-earmark-text"></i> How to Apply
+                  </NavLink>
+                  <NavLink to="/faqs" onClick={closeMenu}>
+                    <i className="bi bi-question-circle"></i> FAQs
+                  </NavLink>
+                  <NavLink to="/gallery" onClick={closeMenu}>
+                    <i className="bi bi-images"></i> Gallery
+                  </NavLink>
+                </div>
+              )}
+            </div>
 
             {/* Login and Profile Section */}
 
@@ -687,7 +728,7 @@ function Header() {
         className={`iap-nav-sidebar ${
           menuOpen ? "iap-sidebar-open" : ""
         }`}
-        aria-label="Modules and resources"
+        aria-label="Modules"
         aria-hidden={!menuOpen}
       >
 
@@ -784,63 +825,6 @@ function Header() {
 
           )}
 
-          {/* Resources Menu */}
-
-          <button
-            type="button"
-            className="iap-sidebar-button"
-            aria-expanded={resourcesOpen}
-            tabIndex={menuOpen ? 0 : -1}
-            onClick={() =>
-              setResourcesOpen((previous) => !previous)
-            }
-          >
-
-            <i className="bi bi-book"></i>
-
-            <span>Resources</span>
-
-            <i
-              className={
-                resourcesOpen
-                  ? "bi bi-chevron-up"
-                  : "bi bi-chevron-down"
-              }
-            ></i>
-
-          </button>
-
-          {resourcesOpen && menuOpen && (
-
-            <div className="iap-sidebar-submenu">
-
-              <NavLink
-                to="/how-to-apply"
-                onClick={closeMenu}
-              >
-                <i className="bi bi-file-earmark-text"></i>
-                How to Apply
-              </NavLink>
-
-              <NavLink
-                to="/faqs"
-                onClick={closeMenu}
-              >
-                <i className="bi bi-question-circle"></i>
-                FAQs
-              </NavLink>
-
-              <NavLink
-                to="/gallery"
-                onClick={closeMenu}
-              >
-                <i className="bi bi-images"></i>
-                Gallery
-              </NavLink>
-
-            </div>
-
-          )}
 
         </div>
 

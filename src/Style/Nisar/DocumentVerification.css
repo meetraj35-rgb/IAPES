@@ -1,11 +1,11 @@
 /* ==========================================
    IAPES - DOCUMENT VERIFICATION
-   ORIGINAL GLASSMORPHISM THEME
+   SOLID NAVY
 ========================================== */
 
 .ndv-page {
-  --ndv-card: rgba(17, 29, 54, 0.92);
-  --ndv-border: rgba(232, 240, 242, 0.22);
+  --ndv-card: var(--iap-card);
+  --ndv-border: var(--iap-border);
 
   --ndv-primary: #3b82f6;
   --ndv-text: #f5f6f6;
@@ -43,8 +43,6 @@
   border: 1px solid var(--ndv-border);
   border-radius: 22px;
 
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 }
 
 .ndv-hero span {
@@ -76,7 +74,7 @@
 }
 
 /* ==========================================
-   GLASS PANELS
+   PANELS
 ========================================== */
 
 .ndv-panel {
@@ -91,8 +89,6 @@
   border: 1px solid var(--ndv-border);
   border-radius: 20px;
 
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 }
 
 .ndv-panel h2 {
@@ -177,8 +173,6 @@
   border: 1px solid var(--ndv-border);
   border-radius: 18px;
 
-  backdrop-filter: blur(16px);
-
   transition: 0.25s ease;
 }
 
@@ -197,7 +191,7 @@
 
   flex-shrink: 0;
 
-  background: rgba(59, 130, 246, 0.15);
+  background: #162f56;
   color: var(--ndv-primary);
 
   border-radius: 12px;
@@ -238,7 +232,7 @@
 
   padding: 22px;
 
-  background: rgba(19, 32, 58, 0.94);
+  background: var(--iap-surface);
 
   border: 1px solid var(--ndv-border);
   border-radius: 18px;
@@ -286,7 +280,7 @@
   padding: 22px 15px;
   margin-bottom: 16px;
 
-  background: rgba(255, 255, 255, 0.04);
+  background: #182845;
 
   border: 1px dashed
     rgba(59, 130, 246, 0.45);
@@ -301,7 +295,7 @@
 }
 
 .ndv-file-box:hover {
-  background: rgba(59, 130, 246, 0.06);
+  background: #162f56;
 
   border-color: var(--ndv-primary);
 }
@@ -406,7 +400,7 @@
 .ndv-missing {
   color: #d1d9dd;
 
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--iap-raised);
 
   border-color: var(--ndv-border);
 }
@@ -414,7 +408,7 @@
 .ndv-pending {
   color: #fde68a;
 
-  background: rgba(250, 204, 21, 0.12);
+  background: #382f21;
 
   border-color: rgba(250, 204, 21, 0.30);
 }
@@ -422,7 +416,7 @@
 .ndv-verified {
   color: #86efac;
 
-  background: rgba(34, 197, 94, 0.12);
+  background: #0d3438;
 
   border-color: rgba(34, 197, 94, 0.30);
 }
@@ -430,7 +424,7 @@
 .ndv-rejected {
   color: #fca5a5;
 
-  background: rgba(239, 68, 68, 0.12);
+  background: #392033;
 
   border-color: rgba(239, 68, 68, 0.30);
 }
@@ -448,7 +442,7 @@
   padding: 12px;
   margin-bottom: 16px;
 
-  background: rgba(59, 130, 246, 0.07);
+  background: #162f56;
 
   border: 1px solid var(--ndv-border);
   border-radius: 10px;
@@ -490,7 +484,7 @@
 
   flex-shrink: 0;
 
-  background: rgba(59, 130, 246, 0.12);
+  background: #162f56;
   color: var(--ndv-primary);
 
   border: 1px solid
@@ -529,7 +523,7 @@
 .ndv-table th {
   padding: 16px;
 
-  background: rgba(59, 130, 246, 0.10);
+  background: #162f56;
   color: var(--ndv-primary);
 
   font-size: 13px;
@@ -551,7 +545,7 @@
 }
 
 .ndv-table tbody tr:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: #182845;
 }
 
 /* ==========================================
@@ -600,7 +594,7 @@
 }
 
 .ndv-success {
-  background: rgba(34, 197, 94, 0.12);
+  background: #0d3438;
   color: #86efac;
 
   border: 1px solid
@@ -608,7 +602,7 @@
 }
 
 .ndv-error {
-  background: rgba(239, 68, 68, 0.12);
+  background: #392033;
   color: #fca5a5;
 
   border: 1px solid

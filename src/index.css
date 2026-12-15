@@ -1,38 +1,57 @@
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./Style/fonts/inter-latin-wght-normal.woff2") format("woff2");
+}
+
+:root {
+  --ip-width: min(86.2%, 1200px);
+  --ip-font: "Inter", "Segoe UI", sans-serif;
+}
+
+@media (max-width: 960px) {
+  :root { --ip-width: calc(100% - 40px); }
+}
+@media (max-width: 760px) {
+  :root { --ip-width: calc(100% - 24px); }
+}
+
 :root {
   color-scheme: dark;
 
-  --iap-bg: #081329;
-  --iap-card: rgba(17, 29, 54, 0.94);
-  --iap-surface: rgba(19, 32, 58, 0.96);
-  --iap-raised: rgba(38, 56, 91, 0.58);
+  --iap-bg: #041125;
+  --iap-card: #111d36;
+  --iap-surface: #13203a;
+  --iap-raised: #1d304f;
 
   --iap-text: #f4f7ff;
   --iap-muted: #a5b5cf;
-  --iap-border: rgba(132, 160, 210, 0.22);
-  --iap-control-border: rgba(96, 165, 250, 0.52);
+  --iap-border: #2a3c5a;
+  --iap-control-border: #43689a;
 
   --iap-primary: #3b82f6;
   --iap-primary-hover: #60a5fa;
-  --iap-navbar: rgba(12, 21, 39, 0.96);
+  --iap-navbar: #101d34;
 
   --iap-mauve: var(--iap-primary);
-  --iap-rose: rgba(59, 130, 246, 0.20);
+  --iap-rose: #1a335c;
   --iap-taupe: var(--iap-border);
 
   --iap-button: #2563eb;
   --iap-button-text: #ffffff;
   --iap-focus: #fbbf24;
 
-  --iap-badge-bg: rgba(250, 204, 21, 0.14);
+  --iap-badge-bg: #362e20;
   --iap-badge-text: #fde68a;
-  --iap-badge-border: rgba(250, 204, 21, 0.34);
+  --iap-badge-border: #675229;
 
   --iap-success: #34d399;
   --iap-danger: #fca5a5;
   --iap-warning: #fbbf24;
 
-  --iap-shadow: 0 12px 30px rgba(2, 8, 23, 0.32);
-  --iap-blur: px;
+  --iap-shadow: none;
 }
 
 /* Global CSS */
@@ -49,11 +68,7 @@ html {
 
 body {
   margin: 0;
-  background-color: #0b1730;
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-  background-repeat: no-repeat;
+  background-color: var(--iap-bg);
 
   color: var(--iap-text);
   font-family: "Segoe UI", Arial, sans-serif;

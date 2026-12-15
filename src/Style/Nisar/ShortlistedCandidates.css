@@ -1,11 +1,11 @@
 /* ==========================================
    IAPES - SHORTLISTED CANDIDATES
-   ORIGINAL GLASSMORPHISM THEME
+   SOLID NAVY
 ========================================== */
 
 .nsc-page {
-  --nsc-card: rgba(17, 29, 54, 0.92);
-  --nsc-border: rgba(232, 240, 242, 0.22);
+  --nsc-card: var(--iap-card);
+  --nsc-border: var(--iap-border);
   --nsc-primary: #3b82f6;
   --nsc-text: #f5f6f6;
   --nsc-muted: #d1d9dd;
@@ -59,8 +59,6 @@
   border: 1px solid var(--nsc-border);
   border-radius: 22px;
 
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 }
 
 .nsc-hero span {
@@ -111,8 +109,6 @@
   border: 1px solid var(--nsc-border);
   border-radius: 18px;
 
-  backdrop-filter: blur(16px);
-
   transition: 0.25s ease;
 }
 
@@ -128,7 +124,7 @@
   width: 48px;
   height: 48px;
 
-  background: rgba(59, 130, 246, 0.15);
+  background: #162f56;
   color: var(--nsc-primary);
 
   border-radius: 12px;
@@ -162,8 +158,6 @@
   border: 1px solid var(--nsc-border);
   border-radius: 20px;
 
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 }
 
 .nsc-toolbar {
@@ -194,7 +188,7 @@
   gap: 12px;
   padding: 0 15px;
 
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--iap-raised);
 
   border: 1px solid var(--nsc-border);
   border-radius: 10px;
@@ -251,7 +245,7 @@
 
   padding: 24px;
 
-  background: rgba(19, 32, 58, 0.94);
+  background: var(--iap-surface);
 
   border: 1px solid var(--nsc-border);
   border-radius: 18px;
@@ -289,7 +283,7 @@
 
   flex-shrink: 0;
 
-  background: rgba(59, 130, 246, 0.15);
+  background: #162f56;
   color: var(--nsc-primary);
 
   border: 1px solid
@@ -326,7 +320,7 @@
   gap: 8px;
   padding: 8px 14px;
 
-  background: rgba(34, 197, 94, 0.12);
+  background: #0d3438;
   color: #86efac;
 
   border: 1px solid
@@ -399,7 +393,7 @@
   padding: 15px;
   margin-bottom: 20px;
 
-  background: rgba(34, 197, 94, 0.08);
+  background: #0d3438;
   color: #86efac;
 
   border: 1px solid
@@ -495,7 +489,7 @@
   padding: 20px;
   margin-bottom: 20px;
 
-  background: rgba(239, 68, 68, 0.12);
+  background: #392033;
   color: #fca5a5;
 
   border: 1px solid

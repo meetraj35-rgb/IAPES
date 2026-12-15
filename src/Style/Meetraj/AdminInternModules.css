@@ -6,7 +6,7 @@
   --mr-muted: var(--iap-muted);
   --mr-accent: var(--iap-mauve);
   --mr-primary: var(--iap-mauve);
-  --mr-glow: rgba(59, 130, 246, 0.10);
+  --mr-glow: transparent;
   --mr-raised: var(--iap-raised);
 }
 
@@ -18,7 +18,7 @@
 .mr-intern-page {
   min-height: 85vh;
   padding: 35px 5% 70px;
-  background: radial-gradient(ellipse at 90% 0%, var(--mr-glow), transparent 38%), var(--mr-bg);
+  background: var(--mr-bg);
   color: var(--mr-text);
   font-family: "Poppins", "Segoe UI", sans-serif;
   line-height: 1.65;
@@ -201,7 +201,7 @@
 .mr-intern-menu.mr-intern-active {
   background: var(--iap-rose);
   color: var(--iap-text);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: none;
 }
 
 .mr-intern-menu.mr-intern-active i {

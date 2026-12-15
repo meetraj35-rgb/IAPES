@@ -1,0 +1,435 @@
+/* ==========================
+   ALL CANDIDATE MODULES
+========================== */
+
+.cd-page,
+.ar-page,
+.af-page,
+.dv-page,
+.is-page,
+.ss-page,
+.sc-page,
+.ol-page,
+.rh-page {
+
+  --cm-bg: var(--iap-bg);
+  --cm-card: var(--iap-card);
+  --cm-border: var(--iap-border);
+
+  --cm-primary: #3b82f6;
+  --cm-primary-dark: #2563eb;
+
+  --cm-icon-bg: #162f56;
+
+  --cm-heading: #ffffff;
+  --cm-muted: #d1d9dd;
+
+  --cm-light: var(--iap-raised);
+
+  --cm-shadow: none;
+
+  --cm-success: #8fe0b2;
+  --cm-warning: #f1d6a0;
+
+  background: transparent;
+  color: var(--cm-heading);
+  color-scheme: dark;
+}
+
+/* ==========================
+   CANDIDATE SIDEBAR
+========================== */
+
+.cs-sidebar {
+  background: var(--iap-surface);
+
+  border: 1px solid var(--cm-border);
+  border-radius: 25px;
+
+  box-shadow: var(--cm-shadow);
+}
+
+.cs-brand i {
+  color: #3b82f6;
+}
+
+.cs-brand-text h2 {
+  color: #ffffff;
+}
+
+.cs-brand-text small,
+.cs-label {
+  color: #d1d9dd;
+}
+
+.cs-link {
+  color: #ffffff;
+  border-radius: 12px;
+}
+
+.cs-link i {
+  color: #d1d9dd;
+}
+
+.cs-link:hover {
+  background: var(--iap-raised);
+  color: #3b82f6;
+}
+
+.cs-link.cs-active {
+  background: #1c3965;
+  border-color: rgba(59, 130, 246, 0.30);
+  color: #3b82f6;
+}
+
+.cs-link.cs-active i {
+  color: #3b82f6;
+}
+
+.cs-back {
+  color: #ffffff;
+}
+
+.cs-back:hover {
+  color: #3b82f6;
+}
+
+/* ==========================
+   ALL CARDS AND PANELS
+========================== */
+
+.cd-stat-card,
+.cd-progress-section,
+.ar-search-wrap,
+.ar-table-wrap,
+.ar-details,
+.af-form,
+.af-success,
+.dv-candidate-card,
+.dv-card,
+.dv-progress-section,
+.is-card,
+.ss-candidate-card,
+.ss-timeline-item .ss-content,
+.sc-card,
+.ol-info-item,
+.ol-preview-section,
+.rh-stat-card,
+.rh-search-wrap,
+.rh-table-wrap,
+.rh-activity-list li {
+
+  background: var(--cm-card);
+
+  border: 1px solid var(--cm-border);
+  border-radius: 18px;
+
+  box-shadow: var(--cm-shadow);
+}
+
+.dv-card:hover,
+.is-card:hover,
+.sc-card:hover {
+  border-color: #3b82f6;
+
+  box-shadow: none;
+}
+
+/* ==========================
+   WELCOME BANNERS
+========================== */
+
+.cd-welcome-banner,
+.af-welcome-banner,
+.sc-profile-section {
+
+  background: var(--iap-surface);
+
+  border: 1px solid rgba(255, 255, 255, 0.20);
+
+  color: #ffffff;
+}
+
+/* ==========================
+   DASHBOARD ICONS
+========================== */
+
+.cd-stat-icon,
+.dv-card-icon {
+  background: #162f56;
+  color: #3b82f6;
+
+  border: 1px solid rgba(59, 130, 246, 0.20);
+}
+
+/* ==========================
+   INPUT AND FORM FIELDS
+========================== */
+
+.ar-search-input,
+.rh-search-input,
+.af-form input,
+.af-form select,
+.af-form textarea,
+.af-resume-area input[type="file"] {
+
+  background: var(--iap-raised);
+  border: 1px solid var(--cm-border);
+  color: #ffffff;
+
+  border-radius: 10px;
+}
+
+.ar-search-input::placeholder,
+.rh-search-input::placeholder,
+.af-form input::placeholder,
+.af-form textarea::placeholder {
+  color: #a5b5cf;
+}
+
+.af-form select option {
+  background: #0b1730;
+  color: #ffffff;
+}
+
+.ar-search-input:focus,
+.rh-search-input:focus,
+.af-form input:focus,
+.af-form select:focus,
+.af-form textarea:focus {
+
+  border-color: #3b82f6;
+
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.af-section {
+  background: #182845;
+  border: 1px solid var(--cm-border);
+}
+
+/* ==========================
+   TABLES
+========================== */
+
+.cd-table,
+.ar-table,
+.rh-table {
+  background: transparent;
+  color: #ffffff;
+}
+
+.cd-table th,
+.ar-table th,
+.rh-table th {
+
+  background: #1c3965;
+  color: #3b82f6;
+
+  border-color: var(--cm-border);
+}
+
+.cd-table td,
+.ar-table td,
+.rh-table td {
+
+  background: var(--iap-card);
+  color: #ffffff;
+
+  border-color: var(--cm-border);
+}
+
+.cd-table tr:nth-child(even) td,
+.ar-table tr:nth-child(even) td,
+.rh-table tr:nth-child(even) td {
+  background: #182845;
+}
+
+.cd-table tr:hover td,
+.ar-table tr:hover td,
+.rh-table tr:hover td {
+  background: #162f56;
+}
+
+/* ==========================
+   STATUS BADGES
+========================== */
+
+.cd-status-badge,
+.ar-status-badge,
+.rh-status-badge,
+.is-status-scheduled {
+
+  background: #162f56;
+  color: #3b82f6;
+
+  border: 1px solid rgba(59, 130, 246, 0.30);
+}
+
+.dv-status-verified,
+.is-status-completed,
+.sc-status {
+
+  background: #0d3438;
+  color: #8fe0b2;
+
+  border: 1px solid rgba(34, 197, 94, 0.30);
+}
+
+.dv-status-pending {
+  background: #382f21;
+  color: #f1d6a0;
+
+  border: 1px solid rgba(250, 204, 21, 0.25);
+}
+
+/* ==========================
+   ALL MODULE BUTTONS
+========================== */
+
+.cd-back,
+.ar-back,
+.af-back,
+.dv-back,
+.is-back,
+.ss-back,
+.sc-back,
+.ol-back,
+.rh-back,
+.af-submit-btn,
+.af-apply-again,
+.ol-print-btn,
+.sc-view-btn {
+
+  background: #3b82f6;
+  color: #f8fafc;
+
+  border: 1px solid #3b82f6;
+
+  border-radius: 10px;
+  font-weight: 600;
+
+  transition: 0.3s ease;
+}
+
+.cd-back:hover,
+.ar-back:hover,
+.af-back:hover,
+.dv-back:hover,
+.is-back:hover,
+.ss-back:hover,
+.sc-back:hover,
+.ol-back:hover,
+.rh-back:hover,
+.af-submit-btn:hover,
+.af-apply-again:hover,
+.ol-print-btn:hover,
+.sc-view-btn:hover {
+
+  background: #2563eb;
+  color: #f8fafc;
+  border-color: #2563eb;
+}
+
+/* Outline Buttons */
+
+.ar-view-btn,
+.ar-close-btn,
+.af-reset-btn {
+
+  background: var(--iap-raised);
+  color: #3b82f6;
+
+  border: 1px solid rgba(59, 130, 246, 0.35);
+}
+
+.ar-view-btn:hover,
+.ar-close-btn:hover,
+.af-reset-btn:hover {
+  background: #3b82f6;
+  color: #f8fafc;
+}
+
+/* ==========================
+   PROGRESS BAR
+========================== */
+
+.cd-progress-bar,
+.dv-progress-bar {
+  background: #2a405e;
+}
+
+.cd-progress-fill,
+.dv-progress-fill {
+  background: linear-gradient(
+    90deg,
+    #c5a185,
+    #3b82f6
+  );
+}
+
+/* ==========================
+   INTERVIEW DATE BOX
+========================== */
+
+.is-card-date {
+  background: #1c3965;
+  color: #3b82f6;
+}
+
+/* ==========================
+   SELECTION STATUS TIMELINE
+========================== */
+
+.ss-dot {
+  background: #0b1730;
+  border-color: #3b82f6;
+}
+
+.ss-dot i {
+  color: #3b82f6;
+}
+
+.ss-done .ss-dot {
+  background: #3b82f6;
+}
+
+.ss-done .ss-dot i {
+  color: #f8fafc;
+}
+
+.ss-pending .ss-content {
+  background: var(--iap-card);
+}
+
+/* ==========================
+   OFFER LETTER PREVIEW
+========================== */
+
+.ol-letter {
+  background: #ffffff;
+  color: #13203a;
+
+  border: 1px solid #d1d9dd;
+  border-radius: 12px;
+
+  color-scheme: light;
+}
+
+.ol-letter::-webkit-scrollbar-thumb {
+  background: #a9b5bd;
+}
+
+/* ==========================
+   KEYBOARD FOCUS
+========================== */
+
+.cs-link:focus-visible,
+.cm-card:focus-visible,
+.ar-view-btn:focus-visible,
+.af-submit-btn:focus-visible,
+.ol-print-btn:focus-visible {
+
+  outline: 2px solid #3b82f6;
+  outline-offset: 3px;
+}

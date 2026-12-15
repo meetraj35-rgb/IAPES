@@ -1,11 +1,11 @@
 /* ======================================
    CANDIDATE DASHBOARD
-   ORIGINAL GLASSMORPHISM
+   SOLID NAVY
 ====================================== */
 
 .ncd-page {
-  --ncd-card: rgba(17, 29, 54, 0.92);
-  --ncd-border: rgba(232, 240, 242, 0.22);
+  --ncd-card: var(--iap-card);
+  --ncd-border: var(--iap-border);
   --ncd-primary: #3b82f6;
   --ncd-text: #f5f6f6;
   --ncd-muted: #d1d9dd;
@@ -38,10 +38,7 @@
   border: 1px solid var(--ncd-border);
   border-radius: 22px;
 
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-
-  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.2);
+  box-shadow: none;
 }
 
 .ncd-hero span {
@@ -94,9 +91,6 @@
   border: 1px solid var(--ncd-border);
   border-radius: 18px;
 
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-
   transition: 0.25s ease;
 }
 
@@ -114,7 +108,7 @@
 
   margin-bottom: 16px;
 
-  background: rgba(59, 130, 246, 0.15);
+  background: #162f56;
   color: var(--ncd-primary);
 
   border-radius: 12px;
@@ -151,8 +145,6 @@
   border: 1px solid var(--ncd-border);
   border-radius: 20px;
 
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 }
 
 .ncd-toolbar {
@@ -231,7 +223,7 @@
 .ncd-table th {
   padding: 16px;
 
-  background: rgba(59, 130, 246, 0.10);
+  background: #162f56;
   color: var(--ncd-primary);
 
   font-size: 13px;
@@ -249,7 +241,7 @@
 }
 
 .ncd-table tbody tr:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: #182845;
 }
 
 /* Status */
@@ -259,7 +251,7 @@
 
   padding: 7px 12px;
 
-  background: rgba(59, 130, 246, 0.12);
+  background: #162f56;
   color: var(--ncd-primary);
 
   border: 1px solid rgba(59, 130, 246, 0.3);
@@ -307,7 +299,7 @@
 
   color: #fca5a5;
 
-  background: rgba(239, 68, 68, 0.12);
+  background: #392033;
 
   border: 1px solid rgba(239, 68, 68, 0.3);
   border-radius: 12px;
