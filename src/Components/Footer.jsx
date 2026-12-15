@@ -48,7 +48,6 @@ export default function Footer() {
           <h4>Support</h4>
           <Link to="/faqs">FAQs</Link>
           <Link to="/contact">Contact us</Link>
-          <Link to="/intern-login">Intern login</Link>
         </div>
       </div>
 

@@ -1,9 +1,20 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import WorkspaceLayout from "./WorkspaceLayout";
-import { attendanceRecords } from "./WorkspaceData";
+import supabase from "../../../config/supabase";
 
 function Attendance() {
   const [filter, setFilter] = useState("All");
+  const [attendanceRecords, setAttendanceRecords] = useState([]);
+  useEffect(() => {
+    let active = true;
+    async function load() {
+      const { data: { user } } = await supabase.auth.getUser();
+      const { data } = await supabase.from("intern_attendance").select("*").eq("intern_id", user.id).order("date", { ascending: false });
+      if (active) setAttendanceRecords((data || []).map(r => ({ ...r, checkIn: r.check_in || "-", checkOut: r.check_out || "-" })));
+    }
+    load();
+    return () => { active = false; };
+  }, []);
 
   const present = attendanceRecords.filter(
     (record) => record.status === "Present"

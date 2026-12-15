@@ -788,7 +788,7 @@ export default function EnterpriseDashboard() {
 
             <div>
 
-              <h3>Demo Manual Certificates</h3>
+              <h3>Techstrota Manual Certificates</h3>
 
               <h2>
 

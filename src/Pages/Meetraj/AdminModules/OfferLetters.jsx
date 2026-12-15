@@ -239,7 +239,7 @@ export default function OfferLetters() {
       issue &&
       !window.confirm(
         form.is_demo
-          ? "Issue this demo offer letter?"
+          ? "Issue this Techstrota offer letter?"
           : "Issue this official offer letter?"
       )
     ) return;
@@ -531,7 +531,7 @@ export default function OfferLetters() {
       if (current.is_demo) {
         add(
           "p",
-          "DEMO DOCUMENT — NOT OFFICIAL",
+          "Techstrota DOCUMENT — NOT OFFICIAL",
           "demo"
         );
       }
@@ -924,7 +924,7 @@ export default function OfferLetters() {
                 />
 
                 <span className="form-check-label">
-                  Create as Demo Offer Letter
+                  Create as Techstrota Offer Letter
                 </span>
 
               </label>
@@ -1022,7 +1022,7 @@ export default function OfferLetters() {
               {preview.is_demo && (
 
                 <p className="cc-watermark text-center">
-                  DEMO DOCUMENT — NOT OFFICIAL
+                  Techstrota DOCUMENT — NOT OFFICIAL
                 </p>
 
               )}
@@ -1234,7 +1234,7 @@ export default function OfferLetters() {
 
                         {record.is_demo && (
                           <small className="d-block text-danger">
-                            Demo
+                            Techstrota
                           </small>
                         )}
 

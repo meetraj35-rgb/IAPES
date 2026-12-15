@@ -52,14 +52,14 @@ export const modules = [
 ];
 
 export const initialProfile = {
-  name: "Demo Intern",
-  email: "intern@example.com",
-  mobile: "9876543210",
-  college: "Demo College",
+  name: "Techstrota",
+  email: "intern@techstrota.example",
+  mobile: "0000000000",
+  college: "Techstrota College",
   course: "BCA",
   domain: "React JS Development",
-  batch: "Batch 01",
-  internId: "IAPES-001",
+  batch: "Techstrota-B01",
+  internId: "Techstrota-INTERN-001",
 };
 
 export const initialTasks = [
@@ -114,7 +114,7 @@ export function useDemoStorage(key, initialValue) {
     try {
       localStorage.setItem(key, JSON.stringify(value));
     } catch (error) {
-      console.warn("Unable to save demo data", error);
+      console.warn("Unable to save Techstrota data", error);
     }
   }, [key, value]);
 

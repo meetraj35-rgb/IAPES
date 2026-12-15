@@ -175,7 +175,7 @@ function AdminLogin() {
 
         <div className="iap-admin-security">
           <i className="bi bi-info-circle"></i>
-          Frontend demonstration portal
+          Techstrota sample portal
         </div>
 
         <Link to="/" className="iap-auth-back">

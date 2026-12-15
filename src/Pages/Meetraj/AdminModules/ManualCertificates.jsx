@@ -187,7 +187,7 @@ export default function ManualCertificates() {
 
         form.is_demo
 
-          ? "Issue this demo certificate?"
+          ? "Issue this Techstrota certificate?"
 
           : "Issue this official certificate?"
 
@@ -508,7 +508,7 @@ export default function ManualCertificates() {
 
         addText(
           "p",
-          "DEMO DOCUMENT — NOT OFFICIAL",
+          "Techstrota DOCUMENT — NOT OFFICIAL",
           "demo"
         );
 
@@ -962,7 +962,7 @@ export default function ManualCertificates() {
 
                 <span className="form-check-label">
 
-                  Create as Demo Certificate
+                  Create as Techstrota Certificate
 
                 </span>
 
@@ -1073,7 +1073,7 @@ export default function ManualCertificates() {
 
                 <p className="cc-watermark">
 
-                  DEMO DOCUMENT — NOT OFFICIAL
+                  Techstrota DOCUMENT — NOT OFFICIAL
 
                 </p>
 
@@ -1333,7 +1333,7 @@ export default function ManualCertificates() {
 
                           <small className="d-block text-danger">
 
-                            Demo
+                            Techstrota
 
                           </small>
 

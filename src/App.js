@@ -3,6 +3,7 @@ import React from "react";
 import {
   BrowserRouter,
   Link,
+  Navigate,
   Route,
   Routes,
   useInRouterContext,
@@ -12,8 +13,6 @@ import {
 
 import "./App.css";
 
-// Importing Supabase test connection
-import "./config/testConnection";
 
 // Common Components
 import Header from "./Components/Header";
@@ -24,11 +23,7 @@ import Footer from "./Components/Footer";
 import Home from "./Pages/Meetraj/Home";
 import Admin from "./Pages/Meetraj/Admin";
 import AdminInternMdule from "./Pages/Meetraj/AdminInternMdule";
-import InternLogin from "./Pages/Meetraj/InternLogin";
-import InternRegister from "./Pages/Meetraj/InternRegister";
-import AdminLogin from "./Pages/Meetraj/AdminLogin";
 import ApplyNow from "./Pages/Meetraj/ApplyNow";
-import ForgotPassword from "./Pages/Meetraj/ForgotPassword";
 
 // Harsh Pages
 import About from "./Pages/Harsh/About";
@@ -149,19 +144,19 @@ function ProjectRoutes() {
 
           <Route
             path="/intern-login"
-            element={<InternLogin />}
+            element={<Navigate to="/intern-module/dashboard" replace />}
           />
           <Route path="/apply-now"
             element={<ApplyNow />} />
             
           <Route
             path="/intern-register"
-            element={<InternRegister />}
+            element={<Navigate to="/intern-module/dashboard" replace />}
           />
 
           <Route
             path="/admin-login"
-            element={<AdminLogin />}
+            element={<Navigate to="/admin" replace />}
           />
 
           <Route
@@ -169,10 +164,6 @@ function ProjectRoutes() {
             element={<Admin />}
           />
       
-          <Route
-            path="/admin"
-             element={<Admin />}
-          />
 
           <Route
            path="/admin/modules/*"
@@ -316,7 +307,7 @@ function ProjectRoutes() {
           />
           <Route
             path="/forgot-password"
-            element={<ForgotPassword />}
+            element={<Navigate to="/intern-module/dashboard" replace />}
           />
         </Routes>
 

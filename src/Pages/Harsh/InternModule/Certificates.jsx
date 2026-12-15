@@ -501,7 +501,7 @@ export default function Certificates() {
 
         addText(
           "div",
-          "DEMO DOCUMENT — NOT OFFICIAL",
+          "Techstrota DOCUMENT — NOT OFFICIAL",
           "demo"
         );
 
@@ -981,7 +981,7 @@ export default function Certificates() {
 
                   <p className="iap-cert-demo">
 
-                    Demo Document — Not Official
+                    Techstrota Document — Not Official
 
                   </p>
 
@@ -1202,7 +1202,7 @@ export default function Certificates() {
 
                 <div className="iap-cert-watermark">
 
-                  DEMO DOCUMENT — NOT OFFICIAL
+                  Techstrota DOCUMENT — NOT OFFICIAL
 
                 </div>
 
@@ -1452,7 +1452,7 @@ export default function Certificates() {
 
         <p className="mb-0">
 
-          Demo documents are for testing purposes
+          Techstrota documents are for testing purposes
           and are not official certificates.
 
         </p>

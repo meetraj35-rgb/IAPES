@@ -1231,3 +1231,16 @@ html { scroll-padding-top: calc(var(--header-height) + 16px); }
   .iap-nav-right { justify-content: center; width: 100%; margin-left: 0; }
   .iap-resources-dropdown { right: 0; min-width: 190px; }
 }
+
+/* Five public navbar links; wrap neatly without the former left drawer. */
+@media (max-width: 760px) {
+  .iap-new-navbar { flex-wrap: wrap; gap: 6px; }
+  .iap-new-header .iap-nav-right { flex-wrap: wrap; justify-content: flex-end; gap: 4px; margin-left: auto; }
+}
+@media (max-width: 560px) {
+  .iap-new-header .iap-nav-left { width: 100%; justify-content: center; }
+  .iap-new-header .iap-brand-name { display: block; }
+  .iap-new-header .iap-nav-right { width: 100%; justify-content: center; margin-left: 0; gap: 2px; }
+  .iap-new-header .iap-nav-link { padding: 9px 7px; font-size: 12px; }
+  .iap-new-header .iap-resources-dropdown { min-width: 190px; }
+}

@@ -354,7 +354,7 @@ export default function OfferLetters() {
 
     addText(
       "h2",
-      "Internship Offer Letter — Record Copy"
+      "Techstrota — Internship Offer Letter (Not Official)"
     );
 
     addText(

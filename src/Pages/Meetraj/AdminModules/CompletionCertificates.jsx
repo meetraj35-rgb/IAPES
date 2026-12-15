@@ -274,7 +274,7 @@ export default function CompletionCertificates() {
     ) {
 
       if (!window.confirm(
-        "Replace the existing demo document?"
+        "Replace the existing Techstrota document?"
       )) return;
 
     }
@@ -285,7 +285,7 @@ export default function CompletionCertificates() {
 
         form.is_demo
 
-          ? "Issue this demo document?"
+          ? "Issue this Techstrota document?"
 
           : "Issue this official completion document?"
 
@@ -583,7 +583,7 @@ export default function CompletionCertificates() {
 
         addText(
           "p",
-          "DEMO DOCUMENT — NOT OFFICIAL",
+          "Techstrota DOCUMENT — NOT OFFICIAL",
           "demo"
         );
 
@@ -1137,7 +1137,7 @@ export default function CompletionCertificates() {
 
                   <span className="form-check-label">
 
-                    Create as Demo Document
+                    Create as Techstrota Document
 
                   </span>
 
@@ -1286,7 +1286,7 @@ export default function CompletionCertificates() {
 
                 <p className="cc-watermark">
 
-                  DEMO DOCUMENT — NOT OFFICIAL
+                  Techstrota DOCUMENT — NOT OFFICIAL
 
                 </p>
 
@@ -1539,7 +1539,7 @@ export default function CompletionCertificates() {
 
                           <small className="d-block text-danger">
 
-                            Demo Document
+                            Techstrota Document
 
                           </small>
 

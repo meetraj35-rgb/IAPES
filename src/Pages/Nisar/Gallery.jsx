@@ -20,7 +20,7 @@ const galleryData = [
   { id: 9, title: "Project Documentation", category: "Teamwork" },
   { id: 10, title: "Group Collaboration", category: "Teamwork" },
   { id: 11, title: "IT Office Environment", category: "Development" },
-  { id: 12, title: "Website Project Demo", category: "Training" },
+  { id: 12, title: "Techstrota Website Project", category: "Training" },
 ].map((item) => ({
   ...item,
   id: `local-${item.id}`,

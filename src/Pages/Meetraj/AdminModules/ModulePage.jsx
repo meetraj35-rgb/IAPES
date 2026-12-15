@@ -446,7 +446,7 @@ export default function ModulePage({
 
             <div className="am-document am-print">
 
-              <small>DEMONSTRATION DOCUMENT</small>
+              <small>Techstrota SAMPLE DOCUMENT — NOT OFFICIAL</small>
 
               <i className="bi bi-award" />
 
